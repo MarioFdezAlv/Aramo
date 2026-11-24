@@ -1,0 +1,18 @@
+FROM python:3.13-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:$PATH"
+WORKDIR /app
+COPY --from=ghcr.io/astral-sh/uv:0.9.11 /uv /usr/local/bin/uv
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project && useradd --uid 10001 --create-home app
+COPY backend ./backend
+WORKDIR /app/backend
+RUN DJANGO_SECRET_KEY=build-only-static-files python manage.py collectstatic --noinput
+USER 10001:10001
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "40", "--access-logfile", "/dev/null"]
+
+FROM base AS scanner
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends iptables util-linux && rm -rf /var/lib/apt/lists/*
+COPY infrastructure/scanner-entrypoint.sh /usr/local/bin/scanner-entrypoint
+RUN chmod 755 /usr/local/bin/scanner-entrypoint
+ENTRYPOINT ["/usr/local/bin/scanner-entrypoint"]

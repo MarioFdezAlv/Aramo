@@ -1,0 +1,111 @@
+name: auditorciber
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: infrastructure/Dockerfile.backend
+    target: base
+  user: "10001:10001"
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 100
+  mem_limit: 384m
+  environment: &backend-env
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Ejecuta infrastructure/init_env.py}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta password local}
+    ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+    TRUST_PROXY: "1"
+  networks: [data]
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: auditor
+      POSTGRES_USER: bootstrap_admin
+      POSTGRES_PASSWORD: ${POSTGRES_BOOTSTRAP_PASSWORD:?Falta password bootstrap}
+      APP_DB_PASSWORD: ${POSTGRES_PASSWORD:?Falta password local}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/db-init.sh:/docker-entrypoint-initdb.d/10-app.sh:ro
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U auditor -d auditor"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 100
+  migrate:
+    <<: *backend
+    command: [python, manage.py, migrate, --noinput]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    <<: *backend
+    networks: [data, web]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+  worker:
+    <<: *backend
+    command: [python, manage.py, runworker]
+    environment:
+      <<: *backend-env
+      SCANNER_URL: http://scanner:9000/scan
+      SCANNER_TOKEN: ${SCANNER_TOKEN:?Falta token local}
+    networks: [data, control]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      scanner: {condition: service_healthy}
+  scanner:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.backend
+      target: scanner
+    environment:
+      SCANNER_TOKEN: ${SCANNER_TOKEN:?Falta token local}
+    networks: [control, egress]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    # Bootstrap only: entrypoint removes all capabilities before running Python.
+    cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP]
+    security_opt: [no-new-privileges:true]
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    pids_limit: 50
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',9000),2).close()"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.frontend
+    ports: ["127.0.0.1:8090:8080", "127.0.0.1:8091:8081"]
+    networks: [web]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 50
+    mem_limit: 128m
+    depends_on:
+      api: {condition: service_healthy}
+networks:
+  data: {internal: true}
+  control: {internal: true}
+  web: {}
+  egress: {}
+volumes:
+  postgres_data:

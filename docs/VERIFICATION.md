@@ -1,0 +1,80 @@
+# Estado verificado — 2026-11-24
+
+## Implementado
+
+- Estructura independiente `/home/mario/AuditorCiber`, junto a Concertia.
+- React/TypeScript/Vite/Tailwind, UI española responsive y temas claro/oscuro.
+- Django/DRF, PostgreSQL, migraciones y Django Admin.
+- Motor modular DNS/correo/TLS/HTTP, API, cola persistente, progreso y caché.
+- PDF, puntuación con cobertura, evidencias, recomendaciones y documentación.
+- Herramientas individuales, páginas informativas, contenido inicial estático y sitemap local sin informes.
+- Formulario opcional de interés con consentimiento/código de eliminación y métricas agregadas.
+- Filtros SSRF/rebinding, CSRF, cuotas, control de concurrencia, tamaño y tiempo.
+- Docker Compose con redes independientes, firewall de escáner, permisos y recursos limitados.
+- CI preparada sin despliegue automático; Git local y licencia AGPLv3.
+
+## Pruebas ejecutadas y resultados
+
+1. **93 pruebas Python aprobadas** con PostgreSQL 17.11 real, efímero y en socket Unix privado.
+   No se ha instalado un servicio PostgreSQL del sistema ni se ha usado una base de Concertia.
+   Incluyen motor con respuestas simuladas, validación IPv4/IPv6, rebinding en redirects,
+   destinos efectivos, límites de respuestas, CSRF anónimo, informes no listables/caducidad,
+   leads/eliminación, worker→PDF, errores, cuotas atómicas, admisión concurrente y bloqueo global.
+   DNSSEC DoH y certificado TLS válidos/fallidos se prueban con respuestas simuladas.
+   Se prueba que el proceso del escáner se termine al agotar su tiempo absoluto.
+2. **10 pruebas Playwright aprobadas**, escritorio y móvil: navegación, persistencia de tema,
+   páginas públicas, selector DKIM, inicio/progreso/resultado con API simulada, escape de evidencia,
+   filtro, enlace PDF, errores/cuotas visibles y formulario con token de eliminación.
+3. Revisión visual de capturas escritorio y móvil; sin desbordamiento horizontal.
+   Capturas locales en `output/playwright/` (ignoradas por Git).
+4. TypeScript y build Vite correctos. Bundle principal ~246 kB (~78 kB gzip), CSS ~19 kB (~5 kB gzip).
+5. `ruff check`: correcto. `manage.py check`: correcto. Migraciones sin cambios pendientes.
+6. `docker compose config --quiet`: correcto; scripts shell pasan `sh -n`.
+7. `npm audit`: **0 vulnerabilidades conocidas** en el árbol instalado.
+8. `pip-audit -r requirements.txt`: **0 vulnerabilidades conocidas** tras actualizar
+   DRF a 3.18.3 y cryptography a 50.0.2. No es garantía de ausencia de vulnerabilidades.
+9. `.env` con permisos 0600, ignorado por Git y contexto Docker.
+
+## Bloqueo confirmado
+
+`docker compose up -d --build` falla antes del arranque:
+
+```text
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+```
+
+`sudo -n` requiere contraseña. Por tanto **no se ha probado el build de imágenes,
+el arranque del stack, el firewall real ni una auditoría completa a través de Docker**.
+La CI contempla arranque y aislamiento, pero no se ha ejecutado remotamente.
+No se presenta la instalación como desplegada, terminada integralmente ni lista para producción.
+
+Intervención necesaria desde una terminal del propietario:
+
+```bash
+cd /home/mario/AuditorCiber
+sudo docker compose up -d --build --wait --wait-timeout 180
+sudo docker compose ps
+```
+
+Después, verificar <http://localhost:8090>, health, permisos del escáner, red y un flujo
+completo. No ampliar permisos del agente ni abrir puertos a Internet como atajo.
+
+## Límites pendientes, no disfrazados de aprobados
+
+Consultar `docs/CHECKS.md`: SPF estático no es un evaluador por mensaje; DMARC no resuelve
+herencia organizativa; DNS no compara todos los autoritativos; DNSSEC depende de un
+resolver validador autenticado; TLS legacy/OCSP y endpoints solo IPv6 quedan sin cobertura.
+No hay pruebas de carga ni revisión independiente de seguridad. Los textos legales son
+borradores locales; la retención dispone de comando manual, no automatización instalada.
+
+`manage.py check --deploy` informa cuatro avisos esperados para HTTP local:
+HSTS, redirección SSL y cookies Secure de sesión/CSRF. No se han silenciado; deben
+resolverse con la arquitectura HTTPS antes de una futura publicación autorizada.
+
+## Siguientes pasos
+
+1. Desbloquear el arranque Docker mediante el comando concreto anterior.
+2. Construir y ejecutar, verificar firewall y flujo completo; corregir cualquier fallo real.
+3. Revisar alcance especializado con el propietario y completar comprobaciones avanzadas
+   si se requieren antes de considerar cerrada toda la fase 1.
+4. Solo tras autorización distinta: publicación, datos legales, dominio, monitorización y operación.

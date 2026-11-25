@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8 — 2026-11-25
+
+- Composición editorial: marca y título serif, rojo granate y fondo cálido.
+- Formulario en superficie independiente; herramientas alineadas en listado, sin bloques promocionales.
+- Adaptación de informes, páginas informativas, móvil y tema oscuro al mismo sistema visual.
+- Build y 10 pruebas correctos; 12 combinaciones de vistas/temas/tamaños sin overflow ni errores JS.
+
 ## 0.1.7 — 2026-11-25
 
 - Inicio reorganizado como herramienta: formulario compacto, listado de comprobaciones y ayuda desplegable.

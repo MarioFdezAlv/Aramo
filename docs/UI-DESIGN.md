@@ -30,3 +30,17 @@ y apertura del formulario opcional. Inicio, DKIM e informe expandido: 1440/390 p
 12 combinaciones HTTP 200, sin overflow ni pageerror. Formulario desplegado también sin overflow.
 Capturas `output/playwright/task-ui-*.png`; inspección visual de inicio escritorio claro y móvil oscuro.
 API simulada en la comprobación de informes. No se alteró el backend.
+
+## Revisión visual posterior: equilibrio entre utilidad e identidad
+
+El propietario consideró la primera versión orientada a tareas demasiado austera.
+Se mantiene el flujo y el contenido, pero se introduce una composición en dos columnas,
+un formulario sobre superficie independiente, tonos cálidos y una tipografía serif
+únicamente para marca/título editorial y número del informe. Texto funcional en sans.
+En móvil la composición se apila, con botón de ancho completo. No se reintroducen
+beneficios promocionales ni tarjetas repetidas.
+
+Verificación: build correcto, suite 10/10, capturas `output/playwright/editorial-*.png`.
+Inicio, herramienta DKIM e informe expandido: 1440/390 px, claro/oscuro, HTTP 200,
+sin overflow ni pageerror. Formulario de asistencia expandido sin overflow.
+Inspección visual de inicio escritorio claro y móvil oscuro.

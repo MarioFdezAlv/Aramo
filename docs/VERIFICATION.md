@@ -89,3 +89,14 @@ resolverse con la arquitectura HTTPS antes de una futura publicación autorizada
 3. Revisar alcance especializado con el propietario y completar comprobaciones avanzadas
    si se requieren antes de considerar cerrada toda la fase 1.
 4. Solo tras autorización distinta: publicación, datos legales, dominio, monitorización y operación.
+
+## Rediseño rojo — 2026-11-25
+
+- Archivos de interfaz: `frontend/src/styles.css`, `frontend/src/main.tsx`.
+- `npm run build --prefix frontend`: correcto (TypeScript, Vite, prerender).
+- Suite existente Playwright: 10/10 aprobadas, API simulada.
+- Inicio, DKIM e informe con evidencia abierta: 1440 y 390 px, claro y oscuro (12 combinaciones), HTTP 200, sin overflow ni errores JS.
+- Fuente computada: pila sans del sistema; acento #b52b32 / #ff9298.
+- Capturas: `output/playwright/redesign-*.png`; revisadas visualmente inicio escritorio claro y móvil oscuro.
+- Vite sin errores de render. El CLI de Playwright no encontró Chrome; verificación realizada con Chromium instalado y la API de Playwright existente.
+- Aplicación al contenedor pendiente: el daemon Docker rechaza el acceso del usuario actual. Ejecutar `sudo docker compose up -d --build --no-deps frontend`.

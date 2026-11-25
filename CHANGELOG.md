@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6 — 2026-11-25
+
+- Identidad roja con fondos neutros y variantes accesibles claro/oscuro.
+- Jerarquía tipográfica, controles contenidos, superficies tonales y textos más directos.
+- Retirada la ilustración ornamental; informes mantienen colores semánticos independientes.
+- Build correcto, 10 pruebas de navegador aprobadas y 12 vistas verificadas sin desbordamiento.
+
 ## 0.1.5 — 2026-11-25
 
 - Acceso privado al frontend por la IP de Tailscale en el puerto 8090, conservando localhost.

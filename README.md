@@ -44,9 +44,10 @@ En este host, sustituir `docker` por `sudo docker` cuando proceda. No ejecutar
 `init_env.py` de nuevo: se niega a sobrescribir la configuración existente.
 
 - Web local: <http://localhost:8090>
+- Web desde la red doméstica: <http://192.168.1.137:8090>. `LAN_IP` debe coincidir con la IP del servidor; reservarla en DHCP si cambia.
 - Web por Tailscale: <http://100.114.191.116:8090> (dispositivo conectado a la misma tailnet y autorizado por sus reglas).
-  El frontend escucha únicamente en loopback y en `TAILSCALE_IP`, no en todas las interfaces.
-  En otro host, actualizar `TAILSCALE_IP` y `ALLOWED_HOSTS` en `.env`.
+  El frontend escucha en loopback, `LAN_IP` y `TAILSCALE_IP`, no en todas las interfaces.
+  En otro host, actualizar `LAN_IP`, `TAILSCALE_IP` y `ALLOWED_HOSTS` en `.env`.
   Tailscale debe estar conectado antes de iniciar los contenedores.
 - Admin: <http://localhost:8091/admin/> (puerto separado, loopback; requiere cuenta de administrador).
 - API, DB y escáner no publican puertos propios. No se monta el socket Docker.

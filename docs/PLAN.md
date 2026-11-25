@@ -1,7 +1,7 @@
 # Plan técnico — fase 1
 
 Proyecto independiente en `/home/mario/AuditorCiber`, junto a Concertia, sin moverlo.
-Nombre provisional: Claro · auditor de dominios. Licencia AGPL-3.0-only.
+Nombre: Aramo · auditor de dominios. Licencia AGPL-3.0-only.
 
 ## Decisiones
 - React + TypeScript + Vite + Tailwind. Django 5.2 LTS, DRF, PostgreSQL 17.

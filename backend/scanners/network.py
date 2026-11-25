@@ -132,7 +132,7 @@ class Network:
             try:
                 with httpx.Client(trust_env=False, follow_redirects=False, timeout=self.budget.remaining()) as client:
                     with client.stream('GET', target, headers={'Host': host, 'Accept-Encoding': 'identity',
-                            'User-Agent': 'ClaroAudit/0.1 (low-impact security checks)'},
+                            'User-Agent': 'AramoAudit/0.1 (low-impact security checks)'},
                             extensions={'sni_hostname': host}) as response:
                         headers = dict(response.headers)
                         if sum(len(k) + len(v) for k, v in headers.items()) > 32768:

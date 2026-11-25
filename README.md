@@ -1,4 +1,4 @@
-# Claro · AuditorCiber
+# Aramo · AuditorCiber
 
 Plataforma gratuita y de código abierto para comprobar DNS, correo, TLS y cabeceras HTTP.
 React/TypeScript/Vite/Tailwind + Django/DRF + PostgreSQL. Licencia **AGPL-3.0-only**.

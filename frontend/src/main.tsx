@@ -17,7 +17,7 @@ const categories: Record<string, string> = { dns: 'DNS y resolución', email: 'S
 const tones: Record<string, string> = { Correcto: 'good', Recomendación: 'tip', Advertencia: 'warning', Error: 'bad', 'No verificable': 'unknown', 'No aplicable': 'unknown' }
 const info: Record<string, { title: string; paragraphs: string[] }> = {
   '/sobre-nosotros/': { title: 'La seguridad se entiende mejor sin letra pequeña.', paragraphs: [
-    'Claro es un proyecto gratuito y de código abierto para acercar comprobaciones básicas de seguridad a particulares, autónomos y pequeñas empresas.',
+    'Aramo es un proyecto gratuito y de código abierto para acercar comprobaciones básicas de seguridad a particulares, autónomos y pequeñas empresas.',
     'Consultamos información pública de DNS, certificados, correo y respuestas HTTP. No explotamos vulnerabilidades, no hacemos fuerza bruta y no modificamos los sistemas analizados.',
     'Esta es una versión local de desarrollo. La asistencia profesional se plantea para el futuro; no hay pagos, suscripciones ni contratación disponible.' ] },
   '/privacidad/': { title: 'Tu privacidad, con claridad.', paragraphs: [
@@ -77,13 +77,13 @@ function App() {
   const path = window.location.pathname.replace(/\/?$/, '/')
   const tool = tools.find(t => path === `/herramientas/${t.id}/`)
   const information = info[path]
-  const [dark, setDark] = useState(() => { try { return localStorage.getItem('claro-theme') === 'dark' } catch { return false } })
+  const [dark, setDark] = useState(() => { try { return localStorage.getItem('aramo-theme') === 'dark' } catch { return false } })
   const [menu, setMenu] = useState(false), [domain, setDomain] = useState(''), [selector, setSelector] = useState('')
   const [audit, setAudit] = useState<Audit | null>(null), [error, setError] = useState(''), [submitting, setSubmitting] = useState(false)
   const [filter, setFilter] = useState('all')
   const busy = submitting || !!audit && ['queued', 'running'].includes(audit.state)
-  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('claro-theme', dark ? 'dark' : 'light') } catch { /* Storage may be disabled. */ } }, [dark])
-  useEffect(() => { document.title = `${information?.title || (tool ? `Comprobar ${tool.title}` : 'Seguridad para tu dominio')} · Claro` }, [information, tool])
+  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('aramo-theme', dark ? 'dark' : 'light') } catch { /* Storage may be disabled. */ } }, [dark])
+  useEffect(() => { document.title = `${information?.title || (tool ? `Comprobar ${tool.title}` : 'Seguridad para tu dominio')} · Aramo` }, [information, tool])
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('id')
     if (!id) return
@@ -108,11 +108,11 @@ function App() {
     finally { setSubmitting(false) }
   }
   const unknownPath = !tool && !information && !['/', '/auditoria/'].includes(path)
-  return <><a className="skip" href="#main">Saltar al contenido</a><header className="header"><a href="/" className="brand" aria-label="Claro, inicio"><span className="brand-icon"><ShieldCheck size={23}/></span>claro<span className="brand-period">.</span></a>
+  return <><a className="skip" href="#main">Saltar al contenido</a><header className="header"><a href="/" className="brand" aria-label="Aramo, inicio"><span className="brand-icon"><ShieldCheck size={23}/></span>Aramo<span className="brand-period">.</span></a>
     <nav aria-label="Principal" className={menu ? 'nav open' : 'nav'}><a href="/#herramientas">Herramientas</a><a href="/sobre-nosotros/">El proyecto</a><a href="/codigo-abierto/">Código abierto<ArrowUpRight size={14}/></a></nav>
     <div className="header-actions"><button className="icon-button" aria-label={dark ? 'Activar modo claro' : 'Activar modo oscuro'} onClick={() => setDark(!dark)}>{dark ? <Sun size={20}/> : <Moon size={20}/>}</button><button className="icon-button mobile-menu" aria-label="Menú" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header>
     <main id="main">
-      {unknownPath ? <section className="prose"><h1>Página no encontrada.</h1><a href="/">Volver al inicio</a></section> : information ? <section className="prose"><span className="eyebrow">Claro · El proyecto</span><h1>{information.title}</h1>{information.paragraphs.map(p => <p key={p}>{p}</p>)}{path === '/privacidad/' && <DeleteInterest/>}</section> : <>
+      {unknownPath ? <section className="prose"><h1>Página no encontrada.</h1><a href="/">Volver al inicio</a></section> : information ? <section className="prose"><span className="eyebrow">Aramo · El proyecto</span><h1>{information.title}</h1>{information.paragraphs.map(p => <p key={p}>{p}</p>)}{path === '/privacidad/' && <DeleteInterest/>}</section> : <>
       {!audit && <section className="hero"><div className="hero-main"><div className="release"><span/> Gratuito · Sin registro · Código abierto</div><h1>{tool ? <>Comprueba <em>{tool.title}.</em><br/>Entiende el resultado.</> : <>La seguridad de tu dominio,<br/><em>un poco más clara.</em></>}</h1><p className="hero-description">{tool ? tool.text + ' Una comprobación concreta, con evidencia y pasos para mejorar.' : 'Descubre cómo están protegidos tu web y tu correo. Sin tecnicismos innecesarios, sin alarmas exageradas.'}</p>
         <form onSubmit={submit} className="audit-form"><label htmlFor="domain">¿Qué dominio quieres comprobar?</label><div className="domain-field"><Globe2 size={21} aria-hidden/><input id="domain" value={domain} onChange={e => setDomain(e.target.value)} placeholder="tudominio.es" required maxLength={253} autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={busy}/><button className="button primary" disabled={busy}>{submitting ? 'Iniciando…' : 'Analizar dominio'}<ArrowRight size={17}/></button></div>
           <details className="advanced" open={tool?.id === 'dkim'}><summary>¿Tienes un selector DKIM? <ChevronDown size={14}/></summary><label htmlFor="selector">Selector DKIM (opcional)</label><input id="selector" value={selector} onChange={e => setSelector(e.target.value)} placeholder="Ejemplo: selector1" maxLength={100}/><small>Sin selector, DKIM se mostrará como «No verificable».</small></details>
@@ -131,7 +131,7 @@ function App() {
       <section className="tools-section" id="herramientas"><div className="section-heading"><div><span className="eyebrow">Ve directamente a lo que necesitas</span><h2>Una herramienta para cada capa.</h2></div><p>Mismo motor de análisis.<br/>Una pregunta más concreta.</p></div><div className="tools-grid">{tools.map(t => <a className="tool-card" key={t.id} href={`/herramientas/${t.id}/`}><t.icon size={25}/><ArrowUpRight className="tool-arrow" size={18}/><h3>{t.title}</h3><p>{t.text}</p></a>)}</div></section>
       <section className="how"><span className="eyebrow">Simple desde el principio</span><h2>Del dominio a una decisión informada.</h2><div>{[['01', 'Escribe tu dominio', 'Sin crear una cuenta ni dejar tu correo.'], ['02', 'Revisamos lo esencial', 'DNS, correo, TLS y cabeceras con límites de uso razonables.'], ['03', 'Entiende y mejora', 'Lee las evidencias y sigue las recomendaciones a tu ritmo.']].map(([n, title, text]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section></>}
       {!busy && <Interest/>}</>}
-    </main><footer><div><a href="/" className="brand">claro.</a><p>Seguridad comprensible. Código abierto.</p><small>Versión local de desarrollo · AGPLv3</small></div><nav aria-label="Legal"><a href="/privacidad/">Privacidad</a><a href="/aviso-legal/">Aviso legal</a><a href="/codigo-abierto/">Código abierto</a></nav><span>Sin promesas imposibles.<br/>Con información útil.</span></footer></>
+    </main><footer><div><a href="/" className="brand">Aramo.</a><p>Seguridad comprensible. Código abierto.</p><small>Versión local de desarrollo · AGPLv3</small></div><nav aria-label="Legal"><a href="/privacidad/">Privacidad</a><a href="/aviso-legal/">Aviso legal</a><a href="/codigo-abierto/">Código abierto</a></nav><span>Sin promesas imposibles.<br/>Con información útil.</span></footer></>
 }
 
 createRoot(document.getElementById('root')!).render(<App/>)

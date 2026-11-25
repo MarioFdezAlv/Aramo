@@ -19,7 +19,7 @@ def pdf(request, id):
     output = BytesIO()
     styles = getSampleStyleSheet()
     styles['Title'].textColor = colors.HexColor('#17665a')
-    story = [Paragraph('Claro · Informe de seguridad', styles['Title'])]
+    story = [Paragraph('Aramo · Informe de seguridad', styles['Title'])]
 
     def paragraph(text, style='BodyText'):
         # Escape target-controlled evidence: PDF markup must not interpret remote HTML.
@@ -36,7 +36,7 @@ def pdf(request, id):
                            ('Recomendación', 'recommendation')]:
             paragraph(f"{label}: {finding[key]}")
         paragraph('Documentación: ' + ', '.join(finding['docs']))
-    SimpleDocTemplate(output, title='Informe de seguridad · Claro', author='Claro',
+    SimpleDocTemplate(output, title='Informe de seguridad · Aramo', author='Aramo',
                       leftMargin=40, rightMargin=40).build(story)
     response = HttpResponse(output.getvalue(), content_type='application/pdf')
     response['Content-Disposition'] = f'attachment; filename="informe-{audit.domain}.pdf"'

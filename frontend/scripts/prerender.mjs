@@ -15,7 +15,7 @@ const pages = {
 }
 for (const [path, [title, description]] of Object.entries(pages)) {
   await mkdir(`dist/${path}`, { recursive: true })
-  const page = html.replace(/<title>.*?<\/title>/, `<title>${title} · Claro</title>`)
+  const page = html.replace(/<title>.*?<\/title>/, `<title>${title} · Aramo</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${description}"/>`)
     .replace(/<div id="root">.*?<\/div>/s, `<div id="root"><main><h1>${title}</h1><p>${description}</p><a href="/">Inicio</a></main></div>`)
   await writeFile(`dist/${path}/index.html`, page)

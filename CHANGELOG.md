@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-11-25
+
+- Nombre definitivo: Aramo. Actualizados interfaz, títulos, PDF, identificador del escáner y documentación.
+- Se conserva `/home/mario/AuditorCiber` y la configuración Docker para mantener las rutas existentes.
+
 ## 0.1.0 — 2026-11-24
 
 - Estructura independiente junto a Concertia, Git local y AGPLv3.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 2026-11-25
+
+- Volumen PostgreSQL configurado como `aramo_postgres_data`, por petición del propietario, que confirma que no hay datos anteriores que conservar.
+- Retirada la compatibilidad con el nombre anterior; sin operaciones de borrado o migración en Docker.
+
 ## 0.1.2 — 2026-11-25
 
 - Carpeta del proyecto trasladada a `/home/mario/Aramo`, junto a Concertia.

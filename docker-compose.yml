@@ -109,5 +109,4 @@ networks:
   egress: {}
 volumes:
   postgres_data:
-    # Stable data identity across the project rename; never silently create an empty DB.
-    name: auditorciber_postgres_data
+    name: aramo_postgres_data

@@ -48,10 +48,8 @@ En este host, sustituir `docker` por `sudo docker` cuando proceda. No ejecutar
 - API, DB y escáner no publican puertos propios. No se monta el socket Docker.
 - Los puertos 3000/8000/8080 de Concertia no se usan ni se modifican.
 - El proyecto Compose se llama `aramo` (contenedores/redes con ese prefijo).
-  El volumen PostgreSQL conserva el nombre físico `auditorciber_postgres_data` por compatibilidad:
-  cambiar el nombre del proyecto no debe crear una base de datos vacía accidentalmente.
-  No ejecutes simultáneamente un stack antiguo `auditorciber` contra ese mismo volumen.
-  Si existe uno, primero detén sus contenedores conservando el volumen y después arranca `aramo`.
+  El volumen PostgreSQL se llama `aramo_postgres_data`. No se reutiliza el volumen
+  del nombre anterior: el propietario confirmó que no contiene datos que conservar.
 - Para acceder desde otro ordenador sin publicar la web: `ssh -L 8090:127.0.0.1:8090 mario@IP_DEL_SERVIDOR`.
 - Crear un administrador manual: `docker compose exec api python manage.py createsuperuser`.
 - Estado: `docker compose ps`; logs acotados: `docker compose logs --tail=50`.

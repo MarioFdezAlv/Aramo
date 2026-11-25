@@ -2,9 +2,10 @@
 
 Actualización de nombres (2026-11-25): el proyecto se llama Aramo, reside en
 `/home/mario/Aramo` y Compose usa el nombre `aramo`. Los resultados de la batería
-completa que siguen corresponden al 24 de noviembre. Se conserva el nombre físico
-del volumen PostgreSQL anterior; no se ha podido inspeccionar ni modificar Docker
-por falta de acceso al socket.
+completa que siguen corresponden al 24 de noviembre. El volumen PostgreSQL está
+configurado como `aramo_postgres_data`, tras confirmar el propietario que no hay datos
+anteriores que conservar. No se ha podido inspeccionar ni modificar Docker por falta
+de acceso al socket; el cambio corresponde a la configuración, no a una migración ejecutada.
 
 Tras el traslado: entorno virtual regenerado en la nueva ruta, build frontend y
 validación Compose correctos, Ruff correcto; batería local con SQLite: 90 aprobadas

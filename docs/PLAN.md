@@ -1,6 +1,6 @@
 # Plan técnico — fase 1
 
-Proyecto independiente en `/home/mario/AuditorCiber`, junto a Concertia, sin moverlo.
+Proyecto independiente en `/home/mario/Aramo`, junto a Concertia, sin moverlo.
 Nombre: Aramo · auditor de dominios. Licencia AGPL-3.0-only.
 
 ## Decisiones

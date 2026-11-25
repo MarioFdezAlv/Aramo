@@ -32,7 +32,7 @@ const info: Record<string, { title: string; paragraphs: string[] }> = {
     'La puntuación no certifica que un sistema sea seguro. No cubre autenticación, lógica de negocio, vulnerabilidades de aplicaciones ni todos los posibles fallos de infraestructura.' ] },
   '/codigo-abierto/': { title: 'Abierto por diseño. Gratuito por convicción.', paragraphs: [
     'El código de esta aplicación se distribuye bajo GNU AGPLv3. El software seguirá siendo gratuito y de código abierto aunque en el futuro se ofrezcan servicios profesionales.',
-    'El repositorio está preparado localmente en AuditorCiber. Todavía no se ha publicado un repositorio remoto; no se presenta un enlace ficticio.',
+    'El repositorio está preparado localmente en Aramo. Todavía no se ha publicado un repositorio remoto; no se presenta un enlace ficticio.',
     'Puntuación v1.0: cada prueba tiene un peso de 1 a 3. Correcto aporta 100% de su peso; Recomendación 80%; Advertencia 40%; Error 0%. El resultado es la media ponderada sobre las pruebas evaluables.',
     'No verificable y No aplicable no penalizan. La cobertura muestra qué proporción del peso previsto pudo evaluarse, excluyendo lo no aplicable. Si no hay pruebas evaluables no se asigna nota. No compares informes con distinta cobertura como si fueran equivalentes.' ] },
 }

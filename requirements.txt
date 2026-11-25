@@ -13,23 +13,23 @@ cffi==2.1.1 ; platform_python_implementation != 'PyPy'
 charset-normalizer==3.5.3
     # via reportlab
 cryptography==50.0.2
-    # via auditor-ciber
+    # via aramo
 django==5.2.19
     # via
-    #   auditor-ciber
+    #   aramo
     #   djangorestframework
 djangorestframework==3.18.3
-    # via auditor-ciber
+    # via aramo
 dnspython==2.9.2
-    # via auditor-ciber
+    # via aramo
 gunicorn==23.0.0
-    # via auditor-ciber
+    # via aramo
 h11==0.16.0
     # via httpcore
 httpcore==1.0.9
     # via httpx
 httpx==0.28.1
-    # via auditor-ciber
+    # via aramo
 idna==3.20
     # via
     #   anyio
@@ -39,13 +39,13 @@ packaging==26.4
 pillow==13.0.0
     # via reportlab
 psycopg==3.3.9
-    # via auditor-ciber
+    # via aramo
 psycopg-binary==3.3.9 ; implementation_name != 'pypy'
     # via psycopg
 pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
     # via cffi
 reportlab==4.5.1
-    # via auditor-ciber
+    # via aramo
 sqlparse==0.6.1
     # via django
 typing-extensions==4.16.0
@@ -55,4 +55,4 @@ tzdata==2026.6 ; sys_platform == 'win32'
     #   django
     #   psycopg
 whitenoise==6.12.0
-    # via auditor-ciber
+    # via aramo

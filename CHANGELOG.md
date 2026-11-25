@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-11-25
+
+- Carpeta del proyecto trasladada a `/home/mario/Aramo`, junto a Concertia.
+- Proyecto Compose y paquete Python renombrados a `aramo`; rutas y documentación actualizadas.
+- Se mantiene explícitamente el nombre físico del volumen PostgreSQL `auditorciber_postgres_data` para conservar compatibilidad con instalaciones anteriores. No se borran ni migran datos.
+
 ## 0.1.1 — 2026-11-25
 
 - Nombre definitivo: Aramo. Actualizados interfaz, títulos, PDF, identificador del escáner y documentación.

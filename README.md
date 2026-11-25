@@ -1,4 +1,4 @@
-# Aramo · AuditorCiber
+# Aramo
 
 Plataforma gratuita y de código abierto para comprobar DNS, correo, TLS y cabeceras HTTP.
 React/TypeScript/Vite/Tailwind + Django/DRF + PostgreSQL. Licencia **AGPL-3.0-only**.
@@ -12,7 +12,7 @@ React/TypeScript/Vite/Tailwind + Django/DRF + PostgreSQL. Licencia **AGPL-3.0-on
 ```text
 /home/mario/
 ├── Concertia/           # Proyecto existente: no modificado
-└── AuditorCiber/        # Este repositorio independiente
+└── Aramo/               # Este repositorio independiente
     ├── frontend/       # Aplicación React y pruebas de navegador
     ├── backend/
     │   ├── config/     # Django y API
@@ -32,7 +32,7 @@ Requiere Docker Engine con Compose v2 y permiso de acceso al daemon. En este hos
 el usuario actual no lo tiene: utilizar `sudo` desde una terminal del propietario.
 
 ```bash
-cd /home/mario/AuditorCiber
+cd /home/mario/Aramo
 # Solo la primera vez, si no existe .env (ya se ha generado en este host):
 python3 infrastructure/init_env.py
 docker compose config --quiet
@@ -47,6 +47,11 @@ En este host, sustituir `docker` por `sudo docker` cuando proceda. No ejecutar
 - Admin: <http://localhost:8091/admin/> (puerto separado, loopback; requiere cuenta de administrador).
 - API, DB y escáner no publican puertos propios. No se monta el socket Docker.
 - Los puertos 3000/8000/8080 de Concertia no se usan ni se modifican.
+- El proyecto Compose se llama `aramo` (contenedores/redes con ese prefijo).
+  El volumen PostgreSQL conserva el nombre físico `auditorciber_postgres_data` por compatibilidad:
+  cambiar el nombre del proyecto no debe crear una base de datos vacía accidentalmente.
+  No ejecutes simultáneamente un stack antiguo `auditorciber` contra ese mismo volumen.
+  Si existe uno, primero detén sus contenedores conservando el volumen y después arranca `aramo`.
 - Para acceder desde otro ordenador sin publicar la web: `ssh -L 8090:127.0.0.1:8090 mario@IP_DEL_SERVIDOR`.
 - Crear un administrador manual: `docker compose exec api python manage.py createsuperuser`.
 - Estado: `docker compose ps`; logs acotados: `docker compose logs --tail=50`.

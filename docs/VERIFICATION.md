@@ -1,8 +1,18 @@
 # Estado verificado — 2026-11-24
 
+Actualización de nombres (2026-11-25): el proyecto se llama Aramo, reside en
+`/home/mario/Aramo` y Compose usa el nombre `aramo`. Los resultados de la batería
+completa que siguen corresponden al 24 de noviembre. Se conserva el nombre físico
+del volumen PostgreSQL anterior; no se ha podido inspeccionar ni modificar Docker
+por falta de acceso al socket.
+
+Tras el traslado: entorno virtual regenerado en la nueva ruta, build frontend y
+validación Compose correctos, Ruff correcto; batería local con SQLite: 90 aprobadas
+y 3 de integración PostgreSQL omitidas. No se han vuelto a arrancar contenedores.
+
 ## Implementado
 
-- Estructura independiente `/home/mario/AuditorCiber`, junto a Concertia.
+- Estructura independiente `/home/mario/Aramo`, junto a Concertia.
 - React/TypeScript/Vite/Tailwind, UI española responsive y temas claro/oscuro.
 - Django/DRF, PostgreSQL, migraciones y Django Admin.
 - Motor modular DNS/correo/TLS/HTTP, API, cola persistente, progreso y caché.
@@ -51,7 +61,7 @@ No se presenta la instalación como desplegada, terminada integralmente ni lista
 Intervención necesaria desde una terminal del propietario:
 
 ```bash
-cd /home/mario/AuditorCiber
+cd /home/mario/Aramo
 sudo docker compose up -d --build --wait --wait-timeout 180
 sudo docker compose ps
 ```

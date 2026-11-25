@@ -98,7 +98,10 @@ services:
     build:
       context: .
       dockerfile: infrastructure/Dockerfile.frontend
-    ports: ["127.0.0.1:8090:8080", "127.0.0.1:8091:8081"]
+    ports:
+      - "127.0.0.1:8090:8080"
+      - "${TAILSCALE_IP:-100.114.191.116}:8090:8080"
+      - "127.0.0.1:8091:8081"
     networks: [web]
     read_only: true
     tmpfs: [/tmp]

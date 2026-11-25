@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 — 2026-11-25
+
+- Acceso privado al frontend por la IP de Tailscale en el puerto 8090, conservando localhost.
+- Hosts permitidos de Django ampliados a la IP y nombre del servidor en Tailscale.
+- Administración permanece solo en loopback; no se configura publicación en Internet.
+
 ## 0.1.4 — 2026-11-25
 
 - Arranque automático de db, api, worker, scanner y frontend mediante `restart: unless-stopped`.

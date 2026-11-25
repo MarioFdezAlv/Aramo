@@ -43,7 +43,11 @@ docker compose ps
 En este host, sustituir `docker` por `sudo docker` cuando proceda. No ejecutar
 `init_env.py` de nuevo: se niega a sobrescribir la configuración existente.
 
-- Web: <http://localhost:8090>
+- Web local: <http://localhost:8090>
+- Web por Tailscale: <http://100.114.191.116:8090> (dispositivo conectado a la misma tailnet y autorizado por sus reglas).
+  El frontend escucha únicamente en loopback y en `TAILSCALE_IP`, no en todas las interfaces.
+  En otro host, actualizar `TAILSCALE_IP` y `ALLOWED_HOSTS` en `.env`.
+  Tailscale debe estar conectado antes de iniciar los contenedores.
 - Admin: <http://localhost:8091/admin/> (puerto separado, loopback; requiere cuenta de administrador).
 - API, DB y escáner no publican puertos propios. No se monta el socket Docker.
 - Los puertos 3000/8000/8080 de Concertia no se usan ni se modifican.

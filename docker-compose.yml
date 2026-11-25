@@ -19,6 +19,7 @@ x-backend: &backend
   networks: [data]
 services:
   db:
+    restart: unless-stopped
     image: postgres:17-alpine
     environment:
       POSTGRES_DB: auditor
@@ -39,11 +40,13 @@ services:
     pids_limit: 100
   migrate:
     <<: *backend
+    restart: "no"
     command: [python, manage.py, migrate, --noinput]
     depends_on:
       db: {condition: service_healthy}
   api:
     <<: *backend
+    restart: unless-stopped
     networks: [data, web]
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -54,6 +57,7 @@ services:
       retries: 5
   worker:
     <<: *backend
+    restart: unless-stopped
     command: [python, manage.py, runworker]
     environment:
       <<: *backend-env
@@ -64,6 +68,7 @@ services:
       migrate: {condition: service_completed_successfully}
       scanner: {condition: service_healthy}
   scanner:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: infrastructure/Dockerfile.backend
@@ -89,6 +94,7 @@ services:
       timeout: 3s
       retries: 5
   frontend:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: infrastructure/Dockerfile.frontend

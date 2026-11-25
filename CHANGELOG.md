@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 — 2026-11-25
+
+- Arranque automático de db, api, worker, scanner y frontend mediante `restart: unless-stopped`.
+- Migración excluida del reinicio automático; no se añaden cron ni unidades systemd.
+
 ## 0.1.3 — 2026-11-25
 
 - Volumen PostgreSQL configurado como `aramo_postgres_data`, por petición del propietario, que confirma que no hay datos anteriores que conservar.

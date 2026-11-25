@@ -48,6 +48,11 @@ En este host, sustituir `docker` por `sudo docker` cuando proceda. No ejecutar
 - API, DB y escáner no publican puertos propios. No se monta el socket Docker.
 - Los puertos 3000/8000/8080 de Concertia no se usan ni se modifican.
 - El proyecto Compose se llama `aramo` (contenedores/redes con ese prefijo).
+  Los cinco servicios persistentes usan `restart: unless-stopped`: arrancan al iniciar
+  Docker y se recuperan de fallos, salvo que se hayan detenido manualmente.
+  `migrate` es una tarea puntual sin reinicio automático. Docker debe estar habilitado
+  al arrancar el sistema (en este host ya lo está). Tras modificar estas políticas,
+  aplicarlas a los contenedores existentes con `docker compose up -d --no-build`.
   El volumen PostgreSQL se llama `aramo_postgres_data`. No se reutiliza el volumen
   del nombre anterior: el propietario confirmó que no contiene datos que conservar.
 - Para acceder desde otro ordenador sin publicar la web: `ssh -L 8090:127.0.0.1:8090 mario@IP_DEL_SERVIDOR`.

@@ -1,17 +1,17 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleHelp, Download, Globe2, LockKeyhole,
+import { ArrowRight, ArrowUpRight, ChevronDown, Download, Globe2, LockKeyhole,
   Mail, Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react'
 import { api, type Audit, type Finding } from './api'
 import './styles.css'
 
 const tools = [
-  { id: 'dns', title: 'DNS', text: 'La base de tu presencia online.', icon: Globe2 },
-  { id: 'spf', title: 'SPF', text: 'Quién puede enviar correo por ti.', icon: Mail },
-  { id: 'dmarc', title: 'DMARC', text: 'Tu política frente a la suplantación.', icon: ShieldCheck },
-  { id: 'dkim', title: 'DKIM', text: 'La clave que firma tus mensajes.', icon: Mail },
-  { id: 'ssl', title: 'SSL / TLS', text: 'Confianza y cifrado de tu conexión.', icon: LockKeyhole },
-  { id: 'cabeceras-http', title: 'Cabeceras HTTP', text: 'Protecciones para tus visitantes.', icon: ShieldCheck },
+  { id: 'dns', title: 'DNS', text: 'Registros, servidores y DNSSEC.', icon: Globe2 },
+  { id: 'spf', title: 'SPF', text: 'Servidores autorizados para enviar correo.', icon: Mail },
+  { id: 'dmarc', title: 'DMARC', text: 'Política de autenticación del correo.', icon: ShieldCheck },
+  { id: 'dkim', title: 'DKIM', text: 'Clave pública del selector de correo.', icon: Mail },
+  { id: 'ssl', title: 'SSL / TLS', text: 'Certificado, caducidad y protocolos.', icon: LockKeyhole },
+  { id: 'cabeceras-http', title: 'Cabeceras HTTP', text: 'Cabeceras de seguridad del servidor.', icon: ShieldCheck },
 ]
 const categories: Record<string, string> = { dns: 'DNS y resolución', email: 'Seguridad del correo', tls: 'Certificado y TLS', http: 'Web y cabeceras' }
 const tones: Record<string, string> = { Correcto: 'good', Recomendación: 'tip', Advertencia: 'warning', Error: 'bad', 'No verificable': 'unknown', 'No aplicable': 'unknown' }
@@ -108,30 +108,30 @@ function App() {
     finally { setSubmitting(false) }
   }
   const unknownPath = !tool && !information && !['/', '/auditoria/'].includes(path)
-  return <><a className="skip" href="#main">Saltar al contenido</a><header className="header"><a href="/" className="brand" aria-label="Aramo, inicio"><span className="brand-icon"><ShieldCheck size={23}/></span>Aramo<span className="brand-period">.</span></a>
+  return <><a className="skip" href="#main">Saltar al contenido</a><header className="header"><a href="/" className="brand" aria-label="Aramo, inicio">Aramo</a>
     <nav aria-label="Principal" className={menu ? 'nav open' : 'nav'}><a href="/#herramientas">Herramientas</a><a href="/sobre-nosotros/">El proyecto</a><a href="/codigo-abierto/">Código abierto<ArrowUpRight size={14}/></a></nav>
     <div className="header-actions"><button className="icon-button" aria-label={dark ? 'Activar modo claro' : 'Activar modo oscuro'} onClick={() => setDark(!dark)}>{dark ? <Sun size={20}/> : <Moon size={20}/>}</button><button className="icon-button mobile-menu" aria-label="Menú" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header>
     <main id="main">
       {unknownPath ? <section className="prose"><h1>Página no encontrada.</h1><a href="/">Volver al inicio</a></section> : information ? <section className="prose"><span className="eyebrow">Aramo · El proyecto</span><h1>{information.title}</h1>{information.paragraphs.map(p => <p key={p}>{p}</p>)}{path === '/privacidad/' && <DeleteInterest/>}</section> : <>
-      {!audit && <section className="hero"><div className="hero-main"><div className="release"><span/> Gratuito · Sin registro · Código abierto</div><h1>{tool ? <>Comprueba <em>{tool.title}.</em><br/>Entiende el resultado.</> : <>La seguridad de tu dominio,<br/><em>punto por punto.</em></>}</h1><p className="hero-description">{tool ? tool.text + ' Una comprobación concreta, con evidencia y pasos para mejorar.' : 'Revisa DNS, correo y HTTPS. Obtén las evidencias de cada comprobación y los pasos para corregir tu configuración.'}</p>
-        <form onSubmit={submit} className="audit-form"><label htmlFor="domain">¿Qué dominio quieres comprobar?</label><div className="domain-field"><Globe2 size={21} aria-hidden/><input id="domain" value={domain} onChange={e => setDomain(e.target.value)} placeholder="tudominio.es" required maxLength={253} autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={busy}/><button className="button primary" disabled={busy}>{submitting ? 'Iniciando…' : 'Analizar dominio'}<ArrowRight size={17}/></button></div>
+      {!audit && <section className="hero"><div className="hero-main"><p className="release">Auditoría de dominios</p><h1>{tool ? `Comprobar ${tool.title}` : 'Analizar un dominio'}</h1><p className="hero-description">{tool ? tool.text : 'Consulta la configuración de DNS, correo y HTTPS de tu dominio.'}</p>
+        <form onSubmit={submit} className="audit-form"><label htmlFor="domain">¿Qué dominio quieres comprobar?</label><div className="domain-field"><input id="domain" value={domain} onChange={e => setDomain(e.target.value)} placeholder="tudominio.es" required maxLength={253} autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={busy}/><button className="button primary" disabled={busy}>{submitting ? 'Iniciando…' : 'Analizar dominio'}</button></div>
           <details className="advanced" open={tool?.id === 'dkim'}><summary>¿Tienes un selector DKIM? <ChevronDown size={14}/></summary><label htmlFor="selector">Selector DKIM (opcional)</label><input id="selector" value={selector} onChange={e => setSelector(e.target.value)} placeholder="Ejemplo: selector1" maxLength={100}/><small>Sin selector, DKIM se mostrará como «No verificable».</small></details>
-          <p className="form-note"><LockKeyhole size={13}/> Solo consultas de bajo impacto. Usa dominios propios o autorizados.</p></form></div>
-        <aside className="hero-aside"><span className="card-label">Qué revisamos</span><h2>Cuatro áreas.<br/>Un informe.</h2><p>Configuración pública, evidencias y recomendaciones.</p><ul>{['DNS y resolución', 'Protección del correo', 'Certificados y conexión', 'Cabeceras de tu web'].map((label, i) => <li key={label}><span>0{i + 1}</span>{label}<ArrowUpRight size={15}/></li>)}</ul><div className="card-bottom"><CircleHelp size={15}/> Comprobaciones, no una garantía de seguridad.</div></aside></section>}
+          <p className="form-note">Gratuito, sin registro. Utiliza un dominio propio o autorizado.</p></form></div>
+        <details className="scope"><summary>Qué incluye el análisis</summary><p>Consultas DNS, políticas de correo, certificado TLS y cabeceras HTTP. El informe incluye evidencias, recomendaciones y una copia en PDF.</p><p>No se realizan ataques ni se modifica el dominio. Los resultados reflejan solo las comprobaciones realizadas, no garantizan la seguridad del sistema.</p></details></section>}
       {error && <div className="notice error" role="alert">{error} {audit?.state === 'polling-error' && <button onClick={() => window.location.reload()}>Reintentar consulta</button>}</div>}
       {audit && <section className="results"><a href="/" className="back">← Analizar otro dominio</a><div className="results-heading"><div><span className="eyebrow">Informe de configuración</span><h1>{audit.domain}</h1><p>{audit.cached ? 'Resultado reciente reutilizado (máximo 15 minutos).' : 'Comprobaciones de bajo impacto sobre información pública.'}</p></div>{audit.state === 'completed' && <a className="button secondary" href={`/api/audits/${audit.id}/pdf/`}><Download size={17}/> Descargar PDF</a>}</div>
         {['queued', 'running'].includes(audit.state) && <div className="progress-panel" role="status" aria-live="polite"><strong>{audit.state === 'queued' ? 'En cola. Tu auditoría está preparada.' : 'Comprobando la configuración…'}</strong><progress max={100} value={audit.progress} aria-label="Progreso de auditoría"/><p>{audit.progress}% · El progreso avanza cuando termina cada categoría. Una auditoría completa puede tardar varios minutos.</p></div>}
         {audit.state === 'failed' && <div className="notice error" role="alert">{audit.error} <a href="/">Volver a intentarlo</a></div>}
-        {audit.state === 'completed' && <div className="score-panel"><div className="score-number">{audit.score.value ?? '—'}<span>/100</span></div><div><h2>Una referencia, no un certificado.</h2><p>Cobertura: <strong>{audit.score.coverage}%</strong> · {audit.score.assessed} comprobaciones evaluables de {audit.score.total}.</p><p>La nota solo refleja estas comprobaciones. Un resultado alto no garantiza que el dominio sea seguro.</p><a href="/codigo-abierto/">Cómo calculamos la puntuación <ArrowUpRight size={14}/></a></div></div>}
+        {audit.state === 'completed' && <div className="score-panel"><div className="score-number">{audit.score.value ?? '—'}<span>/100</span></div><div><h2>Resumen del análisis</h2><p>Cobertura: <strong>{audit.score.coverage}%</strong> · {audit.score.assessed} comprobaciones evaluables de {audit.score.total}.</p><p>La nota solo refleja estas comprobaciones. Un resultado alto no garantiza que el dominio sea seguro.</p><a href="/codigo-abierto/">Cómo calculamos la puntuación <ArrowUpRight size={14}/></a></div></div>}
         {audit.findings.length > 0 && <><div className="filter-row"><h2>Resultados por categoría</h2><label>Mostrar <select value={filter} onChange={e => setFilter(e.target.value)}><option value="all">Todos los resultados</option><option value="attention">Recomendaciones y problemas</option><option value="unknown">No verificables</option></select></label></div>
           {Object.entries(categories).map(([key, title]) => { const items = audit.findings.filter(f => f.category === key && (filter === 'all' || filter === 'unknown' && f.status === 'No verificable' || filter === 'attention' && ['Recomendación', 'Advertencia', 'Error'].includes(f.status))); return items.length > 0 && <section className="category" key={key}><h3>{title}<span>{items.length}</span></h3>{items.map(f => <FindingCard key={f.id} item={f}/>)}</section> })}
           {!audit.findings.some(f => filter === 'all' || filter === 'unknown' && f.status === 'No verificable' || filter === 'attention' && ['Recomendación', 'Advertencia', 'Error'].includes(f.status)) && <p>No hay resultados para este filtro.</p>}</>}
       </section>}
-      {!audit && <><section className="principles"><div><Check size={20}/><h3>Sin tocar tu sistema</h3><p>Consultamos. No modificamos.</p></div><div><Check size={20}/><h3>Resultados con contexto</h3><p>Qué ocurre, qué implica y cómo mejorarlo.</p></div><div><Check size={20}/><h3>Tu informe, descargable</h3><p>Guarda el PDF y revísalo a tu ritmo.</p></div></section>
-      <section className="tools-section" id="herramientas"><div className="section-heading"><div><span className="eyebrow">Comprobaciones individuales</span><h2>Revisa una configuración concreta.</h2></div><p>Elige qué quieres comprobar.</p></div><div className="tools-grid">{tools.map(t => <a className="tool-card" key={t.id} href={`/herramientas/${t.id}/`}><t.icon size={25}/><ArrowUpRight className="tool-arrow" size={18}/><h3>{t.title}</h3><p>{t.text}</p></a>)}</div></section>
-      <section className="how"><span className="eyebrow">Cómo funciona</span><h2>Consulta, revisa y corrige.</h2><div>{[['01', 'Escribe tu dominio', 'Sin crear una cuenta ni dejar tu correo.'], ['02', 'Revisamos lo esencial', 'DNS, correo, TLS y cabeceras con límites de uso razonables.'], ['03', 'Entiende y mejora', 'Lee las evidencias y sigue las recomendaciones a tu ritmo.']].map(([n, title, text]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section></>}
-      {!busy && <Interest/>}</>}
-    </main><footer><div><a href="/" className="brand">Aramo.</a><p>Seguridad comprensible. Código abierto.</p><small>Versión local de desarrollo · AGPLv3</small></div><nav aria-label="Legal"><a href="/privacidad/">Privacidad</a><a href="/aviso-legal/">Aviso legal</a><a href="/codigo-abierto/">Código abierto</a></nav><span>DNS · Correo · TLS · HTTP</span></footer></>
+      {!audit && <section className="tools-section" id="herramientas"><h2>Herramientas</h2><p>También puedes hacer una comprobación por separado.</p><div className="tools-grid">{tools.map(t => <a className="tool-card" key={t.id} href={`/herramientas/${t.id}/`}><h3>{t.title}</h3><p>{t.text}</p><span aria-hidden>→</span></a>)}</div></section>}
+
+
+      {!busy && <details className="assistance"><summary>Solicitar ayuda profesional <span>No disponible todavía</span></summary><Interest/></details>}</>}
+    </main><footer><span>Aramo · Código abierto · AGPLv3</span><nav aria-label="Legal"><a href="/privacidad/">Privacidad</a><a href="/aviso-legal/">Aviso legal</a><a href="/codigo-abierto/">Metodología</a></nav></footer></>
 }
 
 createRoot(document.getElementById('root')!).render(<App/>)

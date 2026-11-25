@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7 — 2026-11-25
+
+- Inicio reorganizado como herramienta: formulario compacto, listado de comprobaciones y ayuda desplegable.
+- Eliminados eslogan, panel lateral, tarjetas promocionales y pasos redundantes.
+- Se mantienen el rojo, los dos temas, informes, PDF y formulario de interés opcional.
+- Build y 10 pruebas funcionales correctos; 12 vistas sin overflow ni errores JavaScript.
+
 ## 0.1.6 — 2026-11-25
 
 - Identidad roja con fondos neutros y variantes accesibles claro/oscuro.

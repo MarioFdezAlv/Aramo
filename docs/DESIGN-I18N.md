@@ -1,0 +1,81 @@
+# Diseño público e idiomas — 2026-11-26
+
+## Objetivo
+
+Aramo es una herramienta gratuita y abierta para comprobar dominios y descargar informes.
+El modelo de Mario es cobrar por corregir problemas, no cobrar por la auditoría ni vender
+una suscripción SaaS. También sirve de escaparate profesional. No se han inventado
+precios, clientes, testimonios, certificaciones ni enlaces a un repositorio remoto.
+La contratación y las tarifas siguen pendientes de definición; el formulario actual
+registra interés, no envía correos ni acepta pagos.
+
+## Referencias consultadas
+
+- https://www.hardenize.com/ — acceso directo a una comprobación de dominio y explicación
+  del producto antes del formulario. Se toma el patrón de tarea principal visible,
+  no sus claims comerciales ni su monitorización.
+- https://proton.me/business — jerarquía editorial, separación de beneficios y acciones,
+  explicación de confianza y apertura. No se trasladan sus certificaciones a Aramo.
+- https://www.cloudflare.com/application-services/ — agrupar por problema/área, evitando
+  presentar una lista de siglas sin contexto.
+
+Se conserva la identidad burdeos y el logotipo tipográfico. La portada incorpora un
+formulario con jerarquía, tres pasos, herramientas individuales y un bloque de apertura.
+Se reducen sombras decorativas; los estados conservan etiquetas, no solo colores.
+El favicon es un SVG propio. No hay fuentes, imágenes o traducciones externas en ejecución.
+
+## Idiomas
+
+17 opciones: es, ca (catalán/valenciano), gl, eu, oc (aranés), ast, en, fr, de, pt, it,
+nl, pl, ar, zh (simplificado), ja y ko. Aranés usa `lang="oc-ES-aranes"`; chino,
+`lang="zh-Hans"`. Árabe cambia la dirección del documento a RTL. Dominios y evidencias
+mantienen dirección LTR cuando procede.
+
+- 155 entradas de interfaz por idioma, incluidas páginas informativas, formularios,
+  navegación, categorías y estados. Catálogos en `frontend/src/locales/*.json`.
+- El castellano es el idioma predeterminado. `?lang=` tiene prioridad sobre la preferencia
+  guardada. La elección explícita nunca se sustituye por la del navegador.
+- Se conserva el idioma en enlaces internos y en la URL del informe, incluso sin storage.
+- Cambio de idioma sin recargar formularios ni perder dominio, selector o resultados.
+- Carga separada de los catálogos: solo se descarga el idioma solicitado.
+- Las traducciones son borradores elaborados con IA, sin revisión de hablantes nativos.
+  Especialmente aranés, asturiano y euskera requieren revisión lingüística antes de difusión.
+  Las traducciones legales no convierten los borradores existentes en documentos legales finales.
+
+### Límite explícito
+
+El contenido técnico dinámico generado por el backend y el PDF permanece en castellano.
+La interfaz muestra una nota al consultar informes en otro idioma; no se presenta como
+una traducción integral de los informes. Las evidencias no se envían a traductores ni se
+alteran. Algunos errores específicos del backend también pueden conservar el original.
+La siguiente fase para informes multilingües exige claves estables para mensajes del motor,
+catálogos técnicos revisados y fuentes PDF compatibles con CJK y escritura árabe.
+
+## Validación
+
+`npm run check:locales` verifica correspondencia entre selector y archivos, paridad de
+claves, valores no vacíos y cobertura de las llamadas estáticas a `t()`. Forma parte del build.
+Las pruebas existentes verifican navegación, tema, polling, evidencia escapada, filtro,
+PDF, errores del servidor e interés con código de eliminación en escritorio y móvil.
+Las comprobaciones adicionales de navegador se guardan en `output/playwright/`.
+
+Resultado verificado: build correcto y 10/10 pruebas funcionales. Matriz de navegador:
+272 combinaciones (17 idiomas × 4 rutas × 2 temas × 2 tamaños), HTTP 200, sin overflow
+horizontal ni errores JavaScript. Verificados además cambio de idioma sin perder el
+dominio escrito, navegación y recarga persistentes, storage bloqueado y ancho de 320 px.
+Los informes de la matriz utilizan respuestas API simuladas; no equivalen a un escaneo
+real ni a una verificación del contenedor Docker actualizado.
+
+## Aplicación local
+
+La revisión no publica nada, no cambia puertos y mantiene `noindex`.
+Docker requiere contraseña del propietario en este host. Con los servicios existentes
+sanos, reconstruir únicamente el frontend:
+
+```bash
+cd /home/mario/Aramo
+sudo docker compose up -d --build --no-deps frontend
+```
+
+No se cambia el backend, la base de datos ni los volúmenes. Verificar después
+http://localhost:8090 y la dirección LAN configurada.

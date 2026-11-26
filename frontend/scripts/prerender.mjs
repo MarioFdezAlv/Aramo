@@ -2,8 +2,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 const html = await readFile('dist/index.html', 'utf8')
 const pages = {
   'sobre-nosotros': ['Sobre el proyecto', 'Plataforma gratuita y abierta de comprobaciones de seguridad de dominios.'],
-  'privacidad': ['Privacidad', 'Información sobre informes, conservación, datos de interés y eliminación. Borrador local.'],
-  'aviso-legal': ['Aviso legal', 'Alcance de las comprobaciones y límites del servicio. Borrador local.'],
+  'privacidad': ['Privacidad', 'Información sobre informes, conservación y eliminación de datos.'],
+  'aviso-legal': ['Aviso legal', 'Alcance de las comprobaciones y límites del servicio.'],
   'codigo-abierto': ['Código abierto', 'AGPLv3. Metodología transparente y puntuación orientativa, no una garantía de seguridad.'],
   'herramientas/dns': ['Comprobar DNS', 'Revisa registros A, AAAA, MX, NS, TXT y el estado de DNSSEC.'],
   'herramientas/spf': ['Comprobar SPF', 'Revisa políticas SPF, registros múltiples, includes y límites de consultas.'],

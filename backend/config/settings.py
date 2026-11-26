@@ -58,3 +58,8 @@ SECURE_REFERRER_POLICY = 'no-referrer'
 X_FRAME_OPTIONS = 'DENY'
 SCANNER_URL = os.environ.get('SCANNER_URL', 'http://scanner:9000/scan')
 SCANNER_TOKEN = os.environ.get('SCANNER_TOKEN', '')
+
+from .public_site import load_site, production_security  # noqa: E402
+
+PUBLIC_SITE = load_site(os.environ.get('PUBLIC_SITE_FILE'), os.environ.get('ARAMO_ENV') == 'production')
+globals().update(production_security(os.environ, PUBLIC_SITE))

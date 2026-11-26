@@ -153,5 +153,6 @@
   "No se pudo completar la solicitud.": "Ezin izan da eskaera osatu.",
   "Interés registrado.": "Interesa erregistratu da.",
   "El contenido técnico del informe y el PDF se conservan en español.": "Txostenaren eduki teknikoa eta PDFa gaztelaniaz mantentzen dira.",
-  "Solo se usan cookies técnicas de CSRF y, para administradores, de sesión. La preferencia de tema se guarda en tu navegador. No hay seguimiento publicitario. Las estadísticas son agregadas. El idioma elegido también se guarda en tu navegador.": "CSRF cookie teknikoak eta administratzaileen saioko cookieak soilik erabiltzen dira. Gaiaren hobespena zure nabigatzailean gordetzen da. Ez dago publizitate-jarraipenik. Estatistikak agregatuak dira. Aukeratutako hizkuntza ere nabigatzailean gordetzen da."
+  "Solo se usan cookies técnicas de CSRF y, para administradores, de sesión. La preferencia de tema se guarda en tu navegador. No hay seguimiento publicitario. Las estadísticas son agregadas. El idioma elegido también se guarda en tu navegador.": "CSRF cookie teknikoak eta administratzaileen saioko cookieak soilik erabiltzen dira. Gaiaren hobespena zure nabigatzailean gordetzen da. Ez dago publizitate-jarraipenik. Estatistikak agregatuak dira. Aukeratutako hizkuntza ere nabigatzailean gordetzen da.",
+  "El análisis y el PDF son gratuitos. Contacta para confirmar el precio y el alcance de la reparación antes de contratar.": "Analisia eta PDFa doakoak dira. Jarri harremanetan konponketaren prezioa eta irismena baieztatzeko, kontratatu aurretik."
 }

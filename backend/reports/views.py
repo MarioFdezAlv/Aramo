@@ -2,6 +2,7 @@ from io import BytesIO
 from xml.sax.saxutils import escape
 
 from django.http import HttpResponse
+from django.conf import settings
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from reportlab.lib import colors
@@ -18,7 +19,7 @@ def pdf(request, id):
         return Response({'detail': 'El informe todavía no está disponible.'}, status=409)
     output = BytesIO()
     styles = getSampleStyleSheet()
-    styles['Title'].textColor = colors.HexColor('#17665a')
+    styles['Title'].textColor = colors.HexColor('#70283f')
     story = [Paragraph('Aramo · Informe de seguridad', styles['Title'])]
 
     def paragraph(text, style='BodyText'):
@@ -36,6 +37,15 @@ def pdf(request, id):
                            ('Recomendación', 'recommendation')]:
             paragraph(f"{label}: {finding[key]}")
         paragraph('Documentación: ' + ', '.join(finding['docs']))
+    if settings.PUBLIC_SITE:
+        site = settings.PUBLIC_SITE
+        paragraph('Asistencia profesional opcional', 'Heading1')
+        paragraph('El análisis y este PDF son gratuitos. No necesitas contratar ningún servicio para usar Aramo.')
+        for offer in site['offers']:
+            paragraph(f"{offer['title']} · {offer['price']}", 'Heading2')
+            paragraph(offer['scope'])
+        paragraph(f"Contacto: {site['owner']} · {site['email']} · {site['origin']}")
+        paragraph(f"Código fuente: {site['repository']}")
     SimpleDocTemplate(output, title='Informe de seguridad · Aramo', author='Aramo',
                       leftMargin=40, rightMargin=40).build(story)
     response = HttpResponse(output.getvalue(), content_type='application/pdf')

@@ -6,8 +6,9 @@ Aramo es una herramienta gratuita y abierta para comprobar dominios y descargar 
 El modelo de Mario es cobrar por corregir problemas, no cobrar por la auditoría ni vender
 una suscripción SaaS. También sirve de escaparate profesional. No se han inventado
 precios, clientes, testimonios, certificaciones ni enlaces a un repositorio remoto.
-La contratación y las tarifas siguen pendientes de definición; el formulario actual
-registra interés, no envía correos ni acepta pagos.
+La contratación y las tarifas siguen pendientes de definición. En modo local el formulario
+registra interés, no envía correos ni acepta pagos. El nuevo modo público configura tarifas
+y contacto directo: véase [preparación del lanzamiento](LAUNCH.md).
 
 ## Referencias consultadas
 

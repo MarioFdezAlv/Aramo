@@ -1,0 +1,6 @@
+# Compose >=2.24.4: override, do not append host-specific LAN/Tailscale binds.
+services:
+  frontend:
+    ports: !override
+      - "127.0.0.1:8090:8080"
+      - "127.0.0.1:8091:8081"

@@ -153,5 +153,6 @@
   "No se pudo completar la solicitud.": "リクエストを完了できませんでした。",
   "Interés registrado.": "関心を登録しました。",
   "El contenido técnico del informe y el PDF se conservan en español.": "レポートの技術的な内容とPDFはスペイン語のままです。",
-  "Solo se usan cookies técnicas de CSRF y, para administradores, de sesión. La preferencia de tema se guarda en tu navegador. No hay seguimiento publicitario. Las estadísticas son agregadas. El idioma elegido también se guarda en tu navegador.": "技術的なCSRF Cookieと管理者用セッションCookieのみを使用します。テーマの設定はブラウザーに保存されます。広告追跡はありません。統計は集計されます。 言語設定もブラウザーに保存されます。"
+  "Solo se usan cookies técnicas de CSRF y, para administradores, de sesión. La preferencia de tema se guarda en tu navegador. No hay seguimiento publicitario. Las estadísticas son agregadas. El idioma elegido también se guarda en tu navegador.": "技術的なCSRF Cookieと管理者用セッションCookieのみを使用します。テーマの設定はブラウザーに保存されます。広告追跡はありません。統計は集計されます。 言語設定もブラウザーに保存されます。",
+  "El análisis y el PDF son gratuitos. Contacta para confirmar el precio y el alcance de la reparación antes de contratar.": "分析とPDFは無料です。修正を依頼する前に、料金と対応範囲をお問い合わせください。"
 }

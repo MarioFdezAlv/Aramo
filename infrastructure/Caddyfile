@@ -1,0 +1,11 @@
+{
+    email {$ACME_EMAIL}
+    admin off
+}
+{$PUBLIC_HOST} {
+    header Strict-Transport-Security "max-age=31536000"
+    # No access log: report UUIDs and client addresses are not retained here.
+    reverse_proxy frontend:8080 {
+        header_up X-Client-IP {remote_host}
+    }
+}

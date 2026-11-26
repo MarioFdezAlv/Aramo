@@ -1,5 +1,6 @@
 import hashlib
 import secrets
+from django.conf import settings
 
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers
@@ -27,6 +28,8 @@ class LeadSerializer(serializers.Serializer):
 
 @api_view(['POST'])
 def create(request):
+    if settings.PUBLIC_SITE:
+        return Response({'detail': 'Contacta directamente mediante el correo publicado en la web.'}, status=410)
     data = LeadSerializer(data=request.data)
     data.is_valid(raise_exception=True)
     if not consume(request, 'lead', 3, 3600):

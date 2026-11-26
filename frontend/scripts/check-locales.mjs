@@ -15,15 +15,17 @@ for (const name of names) {
     assert(value.trim(), `${name}: empty translation for ${key}`)
   }
 }
-const code = await readFile(new URL('../src/main.tsx', import.meta.url), 'utf8')
-const source = ts.createSourceFile('main.tsx', code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
 const invariant = new Set(['Aramo', 'DNS', 'SPF', 'DKIM', 'DMARC', 'SSL / TLS', 'tudominio.es', 'tu@dominio.es'])
-function visit(node) {
-  if (ts.isCallExpression(node) && node.expression.getText(source) === 't' && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
-    const value = node.arguments[0].text
-    assert(value in base || invariant.has(value), `Uncatalogued UI message: ${value}`)
+for (const file of (await readdir(new URL('../src/', import.meta.url))).filter(name => name.endsWith('.tsx'))) {
+  const code = await readFile(new URL(`../src/${file}`, import.meta.url), 'utf8')
+  const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  function visit(node) {
+    if (ts.isCallExpression(node) && node.expression.getText(source) === 't' && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
+      const value = node.arguments[0].text
+      assert(value in base || invariant.has(value), `Uncatalogued UI message: ${value}`)
+    }
+    ts.forEachChild(node, visit)
   }
-  ts.forEachChild(node, visit)
+  visit(source)
 }
-visit(source)
 console.log(`${names.length} locales × ${Object.keys(base).length} messages: complete; UI keys verified.`)

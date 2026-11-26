@@ -15,6 +15,7 @@ jobs:
         ports: ["5432:5432"]
         options: --health-cmd "pg_isready -U auditor" --health-interval 5s --health-timeout 3s --health-retries 20
     env:
+      COMPOSE_FILE: docker-compose.yml:infrastructure/compose.ci.yml
       DJANGO_SECRET_KEY: ci-only-key-not-for-deployment
       POSTGRES_PASSWORD: ci-only-password
       POSTGRES_HOST: 127.0.0.1

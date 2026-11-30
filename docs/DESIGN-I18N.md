@@ -126,3 +126,12 @@ con su licencia. No hay peticiones de fuentes a terceros en tiempo de ejecución
 Se elimina la cruz y el sello sobresale físicamente a la derecha: 24 px en escritorio,
 16 px en móvil, incluso con interfaz RTL. Fuentes cargadas y geometría comprobadas en
 navegador; build y ocho combinaciones de tamaños/es-ar correctos.
+
+### DKIM sin saltos ni hueco reservado
+
+El editor DKIM se despliega como panel flotante anclado al botón, en lugar de ocupar
+espacio vacío cuando está cerrado. Cierre con Escape, clic exterior o salida del foco;
+el selector escrito se conserva. No es modal ni bloquea el resto del formulario.
+Verificadas medidas idénticas del hero, texto izquierdo y formulario antes/después en
+34 combinaciones (17 idiomas × 390/1440 px), más teclado y cierre exterior. Build y
+10 pruebas existentes correctos. Captura: `output/playwright/dkim-popover-mobile.png`.

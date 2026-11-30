@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, ArrowUpRight, ChevronDown, Download, Globe2, LockKeyhole,
   Mail, Menu, ShieldCheck, X } from 'lucide-react'
@@ -84,6 +84,15 @@ function App() {
   const path = window.location.pathname.replace(/\/?$/, '/')
   const tool = tools.find(t => path === `/herramientas/${t.id}/`)
   const [dkimOpen, setDkimOpen] = useState(tool?.id === 'dkim')
+  const dkimPanel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!dkimOpen) return
+    const outside = (event: PointerEvent) => {
+      if (!dkimPanel.current?.contains(event.target as Node)) setDkimOpen(false)
+    }
+    document.addEventListener('pointerdown', outside)
+    return () => document.removeEventListener('pointerdown', outside)
+  }, [dkimOpen])
   const information = info[path]
   const [menu, setMenu] = useState(false), [domain, setDomain] = useState(''), [selector, setSelector] = useState('')
   const [audit, setAudit] = useState<Audit | null>(null), [error, setError] = useState(''), [submitting, setSubmitting] = useState(false)
@@ -123,7 +132,7 @@ function App() {
       {!audit && <section className="hero"><div className="hero-main"><p className="release">{t("Seguridad que puedes entender")}</p><h1>{tool ? `${t("Comprobar")} ${t(tool.title)}` : t("Analizar un dominio")}</h1><p className="hero-description">{tool ? t(tool.text) : t("Descubre qué está bien, qué necesita atención y cómo mejorar la seguridad de tu web y tu correo.")}</p><p className="hero-caption"><ShieldCheck size={17}/>{t("Análisis gratuito · Sin registro")}</p><a className="hero-link" href="#como-funciona">{t("Qué encontrarás en tu informe")}<ArrowRight size={16}/></a><DomainMap/></div><div className="analysis-workspace">
         <div className="workspace-heading"><Globe2 size={20}/><span>{t("Tu dominio, bajo la lupa")}</span><span className="free-tag">{t("Gratis")}</span></div>
         <form onSubmit={submit} className="audit-form"><label htmlFor="domain">{t("¿Qué dominio quieres comprobar?")}</label><div className="domain-field"><input dir="ltr" id="domain" value={domain} onChange={e => setDomain(e.target.value)} placeholder={t("tudominio.es")} required maxLength={253} autoComplete="off" autoCapitalize="none" spellCheck={false} disabled={busy}/><button className="button primary" disabled={busy}>{submitting ? t("Iniciando…") : t("Analizar dominio")}</button></div>
-          <div className="advanced"><button type="button" className="advanced-toggle" aria-expanded={dkimOpen} aria-controls="dkim-fields" onClick={() => setDkimOpen(open => !open)}>{t("¿Tienes un selector DKIM?")}<ChevronDown size={14} aria-hidden/></button><div id="dkim-fields" className={dkimOpen ? 'advanced-fields' : 'advanced-fields is-collapsed'} aria-hidden={!dkimOpen} inert={!dkimOpen}><label htmlFor="selector">{t("Selector DKIM (opcional)")}</label><input dir="ltr" id="selector" value={selector} onChange={e => setSelector(e.target.value)} placeholder={t("Ejemplo: selector1")} maxLength={100}/><small>{t("Sin selector, DKIM se mostrará como «No verificable».")}</small></div></div>
+          <div className="advanced" ref={dkimPanel} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDkimOpen(false) }} onKeyDown={e => { if (e.key === 'Escape' && dkimOpen) { e.preventDefault(); setDkimOpen(false); dkimPanel.current?.querySelector('button')?.focus() } }}><button type="button" className="advanced-toggle" aria-expanded={dkimOpen} aria-controls="dkim-fields" onClick={() => setDkimOpen(open => !open)}>{t("¿Tienes un selector DKIM?")}<ChevronDown size={14} aria-hidden/></button><div id="dkim-fields" className={dkimOpen ? 'advanced-fields' : 'advanced-fields is-collapsed'} aria-hidden={!dkimOpen} inert={!dkimOpen}><label htmlFor="selector">{t("Selector DKIM (opcional)")}</label><input dir="ltr" id="selector" value={selector} onChange={e => setSelector(e.target.value)} placeholder={t("Ejemplo: selector1")} maxLength={100}/><small>{t("Sin selector, DKIM se mostrará como «No verificable».")}</small></div></div>
           <p className="form-note">{t("Utiliza un dominio propio o autorizado.")}</p><div className="workspace-foot"><Download size={15}/><span>{t("Informe PDF incluido")}</span><span>{t("DNS · Correo · TLS · HTTP")}</span></div></form>
         <details className="scope"><summary>{t("Qué incluye el análisis")}</summary><p>{t("Consultas DNS, políticas de correo, certificado TLS y cabeceras HTTP. El informe incluye evidencias, recomendaciones y una copia en PDF.")}</p><p>{t("No se realizan ataques ni se modifica el dominio. Los resultados reflejan solo las comprobaciones realizadas, no garantizan la seguridad del sistema.")}</p></details></div></section>}
       {error && <div className="notice error" role="alert">{t(error)} {audit?.state === 'polling-error' && <button onClick={() => window.location.reload()}>{t("Reintentar consulta")}</button>}</div>}

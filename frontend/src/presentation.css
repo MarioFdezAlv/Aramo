@@ -84,9 +84,13 @@ body { background: var(--bg); }
 .advanced-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; text-align: start; }
 .advanced-toggle:hover { color: var(--text); }
 .advanced-toggle[aria-expanded=true] > svg { transform: rotate(180deg); }
-/* Preserve the natural, translated content height; no fixed-height clipping. */
-.advanced-fields { display: flow-root; }
-.advanced-fields.is-collapsed { visibility: hidden; pointer-events: none; }
+/* Anchored editor: only the trigger participates in the form layout. */
+.advanced { position: relative; }
+.advanced-fields { position: absolute; inset-inline: 0; top: calc(100% + 10px); z-index: 5; padding: 18px; border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 8px; background: var(--surface); box-shadow: 0 12px 32px #0005; }
+.advanced-fields.is-collapsed { display: none; }
+.advanced-fields label { margin: 0 0 10px; font-size: 13px; }
+.advanced-fields input { width: 100%; max-width: none; background: var(--bg); font-size: 16px; }
+.advanced-fields small { margin-top: 10px; font-size: 12px; line-height: 1.5; }
 .how-section { border: 0; padding: 20px 0 64px; }
 .section-heading { max-width: 720px; }
 .eyebrow { color: var(--accent); font-weight: 600; }

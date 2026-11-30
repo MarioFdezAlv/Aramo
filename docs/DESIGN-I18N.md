@@ -80,3 +80,23 @@ sudo docker compose up -d --build --no-deps frontend
 
 No se cambia el backend, la base de datos ni los volúmenes. Verificar después
 http://localhost:8090 y la dirección LAN configurada.
+
+## Revisión visual — 2026-11-30
+
+Petición: más presencia y menos austeridad, sin cambiar el funcionamiento del análisis.
+Referencias consultadas: [Internet.nl](https://internet.nl/) (herramientas por ámbito),
+[MDN Observatory](https://developer.mozilla.org/en-US/observatory) (enfoque en análisis
+y explicación) y [Security Headers](https://securityheaders.com/) (acción directa).
+No se reproducen sus estadísticas, puntuaciones ni marcas.
+
+- Nueva portada burdeos, tipografía sans de mayor escala y panel de análisis protagonista.
+- Diagrama SVG decorativo DNS/dominio/TLS, sin resultados ni estados ficticios.
+- Catálogo de seis herramientas en cuadrícula, proceso en tres pasos e informes
+  con mejor separación de resumen, categorías y evidencia.
+- Conservados marca, traducciones, controles, RTL, contraste por tema y foco de teclado.
+  Sin dependencias ni fuentes remotas. `presentation.css` concentra la nueva capa visual.
+- Build y 10 pruebas existentes pasan. Navegador: 32 combinaciones de cuatro rutas,
+  dos temas, español/árabe y 1440/390 px; HTTP 200, sin overflow ni errores JavaScript.
+  Capturas inspeccionadas en `output/playwright/polish-*.png`; informes simulados.
+- Docker no accesible y `sudo -n` exige contraseña: aplicación al contenedor pendiente,
+  usando el comando de la sección anterior. No se han cambiado puertos ni backend.

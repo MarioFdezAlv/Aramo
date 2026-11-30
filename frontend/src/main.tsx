@@ -114,7 +114,7 @@ function App() {
   }
   const unknownPath = !tool && !information && !['/', '/auditoria/'].includes(path)
   if (import.meta.env.VITE_PUBLIC_RELEASE === 'true' && !site) return <main className="prose" role="status"><h1>Aramo</h1><p>{loaded ? t('No se pudo conectar al servidor. Inténtalo más tarde.') : t('Iniciando…')}</p></main>
-  return <><a className="skip" href="#main">{t("Saltar al contenido")}</a><header className="header"><a href={localizedHref("/")} className="brand" aria-label={t("Aramo, inicio")}><span>{t("Aramo")}</span><span className="brand-origin" lang="ast" dir="ltr"><svg className="asturias-mark" viewBox="0 0 26 20" aria-hidden="true"><rect width="26" height="20" rx="2" fill="#0864b4"/><path d="M13 3v14M6 7h14" stroke="#ffda44" strokeWidth="2"/><circle cx="13" cy="7" r="2" fill="#ffda44"/></svg>fecho n’Asturies</span></a>
+  return <><a className="skip" href="#main">{t("Saltar al contenido")}</a><header className="header"><a href={localizedHref("/")} className="brand" aria-label={t("Aramo, inicio")}><span>{t("Aramo")}</span><span className="brand-origin" lang="ast" dir="ltr">fecho n’Asturies</span></a>
     <nav aria-label={t("Principal")} className={menu ? 'nav open' : 'nav'}><a href={localizedHref("/#herramientas")}>{t("Herramientas")}</a><a href={localizedHref("/sobre-nosotros/")}>{t("El proyecto")}</a><a href={localizedHref("/codigo-abierto/")}>{t("Código abierto")}<ArrowUpRight size={14}/></a></nav>
     <div className="header-actions"><LanguagePicker locale={locale} onChange={changeLocale}/><button className="icon-button mobile-menu" aria-label={t("Menú")} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header>
     <main id="main">

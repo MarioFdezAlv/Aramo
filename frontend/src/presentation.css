@@ -1,6 +1,8 @@
 /* Public-facing visual system. Self-hosted brand font; no remote runtime requests. */
-@font-face { font-family: 'Aramo Brand'; src: url('/fonts/aramo-space-grotesk-700.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Peachy Rebels'; src: url('/fonts/PeachyRebelsRegular-wo8g9.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/InterVariable.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
 :root {
+  font-family: 'Inter',ui-sans-serif,system-ui,sans-serif;
   --bg: #f7f5f2;
   --soft: #eee9e6;
   --stage: #4b1f33;
@@ -45,9 +47,8 @@ body { background: var(--bg); }
 }
 .header, main, footer { max-width: 1280px; }
 .header { min-height: 88px; border-bottom: 0; }
-.brand { display: flex; flex-direction: column; flex-shrink: 0; gap: 2px; font-family: 'Aramo Brand',ui-sans-serif,sans-serif; font-size: 48px; line-height: 1; letter-spacing: -.055em; font-weight: 700; }
-.brand-origin { display: flex; align-items: center; gap: 5px; align-self: flex-end; font: 10px/1.4 ui-sans-serif,system-ui,sans-serif; letter-spacing: .015em; color: var(--muted); }
-.asturias-mark { width: 13px; height: 10px; flex-shrink: 0; }
+.brand { position: relative; display: inline-block; flex-shrink: 0; margin-inline-end: 24px; padding-bottom: 18px; font-family: 'Peachy Rebels',ui-sans-serif,sans-serif; font-size: 52px; line-height: 1; letter-spacing: .01em; font-weight: 400; direction: ltr; }
+.brand-origin { position: absolute; right: -24px; bottom: 0; white-space: nowrap; font: 12px/1.4 'Peachy Rebels',ui-sans-serif,sans-serif; letter-spacing: .08em; color: var(--muted); }
 .nav a { font-weight: 500; }
 .hero {
   position: relative; isolation: isolate; grid-template-columns: 1fr 1fr;
@@ -130,7 +131,8 @@ body { background: var(--bg); }
 .prose article { padding: 20px 0; border-top: 1px solid var(--line); }
 .prose article h3 { margin-bottom: 8px; }
 footer { border-top: 1px solid var(--line); padding-top: 28px; padding-bottom: 32px; }
-[dir=rtl] .hero h1 { font-family: Tahoma,Arial,sans-serif; font-size: clamp(34px,4vw,52px); }
+[dir=rtl] .hero h1 { font-family: inherit; font-size: clamp(34px,4vw,52px); }
+[dir=rtl] .prose h1 { font-family: inherit; }
 @media(max-width:1000px) {
   .hero { gap: 28px; padding: 34px; }
   .analysis-workspace { padding: 24px; }
@@ -152,8 +154,8 @@ footer { border-top: 1px solid var(--line); padding-top: 28px; padding-bottom: 3
 @media(max-width:540px) {
   .header, main, footer { padding-inline: 16px; }
   .header { min-height: 76px; }
-  .brand { font-size: 40px; }
-  .brand-origin { font-size: 9px; }
+  .brand { font-size: 44px; margin-inline-end: 16px; padding-bottom: 15px; }
+  .brand-origin { font-size: 10px; right: -16px; }
   .hero { padding: 26px 18px 18px; border-radius: 14px; }
   .hero h1 { font-size: 39px; }
   .hero-description { font-size: 15px; }

@@ -115,3 +115,14 @@ No se reproducen sus estadísticas, puntuaciones ni marcas.
 - Verificado buscador, alias, teclado, estado vacío, cierre exterior, persistencia y
   conservación del dominio escrito. Ocho combinaciones es/ar a 320/390/768/1440 px:
   sin overflow ni errores JS. Build y 10 pruebas existentes pasan.
+
+### Tipografía igual a Concertia
+
+Por petición posterior del titular, se sustituye Space Grotesk por las fuentes de
+`Concertia/apps/web/src/styles/fonts.ts`: Peachy Rebels para marca y sello, e Inter
+para interfaz y encabezados (fallback del sistema para escrituras no cubiertas).
+Peachy Rebels se copia del activo local de Concertia; Inter variable se aloja localmente
+con su licencia. No hay peticiones de fuentes a terceros en tiempo de ejecución.
+Se elimina la cruz y el sello sobresale físicamente a la derecha: 24 px en escritorio,
+16 px en móvil, incluso con interfaz RTL. Fuentes cargadas y geometría comprobadas en
+navegador; build y ocho combinaciones de tamaños/es-ar correctos.

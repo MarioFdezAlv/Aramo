@@ -154,5 +154,7 @@
   "Interés registrado.": "Interest registered.",
   "El contenido técnico del informe y el PDF se conservan en español.": "The technical report content and PDF remain in Spanish.",
   "Solo se usan cookies técnicas de CSRF y, para administradores, de sesión. La preferencia de tema se guarda en tu navegador. No hay seguimiento publicitario. Las estadísticas son agregadas. El idioma elegido también se guarda en tu navegador.": "Only technical CSRF cookies and administrator session cookies are used. Your theme preference is stored in your browser. There is no advertising tracking. Statistics are aggregated. Your language preference is also stored in your browser.",
-  "El análisis y el PDF son gratuitos. Contacta para confirmar el precio y el alcance de la reparación antes de contratar.": "The analysis and PDF are free. Contact us to confirm the price and scope of the fix before booking."
+  "El análisis y el PDF son gratuitos. Contacta para confirmar el precio y el alcance de la reparación antes de contratar.": "The analysis and PDF are free. Contact us to confirm the price and scope of the fix before booking.",
+  "Buscar idioma": "Search languages",
+  "No se encontraron idiomas.": "No languages found."
 }

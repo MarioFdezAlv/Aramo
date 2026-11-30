@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test'
 
-test('home, theme, navigation and responsive layout', async ({ page }, testInfo) => {
+test('home stays dark, navigation and responsive layout', async ({ page }, testInfo) => {
+  await page.addInitScript(() => localStorage.setItem('aramo-theme', 'light'))
   await page.goto('/')
   await expect(page.getByRole('heading', { name: /Analizar un dominio/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Activar modo oscuro' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await page.getByRole('button', { name: 'Activar modo claro' }).click()
+  await expect(page.getByRole('button', { name: /Activar modo/ })).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy()
   await page.screenshot({ path: `../output/playwright/home-${testInfo.project.name}.png`, fullPage: true })
   await page.locator('.tool-card').filter({ hasText: 'DKIM' }).click()

@@ -154,5 +154,7 @@
   "Interés registrado.": "관심이 등록되었습니다.",
   "El contenido técnico del informe y el PDF se conservan en español.": "보고서의 기술 내용과 PDF는 스페인어로 유지됩니다.",
   "Solo se usan cookies técnicas de CSRF y, para administradores, de sesión. La preferencia de tema se guarda en tu navegador. No hay seguimiento publicitario. Las estadísticas son agregadas. El idioma elegido también se guarda en tu navegador.": "CSRF 기술 쿠키와 관리자 세션 쿠키만 사용합니다. 테마 설정은 브라우저에 저장됩니다. 광고 추적은 없습니다. 통계는 집계됩니다. 언어 설정도 브라우저에 저장됩니다.",
-  "El análisis y el PDF son gratuitos. Contacta para confirmar el precio y el alcance de la reparación antes de contratar.": "분석과 PDF는 무료입니다. 수정을 의뢰하기 전에 연락하여 가격과 작업 범위를 확인하세요."
+  "El análisis y el PDF son gratuitos. Contacta para confirmar el precio y el alcance de la reparación antes de contratar.": "분석과 PDF는 무료입니다. 수정을 의뢰하기 전에 연락하여 가격과 작업 범위를 확인하세요.",
+  "Buscar idioma": "언어 검색",
+  "No se encontraron idiomas.": "언어를 찾을 수 없습니다."
 }

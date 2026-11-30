@@ -154,5 +154,7 @@
   "Interés registrado.": "意向已登记。",
   "El contenido técnico del informe y el PDF se conservan en español.": "报告的技术内容和 PDF 目前保留西班牙语。",
   "Solo se usan cookies técnicas de CSRF y, para administradores, de sesión. La preferencia de tema se guarda en tu navegador. No hay seguimiento publicitario. Las estadísticas son agregadas. El idioma elegido también se guarda en tu navegador.": "仅使用 CSRF 技术 Cookie 和管理员会话 Cookie。主题偏好保存在浏览器中。没有广告跟踪。统计数据经过汇总。 语言偏好也保存在浏览器中。",
-  "El análisis y el PDF son gratuitos. Contacta para confirmar el precio y el alcance de la reparación antes de contratar.": "分析和 PDF 报告均免费。委托修复前，请先联系确认价格和修复范围。"
+  "El análisis y el PDF son gratuitos. Contacta para confirmar el precio y el alcance de la reparación antes de contratar.": "分析和 PDF 报告均免费。委托修复前，请先联系确认价格和修复范围。",
+  "Buscar idioma": "搜索语言",
+  "No se encontraron idiomas.": "未找到语言。"
 }

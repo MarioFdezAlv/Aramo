@@ -1,4 +1,5 @@
-/* Public-facing visual system. No external fonts, dependencies or simulated scores. */
+/* Public-facing visual system. Self-hosted brand font; no remote runtime requests. */
+@font-face { font-family: 'Aramo Brand'; src: url('/fonts/aramo-space-grotesk-700.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
 :root {
   --bg: #f7f5f2;
   --soft: #eee9e6;
@@ -22,9 +23,31 @@
   --action-hover: #98506c;
 }
 body { background: var(--bg); }
+.language-search { position: relative; min-width: 0; }
+.language-trigger { display: flex; align-items: center; gap: 7px; min-height: 42px; padding: 8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-size: 12px; }
+.language-trigger:hover { background: var(--soft); }
+.language-trigger > span { max-width: 115px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.language-popover { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); width: min(280px,calc(100vw - 32px)); z-index: 30; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 12px 36px #0002; }
+.language-search-field { display: flex; align-items: center; gap: 8px; margin: 4px 4px 8px; padding: 10px; background: var(--bg); border-radius: 6px; color: var(--muted); }
+.language-search-field input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--text); font-size: 14px; }
+.language-options { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; }
+.language-options li { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 10px 12px; border-radius: 5px; font-size: 14px; cursor: pointer; }
+.language-options li.active { background: var(--soft); }
+.language-options li[aria-selected=true] { color: var(--accent); font-weight: 600; }
+.language-options small { margin-inline-start: auto; font-size: 10px; }
+.language-empty { font-size: 13px; padding: 12px; margin: 0; }
+@media(max-width:540px) {
+  .header { position: relative; }
+  .language-search { position: static; }
+  .language-popover { inset-inline: 16px; width: auto; }
+  .language-trigger > svg:first-child { display: none; }
+  .language-trigger > span { max-width: 90px; }
+}
 .header, main, footer { max-width: 1280px; }
 .header { min-height: 88px; border-bottom: 0; }
-.brand { font-size: 35px; }
+.brand { display: flex; flex-direction: column; flex-shrink: 0; gap: 2px; font-family: 'Aramo Brand',ui-sans-serif,sans-serif; font-size: 48px; line-height: 1; letter-spacing: -.055em; font-weight: 700; }
+.brand-origin { display: flex; align-items: center; gap: 5px; align-self: flex-end; font: 10px/1.4 ui-sans-serif,system-ui,sans-serif; letter-spacing: .015em; color: var(--muted); }
+.asturias-mark { width: 13px; height: 10px; flex-shrink: 0; }
 .nav a { font-weight: 500; }
 .hero {
   position: relative; isolation: isolate; grid-template-columns: 1fr 1fr;
@@ -129,7 +152,8 @@ footer { border-top: 1px solid var(--line); padding-top: 28px; padding-bottom: 3
 @media(max-width:540px) {
   .header, main, footer { padding-inline: 16px; }
   .header { min-height: 76px; }
-  .brand { font-size: 31px; }
+  .brand { font-size: 40px; }
+  .brand-origin { font-size: 9px; }
   .hero { padding: 26px 18px 18px; border-radius: 14px; }
   .hero h1 { font-size: 39px; }
   .hero-description { font-size: 15px; }

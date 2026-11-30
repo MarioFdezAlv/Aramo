@@ -100,3 +100,18 @@ No se reproducen sus estadísticas, puntuaciones ni marcas.
   Capturas inspeccionadas en `output/playwright/polish-*.png`; informes simulados.
 - Docker no accesible y `sudo -n` exige contraseña: aplicación al contenedor pendiente,
   usando el comando de la sección anterior. No se han cambiado puertos ni backend.
+
+### Ajustes posteriores solicitados el mismo día
+
+- Selector sustituido por desplegable con búsqueda: nombres nativos, códigos y alias
+  en español/inglés, sin distinguir tildes. Flechas/Enter, Escape, restauración del
+  foco y cierre exterior. Dos mensajes nuevos traducidos en los 17 catálogos.
+- Tema oscuro único desde el HTML inicial, sin interruptor ni lectura del tema antiguo.
+- Marca 48 px en escritorio / 40 px en móvil con Space Grotesk 700, subconjunto local
+  de 2,2 KB para «Aramo», distribuido con SIL OFL en `public/fonts/`. Fuente de origen:
+  Google Fonts / Space Grotesk; sin solicitudes a terceros durante la navegación.
+- «fecho n’Asturies» bajo la marca, con símbolo asturiano decorativo, siguiendo la
+  colocación existente en Concertia. Se mantiene en asturiano en todos los idiomas.
+- Verificado buscador, alias, teclado, estado vacío, cierre exterior, persistencia y
+  conservación del dominio escrito. Ocho combinaciones es/ar a 320/390/768/1440 px:
+  sin overflow ni errores JS. Build y 10 pruebas existentes pasan.

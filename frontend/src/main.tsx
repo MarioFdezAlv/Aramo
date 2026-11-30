@@ -1,11 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, ArrowUpRight, ChevronDown, Download, Globe2, LockKeyhole,
-  Mail, Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react'
+  Mail, Menu, ShieldCheck, X } from 'lucide-react'
 import { api, type Audit, type Finding } from './api'
-import { t, useLocale, languages, initializeLocale, localizedHref } from './i18n'
+import { t, useLocale, initializeLocale, localizedHref } from './i18n'
 import './styles.css'
 import './presentation.css'
+import { LanguagePicker } from './LanguagePicker'
 import { DomainMap } from './DomainMap'
 import { ProfessionalHelp, usePublicSite } from './PublicSite'
 
@@ -83,12 +84,10 @@ function App() {
   const path = window.location.pathname.replace(/\/?$/, '/')
   const tool = tools.find(t => path === `/herramientas/${t.id}/`)
   const information = info[path]
-  const [dark, setDark] = useState(() => { try { return localStorage.getItem('aramo-theme') === 'dark' } catch { return false } })
   const [menu, setMenu] = useState(false), [domain, setDomain] = useState(''), [selector, setSelector] = useState('')
   const [audit, setAudit] = useState<Audit | null>(null), [error, setError] = useState(''), [submitting, setSubmitting] = useState(false)
   const [filter, setFilter] = useState('all')
   const busy = submitting || !!audit && ['queued', 'running'].includes(audit.state)
-  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('aramo-theme', dark ? 'dark' : 'light') } catch { /* Storage may be disabled. */ } }, [dark])
   useEffect(() => { document.title = `${(information ? t(information.title) : '') || (tool ? `${t("Comprobar")} ${t(tool.title)}` : t("Seguridad para tu dominio"))} · Aramo` ; document.querySelector('meta[name="description"]')?.setAttribute("content", t("Descubre qué está bien, qué necesita atención y cómo mejorar la seguridad de tu web y tu correo.")) }, [information, tool, locale])
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('id')
@@ -115,9 +114,9 @@ function App() {
   }
   const unknownPath = !tool && !information && !['/', '/auditoria/'].includes(path)
   if (import.meta.env.VITE_PUBLIC_RELEASE === 'true' && !site) return <main className="prose" role="status"><h1>Aramo</h1><p>{loaded ? t('No se pudo conectar al servidor. Inténtalo más tarde.') : t('Iniciando…')}</p></main>
-  return <><a className="skip" href="#main">{t("Saltar al contenido")}</a><header className="header"><a href={localizedHref("/")} className="brand" aria-label={t("Aramo, inicio")}>{t("Aramo")}</a>
+  return <><a className="skip" href="#main">{t("Saltar al contenido")}</a><header className="header"><a href={localizedHref("/")} className="brand" aria-label={t("Aramo, inicio")}><span>{t("Aramo")}</span><span className="brand-origin" lang="ast" dir="ltr"><svg className="asturias-mark" viewBox="0 0 26 20" aria-hidden="true"><rect width="26" height="20" rx="2" fill="#0864b4"/><path d="M13 3v14M6 7h14" stroke="#ffda44" strokeWidth="2"/><circle cx="13" cy="7" r="2" fill="#ffda44"/></svg>fecho n’Asturies</span></a>
     <nav aria-label={t("Principal")} className={menu ? 'nav open' : 'nav'}><a href={localizedHref("/#herramientas")}>{t("Herramientas")}</a><a href={localizedHref("/sobre-nosotros/")}>{t("El proyecto")}</a><a href={localizedHref("/codigo-abierto/")}>{t("Código abierto")}<ArrowUpRight size={14}/></a></nav>
-    <div className="header-actions"><label className="language-picker"><Globe2 size={16} aria-hidden/><span className="sr-only">{t("Idioma")}</span><select aria-label={t("Idioma")} value={locale} onChange={e => changeLocale(e.target.value)}>{languages.map(l => <option key={l.code} value={l.code} lang={l.code}>{l.label}</option>)}</select></label><button className="icon-button" aria-label={dark ? t("Activar modo claro") : t("Activar modo oscuro")} onClick={() => setDark(!dark)}>{dark ? <Sun size={20}/> : <Moon size={20}/>}</button><button className="icon-button mobile-menu" aria-label={t("Menú")} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header>
+    <div className="header-actions"><LanguagePicker locale={locale} onChange={changeLocale}/><button className="icon-button mobile-menu" aria-label={t("Menú")} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header>
     <main id="main">
       {unknownPath ? <section className="prose"><h1>{t("Página no encontrada.")}</h1><a href={localizedHref("/")}>{t("Volver al inicio")}</a></section> : information ? <section className="prose"><span className="eyebrow">{t("Aramo · El proyecto")}</span><h1>{t(information.title)}</h1>{site ? site.pages[path.replaceAll('/', '')]?.map(p => <p lang="es" dir="ltr" key={p}>{p}</p>) : information.paragraphs.map(p => <p key={p}>{t(p)}</p>)}{site && path === '/codigo-abierto/' && <a href={site.repository} rel="noopener noreferrer">{site.repository}</a>}{path === '/privacidad/' && <DeleteInterest/>}</section> : <>
       {!audit && <section className="hero"><div className="hero-main"><p className="release">{t("Seguridad que puedes entender")}</p><h1>{tool ? `${t("Comprobar")} ${t(tool.title)}` : t("Analizar un dominio")}</h1><p className="hero-description">{tool ? t(tool.text) : t("Descubre qué está bien, qué necesita atención y cómo mejorar la seguridad de tu web y tu correo.")}</p><p className="hero-caption"><ShieldCheck size={17}/>{t("Análisis gratuito · Sin registro")}</p><a className="hero-link" href="#como-funciona">{t("Qué encontrarás en tu informe")}<ArrowRight size={16}/></a><DomainMap/></div><div className="analysis-workspace">

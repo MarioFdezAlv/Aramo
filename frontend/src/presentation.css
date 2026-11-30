@@ -81,6 +81,12 @@ body { background: var(--bg); }
 .domain-field button { width: 100%; min-height: 50px; font-size: 15px; }
 .workspace-foot { background: var(--soft); padding: 14px; border-radius: 6px; }
 .scope { margin-top: 18px; }
+.advanced-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; text-align: start; }
+.advanced-toggle:hover { color: var(--text); }
+.advanced-toggle[aria-expanded=true] > svg { transform: rotate(180deg); }
+/* Preserve the natural, translated content height; no fixed-height clipping. */
+.advanced-fields { display: flow-root; }
+.advanced-fields.is-collapsed { visibility: hidden; pointer-events: none; }
 .how-section { border: 0; padding: 20px 0 64px; }
 .section-heading { max-width: 720px; }
 .eyebrow { color: var(--accent); font-weight: 600; }

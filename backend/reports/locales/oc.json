@@ -1,0 +1,62 @@
+{
+  "language": "oc",
+  "title": "Tarifes provisionaus",
+  "notice": "Era analisi e eth PDF son gratuïts. Prètzi orientatius entà un domeni, pendents de revision e pressupòst escrit; era contractacion e er enviament de consultes non son encara disponibles. Impòrts totaus proposadi, damb es impòsti aplicables includidi.",
+  "terms": "Cau accès autorizat. S’eth cas supère er abast, se hè un pressupòst abans d’intervier. Includís ua revision deth cambi pendent es sèt dies següents; non manteniment continu. Non se cobre per cada avís der informe.",
+  "draft": true,
+  "offers": [
+    {
+      "id": "single",
+      "title": "Ajust puntual",
+      "price": "59 €",
+      "scope": "Ua correccion de SPF, DMARC, DNS o ua entèsta HTTP. Includís revision prèvia, cambi autorizat e verificacion posteriora. Non includís migracions."
+    },
+    {
+      "id": "email",
+      "title": "Corrèu autenticat",
+      "price": "119 €",
+      "scope": "Revision des emissors declaradi e ajust de SPF, DKIM e DMARC entà un domeni e un provesidor de corrèu. Non garantís era arribada ena bóstia d’entrada."
+    },
+    {
+      "id": "web",
+      "title": "Seguretat web basica",
+      "price": "149 €",
+      "scope": "Configuracion d’HTTPS, redireccion e entèstes compatibles entà un web e un lotjament. Non includís cambis dera aplicacion, licéncies ne ua CSP complèxa."
+    },
+    {
+      "id": "combined",
+      "title": "Ajust combinat",
+      "price": "229 €",
+      "scope": "Es paquets de corrèu e web anteriors entath madeish domeni. Sense migracions, neteja de malware ne auditoria intrusiva."
+    }
+  ],
+  "report_labels": {
+    "report": "Informe de seguretat",
+    "date": "Data",
+    "score": "Puntuacion",
+    "coverage": "Cobertura",
+    "category": "Categoria",
+    "severity": "Gravetat",
+    "evidence": "Evidéncia",
+    "explanation": "Explicacion",
+    "consequences": "Conseqüéncies",
+    "recommendation": "Recomanacion",
+    "docs": "Documentacion",
+    "disclaimer": "Resultat orientatiu, non ua garantia de seguretat. Sonque reflèxe es verificacions hètes; non includís pròves intrusives ne ua auditoria completa.",
+    "cover_eyebrow": "CONFIGURACION PUBLICA DETH DOMENI",
+    "cover_subtitle": "Compren era configuracion. Prioritiza çò important.",
+    "contents": "Indèx",
+    "contents_hint": "Consulta cada apartat e accedís dirèctament ara sua pagina.",
+    "results": "Resultats dera analisi",
+    "dns_section": "DNS e resolucion",
+    "email_section": "Seguretat deth corrèu",
+    "tls_section": "Certificat e TLS",
+    "http_section": "Web e entèstes",
+    "no_findings": "Non i a resultats disponibles en aguest informe.",
+    "professional": "Assisténcia professionau opcionau",
+    "free": "Era analisi e aguest PDF son gratuïts. Non cau contractar cap servici entà emplegar Aramo.",
+    "contact": "Contacte",
+    "source": "Còdi hònt",
+    "commercial_original": "Es condicions comerciaus aportades peth titular se reprodusissen ena sua lengua originau."
+  }
+}

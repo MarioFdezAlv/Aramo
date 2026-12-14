@@ -3,10 +3,14 @@ from django.urls import path
 from audits import views
 from leads import views as leads
 from reports.views import pdf
+from reports.offers import offers
+from leads.contact import contact
 from .site_views import site
 
 urlpatterns = [
     path('api/site/', site),
+    path('api/offers/', offers),
+    path('api/contact/', contact),
     path('admin/', admin.site.urls), path('api/health/', views.health), path('api/csrf/', views.csrf),
     path('api/audits/', views.start), path('api/audits/<uuid:id>/', views.detail),
     path('api/audits/<uuid:id>/pdf/', pdf),

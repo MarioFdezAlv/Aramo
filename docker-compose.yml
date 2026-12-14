@@ -47,6 +47,16 @@ services:
   api:
     <<: *backend
     restart: unless-stopped
+    environment:
+      <<: *backend-env
+      CONTACT_ENABLED: ${CONTACT_ENABLED:-0}
+      CONTACT_TO_EMAIL: ${CONTACT_TO_EMAIL:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_USE_SSL: ${EMAIL_USE_SSL:-0}
     networks: [data, web]
     depends_on:
       migrate: {condition: service_completed_successfully}

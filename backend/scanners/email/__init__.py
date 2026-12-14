@@ -27,6 +27,20 @@ def tags(record):
     return result
 
 
+def spf_dns_name(value):
+    # SPF DNS owners may contain underscores; HTTP host validation stays strict.
+    if not isinstance(value, str):
+        raise ScanError('Dominio no válido.')
+    value = value.strip().rstrip('.').lower()
+    try:
+        value = value.encode('idna').decode('ascii')
+    except UnicodeError:
+        raise ScanError('Dominio no válido.') from None
+    # Reuse public suffix/length/syntax restrictions without forbidding DNS underscores.
+    domain_name(value.replace('_', 'a'))
+    return value
+
+
 def spf_analysis(domain, dns):
     """Bounded recursive static analysis, NOT a message-specific SPF evaluator."""
     count = 0
@@ -53,7 +67,7 @@ def spf_analysis(domain, dns):
                 if term[0] in '+-~?' or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]*', key) or not value:
                     raise ScanError('Modificador SPF no válido.')
                 if key in {'redirect', 'exp'} and '%' not in value:
-                    domain_name(value)
+                    spf_dns_name(value)
                 continue
             kind = re.split(r'[:/]', token)[0]
             if kind == 'all' and token != 'all':
@@ -63,18 +77,18 @@ def spf_analysis(domain, dns):
                     raise ScanError('Mecanismo SPF sin dominio.')
                 target = token.split(':', 1)[1]
                 if '%' not in target:
-                    domain_name(target)
+                    spf_dns_name(target)
             elif kind in {'a', 'mx'}:
                 match = re.fullmatch(r'(a|mx)(?::([^/]+))?(?:/(\d+))?(?://(\d+))?', token)
                 if not match or (match[3] and int(match[3]) > 32) or (match[4] and int(match[4]) > 128):
                     raise ScanError('Sintaxis o prefijo CIDR SPF inválido.')
                 if match[2] and '%' not in match[2]:
-                    domain_name(match[2])
+                    spf_dns_name(match[2])
             elif kind == 'ptr':
                 if '/' in token or token.endswith(':'):
                     raise ScanError('Sintaxis ptr no válida.')
                 if ':' in token and '%' not in token:
-                    domain_name(token.split(':', 1)[1])
+                    spf_dns_name(token.split(':', 1)[1])
                 warnings.append('El mecanismo ptr está desaconsejado por su coste y fiabilidad.')
             elif kind in {'ip4', 'ip6'}:
                 try:
@@ -134,7 +148,7 @@ def spf_analysis(domain, dns):
             if kind in {'include', 'redirect'}:
                 if kind == 'include' and ':' not in token:
                     raise ScanError('Include SPF sin dominio.')
-                walk(domain_name(target), stack | {host})
+                walk(spf_dns_name(target), stack | {host})
             if kind in {'a', 'mx', 'ptr', 'exists'}:
                 unresolved.append('a/mx/ptr/exists: las consultas efectivas dependen del emisor; no se evalúa un mensaje.')
         return records[0]

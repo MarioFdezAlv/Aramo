@@ -1,0 +1,62 @@
+{
+  "language": "gl",
+  "title": "Tarifas provisionais",
+  "notice": "A análise e o PDF son gratuítos. Prezos orientativos por un dominio, pendentes de revisión e orzamento escrito; aínda non están dispoñibles a contratación nin o envío de consultas. Importes totais propostos, cos impostos aplicables incluídos.",
+  "terms": "Requírese acceso autorizado. Se o caso supera o alcance, presúpóstase antes de intervir. Inclúe unha revisión do cambio nos sete días seguintes; non mantemento continuo. Non se cobra por cada aviso do informe.",
+  "draft": true,
+  "offers": [
+    {
+      "id": "single",
+      "title": "Axuste puntual",
+      "price": "59 €",
+      "scope": "Unha corrección de SPF, DMARC, DNS ou unha cabeceira HTTP. Inclúe revisión previa, cambio autorizado e comprobación posterior. Non inclúe migracións."
+    },
+    {
+      "id": "email",
+      "title": "Correo autenticado",
+      "price": "119 €",
+      "scope": "Revisión dos emisores declarados e axuste de SPF, DKIM e DMARC para un dominio e un provedor de correo. Non garante a chegada á caixa de entrada."
+    },
+    {
+      "id": "web",
+      "title": "Seguridade web básica",
+      "price": "149 €",
+      "scope": "Configuración de HTTPS, redirección e cabeceiras compatibles para unha web e un aloxamento. Non inclúe cambios da aplicación, licenzas nin unha CSP complexa."
+    },
+    {
+      "id": "combined",
+      "title": "Posta a punto combinada",
+      "price": "229 €",
+      "scope": "Os paquetes de correo e web anteriores para o mesmo dominio. Sen migracións, limpeza de malware nin auditoría intrusiva."
+    }
+  ],
+  "report_labels": {
+    "report": "Informe de seguridade",
+    "date": "Data",
+    "score": "Puntuación",
+    "coverage": "Cobertura",
+    "category": "Categoría",
+    "severity": "Gravidade",
+    "evidence": "Evidencia",
+    "explanation": "Explicación",
+    "consequences": "Consecuencias",
+    "recommendation": "Recomendación",
+    "docs": "Documentación",
+    "disclaimer": "Resultado orientativo, non unha garantía de seguridade. Só reflicte as comprobacións realizadas; non inclúe probas intrusivas nin unha auditoría completa.",
+    "cover_eyebrow": "CONFIGURACIÓN PÚBLICA DO DOMINIO",
+    "cover_subtitle": "Entende a configuración. Prioriza o importante.",
+    "contents": "Índice",
+    "contents_hint": "Consulta cada apartado e accede directamente á súa páxina.",
+    "results": "Resultados da análise",
+    "dns_section": "DNS e resolución",
+    "email_section": "Seguridade do correo",
+    "tls_section": "Certificado e TLS",
+    "http_section": "Web e cabeceiras",
+    "no_findings": "Non hai achados dispoñibles neste informe.",
+    "professional": "Asistencia profesional opcional",
+    "free": "A análise e este PDF son gratuítos. Non necesitas contratar ningún servizo para usar Aramo.",
+    "contact": "Contacto",
+    "source": "Código fonte",
+    "commercial_original": "As condicións comerciais achegadas polo titular reprodúcense no seu idioma orixinal."
+  }
+}

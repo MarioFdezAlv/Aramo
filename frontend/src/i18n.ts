@@ -35,7 +35,8 @@ export async function setLocale(requested: string) {
   try { localStorage.setItem('aramo-language', next) } catch { /* Optional storage. */ }
   // Keep reports and query parameters intact, including when storage is disabled.
   const url = new URL(window.location.href)
-  url.searchParams.set('lang', next)
+  if (next === 'es') url.searchParams.delete('lang')
+  else url.searchParams.set('lang', next)
   window.history.replaceState(null, '', url)
   listeners.forEach(fn => fn())
 }
@@ -54,6 +55,7 @@ export function useLocale() {
 
 export function localizedHref(path: string) {
   const url = new URL(path, window.location.origin)
-  url.searchParams.set('lang', locale)
+  if (locale === 'es') url.searchParams.delete('lang')
+  else url.searchParams.set('lang', locale)
   return url.pathname + url.search + url.hash
 }

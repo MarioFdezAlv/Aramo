@@ -63,3 +63,19 @@ from .public_site import load_site, production_security  # noqa: E402
 
 PUBLIC_SITE = load_site(os.environ.get('PUBLIC_SITE_FILE'), os.environ.get('ARAMO_ENV') == 'production')
 globals().update(production_security(os.environ, PUBLIC_SITE))
+
+# Disabled until a real mailbox and authenticated SMTP transport are configured.
+CONTACT_ENABLED = os.environ.get('CONTACT_ENABLED') == '1'
+CONTACT_TO_EMAIL = os.environ.get('CONTACT_TO_EMAIL', '')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', '')
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = os.environ.get('EMAIL_HOST', '')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL') == '1'
+EMAIL_USE_TLS = not EMAIL_USE_SSL
+EMAIL_TIMEOUT = 10
+if CONTACT_ENABLED and not all((CONTACT_TO_EMAIL, DEFAULT_FROM_EMAIL, EMAIL_HOST)):
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured('Contact requires recipient, sender and SMTP host.')

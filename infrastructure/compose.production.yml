@@ -51,6 +51,7 @@ services:
       args:
         PUBLIC_ORIGIN: https://${PUBLIC_HOST:?Falta dominio público}
         VITE_PUBLIC_RELEASE: "true"
+        SEO_INDEXABLE: ${SEO_INDEXABLE:-false}
     ports: !override []
     volumes:
       - ./infrastructure/nginx.production.conf:/etc/nginx/conf.d/default.conf:ro

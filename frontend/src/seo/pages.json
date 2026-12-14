@@ -1,0 +1,83 @@
+{
+  "dns": {
+    "name": "DNS",
+    "description": "Registros, servidores y DNSSEC.",
+    "checks": [
+      "El dominio debe resolver para ofrecer una web; un dominio solo de correo puede no necesitarlo.",
+      "DNSSEC ayuda a detectar alteraciones de respuestas DNS; no cifra las consultas.",
+      "Se consulta un resolver validador (Cloudflare) por HTTPS; no es una validación local de la cadena."
+    ],
+    "advice": [
+      "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+      "Activa DNSSEC con tu proveedor y registra el DS correcto en el registrador."
+    ],
+    "docs": "https://www.rfc-editor.org/rfc/rfc4033"
+  },
+  "spf": {
+    "name": "SPF",
+    "description": "Servidores autorizados para enviar correo.",
+    "checks": [
+      "Múltiples registros SPF producen permerror.",
+      "El límite es de 10 términos evaluados. El recorrido estático no sustituye una evaluación por mensaje.",
+      "a/mx/ptr/exists: las consultas efectivas dependen del emisor; no se evalúa un mensaje."
+    ],
+    "advice": [
+      "Publica un único SPF que incluya solo a tus emisores autorizados.",
+      "Verifica tus emisores antes de endurecer all; prueba envíos reales."
+    ],
+    "docs": "https://www.rfc-editor.org/rfc/rfc7208"
+  },
+  "dmarc": {
+    "name": "DMARC",
+    "description": "Política de autenticación del correo.",
+    "checks": [
+      "Podría heredarse una política del dominio organizativo; esta versión no resuelve esa herencia."
+    ],
+    "advice": [
+      "Consulta la política del dominio organizativo o publica una política explícita.",
+      "Analiza los informes y pasa gradualmente a quarantine/reject sin bloquear correo legítimo."
+    ],
+    "docs": "https://www.rfc-editor.org/rfc/rfc7489"
+  },
+  "dkim": {
+    "name": "DKIM",
+    "description": "Clave pública del selector de correo.",
+    "checks": [
+      "No es posible deducir todos los selectores DKIM de un dominio.",
+      "Este resultado solo afecta al selector consultado, no a todos los posibles selectores."
+    ],
+    "advice": [
+      "Indica el selector de tu proveedor o el campo s= de una firma DKIM.",
+      "Comprueba el selector y publica la clave indicada por tu proveedor.",
+      "Usa claves actuales y comprueba firmas reales en tus envíos."
+    ],
+    "docs": "https://www.rfc-editor.org/rfc/rfc6376"
+  },
+  "ssl": {
+    "name": "SSL / TLS",
+    "description": "Certificado, caducidad y protocolos.",
+    "checks": [
+      "No se habilitan protocolos obsoletos en la biblioteca local para sondearlos.",
+      "Un fallo de red no demuestra que el sitio carezca de certificado."
+    ],
+    "advice": [
+      "Mantén la renovación automática y la cadena completa.",
+      "Revisa el certificado, el nombre del dominio y la cadena intermedia."
+    ],
+    "docs": "https://docs.python.org/3/library/ssl.html"
+  },
+  "cabeceras-http": {
+    "name": "Cabeceras HTTP",
+    "description": "Cabeceras de seguridad del servidor.",
+    "checks": [
+      "CSP puede reducir el impacto de inyecciones. Esta revisión es orientativa, no demuestra ausencia de XSS.",
+      "Permite limitar capacidades del navegador. Su ausencia no demuestra una vulnerabilidad.",
+      "El efecto depende del contenido y del navegador; no se ha demostrado una explotación."
+    ],
+    "advice": [
+      "Define una CSP adaptada a los recursos de tu web y pruébala primero en modo Report-Only.",
+      "Activa HSTS solo cuando HTTPS sea estable; comienza con un max-age corto antes de ampliarlo."
+    ],
+    "docs": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"
+  }
+}

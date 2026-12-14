@@ -5,6 +5,7 @@ RUN npm ci --no-fund
 COPY frontend/ ./
 ARG PUBLIC_ORIGIN=http://localhost:8090
 ARG VITE_PUBLIC_RELEASE=false
+ARG SEO_INDEXABLE=false
 RUN npm run build
 FROM nginxinc/nginx-unprivileged:1.28-alpine
 COPY --from=build /app/dist /usr/share/nginx/html

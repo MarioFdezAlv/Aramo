@@ -1,0 +1,62 @@
+{
+  "language": "eu",
+  "title": "Behin-behineko tarifak",
+  "notice": "Analisia eta PDFa doakoak dira. Domeinu baterako gutxi gorabeherako prezioak, berrikuspenaren eta idatzizko aurrekontuaren mende; kontratazioa eta kontsulten bidalketa ez daude oraindik erabilgarri. Proposatutako guztizkoek aplikatu beharreko zergak barne hartzen dituzte.",
+  "terms": "Baimendutako sarbidea behar da. Kasuak esparrua gainditzen badu, esku hartu aurretik aurrekontua emango da. Aldaketaren berrikuspen bat barne, hurrengo zazpi egunetan; ez etengabeko mantentzea. Ez da txosteneko abisu bakoitzeko kobratzen.",
+  "draft": true,
+  "offers": [
+    {
+      "id": "single",
+      "title": "Doikuntza bakarra",
+      "price": "59 €",
+      "scope": "SPF, DMARC, DNS edo HTTP goiburu baten zuzenketa. Aurretiazko berrikuspena, baimendutako aldaketa eta ondorengo egiaztapena barne. Migraziorik ez."
+    },
+    {
+      "id": "email",
+      "title": "Posta autentifikatua",
+      "price": "119 €",
+      "scope": "Adierazitako igorleen berrikuspena eta SPF, DKIM eta DMARC doikuntza, domeinu eta posta-hornitzaile baterako. Ez du sarrera-ontzira iristea bermatzen."
+    },
+    {
+      "id": "web",
+      "title": "Webgunearen oinarrizko segurtasuna",
+      "price": "149 €",
+      "scope": "HTTPS, birbideratze eta goiburu bateragarrien konfigurazioa, webgune eta ostalaritza baterako. Aplikazio-aldaketak, lizentziak eta CSP konplexuak ez daude barne."
+    },
+    {
+      "id": "combined",
+      "title": "Doikuntza-pakete bateratua",
+      "price": "229 €",
+      "scope": "Aurreko posta- eta web-paketeak domeinu bererako. Migraziorik, malware-garbiketarik edo auditoria intrusiborik gabe."
+    }
+  ],
+  "report_labels": {
+    "report": "Segurtasun-txostena",
+    "date": "Data",
+    "score": "Puntuazioa",
+    "coverage": "Estaldura",
+    "category": "Kategoria",
+    "severity": "Larritasuna",
+    "evidence": "Ebidentzia",
+    "explanation": "Azalpena",
+    "consequences": "Ondorioak",
+    "recommendation": "Gomendioa",
+    "docs": "Dokumentazioa",
+    "disclaimer": "Emaitza orientagarria da, ez segurtasun-bermea. Egindako egiaztapenak soilik jasotzen ditu; ez du proba intrusiborik edo auditoria osorik barne hartzen.",
+    "cover_eyebrow": "DOMEINUAREN KONFIGURAZIO PUBLIKOA",
+    "cover_subtitle": "Ulertu zure konfigurazioa. Lehenetsi garrantzitsuena.",
+    "contents": "Aurkibidea",
+    "contents_hint": "Kontsultatu atal bakoitza eta joan zuzenean dagokion orrialdera.",
+    "results": "Analisiaren emaitzak",
+    "dns_section": "DNS eta ebazpena",
+    "email_section": "Postaren segurtasuna",
+    "tls_section": "Ziurtagiria eta TLS",
+    "http_section": "Webgunea eta goiburuak",
+    "no_findings": "Txosten honetan ez dago aurkikuntzarik erabilgarri.",
+    "professional": "Aukerako laguntza profesionala",
+    "free": "Analisia eta PDF hau doakoak dira. Ez duzu zerbitzurik kontratatu behar Aramo erabiltzeko.",
+    "contact": "Kontaktua",
+    "source": "Iturburu-kodea",
+    "commercial_original": "Titularrak emandako merkataritza-baldintzak jatorrizko hizkuntzan jasotzen dira."
+  }
+}

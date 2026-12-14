@@ -1,0 +1,62 @@
+{
+  "language": "ast",
+  "title": "Tarifes provisionales",
+  "notice": "L’análisis y el PDF son de baldre. Precios orientativos por un dominiu, pendientes de revisión y presupuestu escritu; entá nun hai contratación nin unviu de consultes disponibles. Importes totales propuestos, colos impuestos aplicables incluyíos.",
+  "terms": "Precísase accesu autorizáu. Si’l casu supera l’alcance, presupuéstase enantes d’intervenir. Inclúi una revisión del cambiu nos siete díes siguientes; non mantenimientu continuu. Nun se cobra por cada avisu del informe.",
+  "draft": true,
+  "offers": [
+    {
+      "id": "single",
+      "title": "Axuste puntual",
+      "price": "59 €",
+      "scope": "Una corrección de SPF, DMARC, DNS o una cabecera HTTP. Inclúi revisión previa, cambiu autorizáu y comprobación posterior. Nun inclúi migraciones."
+    },
+    {
+      "id": "email",
+      "title": "Corréu autenticáu",
+      "price": "119 €",
+      "scope": "Revisión de los emisores declaraos y axuste de SPF, DKIM y DMARC pa un dominiu y un proveedor de corréu. Nun garantiza llegar a la bandexa d’entrada."
+    },
+    {
+      "id": "web",
+      "title": "Seguridá web básica",
+      "price": "149 €",
+      "scope": "Configuración d’HTTPS, redirección y cabeceres compatibles pa una web y un agospiamientu. Nun inclúi cambios de l’aplicación, llicencies nin una CSP complexa."
+    },
+    {
+      "id": "combined",
+      "title": "Puesta a puntu combinada",
+      "price": "229 €",
+      "scope": "Los paquetes de corréu y web anteriores pal mesmu dominiu. Ensin migraciones, llimpieza de malware nin auditoría intrusiva."
+    }
+  ],
+  "report_labels": {
+    "report": "Informe de seguridá",
+    "date": "Data",
+    "score": "Puntuación",
+    "coverage": "Cobertura",
+    "category": "Categoría",
+    "severity": "Gravedá",
+    "evidence": "Evidencia",
+    "explanation": "Esplicación",
+    "consequences": "Consecuencies",
+    "recommendation": "Recomendación",
+    "docs": "Documentación",
+    "disclaimer": "Resultáu orientativu, non una garantía de seguridá. Namás reflexa les comprobaciones realizaes; nun inclúi pruebes intrusives nin una auditoría completa.",
+    "cover_eyebrow": "CONFIGURACIÓN PÚBLICA DEL DOMINIU",
+    "cover_subtitle": "Entiende la configuración. Prioriza lo importante.",
+    "contents": "Índiz",
+    "contents_hint": "Consulta cada apartáu y accede directamente a la so páxina.",
+    "results": "Resultaos del análisis",
+    "dns_section": "DNS y resolución",
+    "email_section": "Seguridá del corréu",
+    "tls_section": "Certificáu y TLS",
+    "http_section": "Web y cabeceres",
+    "no_findings": "Nun hai afayos disponibles nesti informe.",
+    "professional": "Asistencia profesional opcional",
+    "free": "L’análisis y esti PDF son de baldre. Nun precises contratar nengún serviciu pa usar Aramo.",
+    "contact": "Contautu",
+    "source": "Códigu fonte",
+    "commercial_original": "Les condiciones comerciales apurríes pol titular reprodúcense na so llingua orixinal."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Que tu web y tu correo funcionen bien, con menos riesgos.",
+  "intro": "Empieza con una revisión gratuita. Si necesitas ayuda, puedes resolver un problema concreto o estudiar una revisión más amplia.",
+  "heading": "¿Qué necesitas resolver?",
+  "titles": [
+    "Tengo un problema con mi correo",
+    "Quiero revisar mi web",
+    "Quiero una revisión más completa"
+  ],
+  "descriptions": [
+    "No llegan mensajes, terminan en spam o el formulario no avisa. Primero hay que identificar la causa; no siempre es un problema del dominio.",
+    "Revisar la conexión y la configuración de tu web, entender lo encontrado y acordar qué corregir.",
+    "Definir contigo qué sistemas revisar y con qué profundidad. No es una prueba automática de toda tu empresa."
+  ],
+  "scopes": [
+    "Diagnóstico del caso, corrección acordada y comprobación posterior.",
+    "Revisión de web y correo, accesos necesarios y mejoras priorizadas.",
+    "Inventario y presupuesto previo. Según el alcance: cuentas, permisos, servidores, copias o pruebas de seguridad autorizadas."
+  ],
+  "action": "Consultar mi caso",
+  "limits": "La revisión gratuita solo comprueba configuración pública. Los servicios con acceso y las pruebas avanzadas requieren autorización y un alcance acordado. Lo que quede fuera se indica antes de empezar.",
+  "summary": "Lo importante de tu revisión",
+  "attention": "Resultados que conviene revisar",
+  "unknown": "Comprobaciones sin respuesta concluyente",
+  "note": "Una recomendación no demuestra un ataque. Los detalles explican qué se observó, cómo podría afectarte y qué hacer.",
+  "help": "Quiero ayuda para resolverlo",
+  "reason": "¿Qué necesitas?",
+  "options": [
+    "No lo sé; necesito orientación",
+    "Ayuda con el correo",
+    "Revisar web y correo",
+    "Estudiar una revisión más completa"
+  ],
+  "domain": "Web o dominio (opcional)",
+  "message": "¿Qué te preocupa o qué ha dejado de funcionar?"
+}

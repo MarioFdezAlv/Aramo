@@ -1,0 +1,24 @@
+# Flujo de cambios acordado
+
+El mantenedor solicita que, tras cada cambio funcional terminado, se ejecuten las
+pruebas pertinentes, se guarde un commit, se sincronice con el repositorio oficial
+y se reconstruyan/recreen los servicios afectados del entorno local de pruebas.
+No se trata de publicar cada archivo mientras está a medio editar.
+
+Antes de la primera publicación, revisar archivos e historial para evitar secretos,
+datos personales o artefactos locales. No incluir cambios ajenos ni usar force-push.
+La autorización de sincronización no autoriza borrar datos, volúmenes o historial,
+ni publicar una nueva instalación en Internet. Pedir confirmación para operaciones
+con pérdida de datos o cambios destructivos.
+
+## Bloqueos comprobados el 2026-12-14
+
+- La integración GitHub del agente no tiene una identidad autenticada disponible.
+  El operador debe conectar la cuenta desde Settings → Profile → GitHub accounts.
+- El proceso local carece de acceso al socket Docker y sudo requiere contraseña.
+  La concesión de permisos debe efectuarla el operador; no cambiar permisos desde el agente.
+- Tras cambiar pertenencia a grupos, los procesos existentes no adquieren automáticamente
+  los grupos nuevos. Verificar de nuevo las capacidades efectivas antes de desplegar.
+
+No se ha instalado un watcher ni una automatización desatendida. Estos pasos forman
+parte de la entrega de cambios solicitados y quedan condicionados a los accesos efectivos.

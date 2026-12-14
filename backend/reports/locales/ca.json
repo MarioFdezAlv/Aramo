@@ -1,0 +1,62 @@
+{
+  "language": "ca",
+  "title": "Tarifes provisionals",
+  "notice": "L’anàlisi i el PDF són gratuïts. Preus orientatius per a un domini, pendents de revisió i pressupost escrit; la contractació i l’enviament de consultes encara no estan disponibles. Imports totals proposats, amb els impostos aplicables inclosos.",
+  "terms": "Cal accés autoritzat. Si el cas supera l’abast, es pressuposta abans d’intervenir. Inclou una revisió del canvi durant els set dies següents; no manteniment continu. No es cobra per cada avís de l’informe.",
+  "draft": true,
+  "offers": [
+    {
+      "id": "single",
+      "title": "Ajust puntual",
+      "price": "59 €",
+      "scope": "Una correcció de SPF, DMARC, DNS o una capçalera HTTP. Inclou revisió prèvia, canvi autoritzat i comprovació posterior. No inclou migracions."
+    },
+    {
+      "id": "email",
+      "title": "Correu autenticat",
+      "price": "119 €",
+      "scope": "Revisió dels emissors declarats i ajust de SPF, DKIM i DMARC per a un domini i un proveïdor de correu. No garanteix arribar a la safata d’entrada."
+    },
+    {
+      "id": "web",
+      "title": "Seguretat web bàsica",
+      "price": "149 €",
+      "scope": "Configuració d’HTTPS, redirecció i capçaleres compatibles per a un web i un allotjament. No inclou canvis de l’aplicació, llicències ni una CSP complexa."
+    },
+    {
+      "id": "combined",
+      "title": "Posada a punt combinada",
+      "price": "229 €",
+      "scope": "Els paquets de correu i web anteriors per al mateix domini. Sense migracions, neteja de programari maliciós ni auditoria intrusiva."
+    }
+  ],
+  "report_labels": {
+    "report": "Informe de seguretat",
+    "date": "Data",
+    "score": "Puntuació",
+    "coverage": "Cobertura",
+    "category": "Categoria",
+    "severity": "Gravetat",
+    "evidence": "Evidència",
+    "explanation": "Explicació",
+    "consequences": "Conseqüències",
+    "recommendation": "Recomanació",
+    "docs": "Documentació",
+    "disclaimer": "Resultat orientatiu, no una garantia de seguretat. Només reflecteix les comprovacions fetes; no inclou proves intrusives ni una auditoria completa.",
+    "cover_eyebrow": "CONFIGURACIÓ PÚBLICA DEL DOMINI",
+    "cover_subtitle": "Entén la configuració. Prioritza el que importa.",
+    "contents": "Índex",
+    "contents_hint": "Consulta cada apartat i accedeix directament a la seva pàgina.",
+    "results": "Resultats de l’anàlisi",
+    "dns_section": "DNS i resolució",
+    "email_section": "Seguretat del correu",
+    "tls_section": "Certificat i TLS",
+    "http_section": "Web i capçaleres",
+    "no_findings": "No hi ha troballes disponibles en aquest informe.",
+    "professional": "Assistència professional opcional",
+    "free": "L’anàlisi i aquest PDF són gratuïts. No cal contractar cap servei per utilitzar Aramo.",
+    "contact": "Contacte",
+    "source": "Codi font",
+    "commercial_original": "Les condicions comercials aportades pel titular es reprodueixen en l’idioma original."
+  }
+}

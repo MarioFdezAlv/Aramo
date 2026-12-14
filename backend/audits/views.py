@@ -54,7 +54,7 @@ def start(request):
         if cached:
             record('cached.' + audit.tool)
             record('completed.' + audit.tool)
-    return Response(AuditSerializer(audit).data, status=201 if cached else 202)
+    return Response(AuditSerializer(audit, context={'language': request.GET.get('lang', 'es')}).data, status=201 if cached else 202)
 
 
 def available_audit(id):
@@ -63,4 +63,4 @@ def available_audit(id):
 
 @api_view(['GET'])
 def detail(request, id):
-    return Response(AuditSerializer(available_audit(id)).data)
+    return Response(AuditSerializer(available_audit(id), context={'language': request.GET.get('lang', 'es')}).data)

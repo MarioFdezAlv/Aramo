@@ -1,6 +1,6 @@
 export type Finding = { id: string; name: string; category: string; status: string; severity: string;
   evidence: string; explanation: string; consequences: string; recommendation: string; docs: string[]; weight: number }
-export type Audit = { id: string; domain: string; tool: string; state: string; progress: number; findings: Finding[];
+export type Audit = { language?: string; id: string; domain: string; tool: string; state: string; progress: number; findings: Finding[];
   score: { value: number | null; coverage: number; assessed: number; total: number }; cached: boolean; error: string }
 
 export async function api<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {

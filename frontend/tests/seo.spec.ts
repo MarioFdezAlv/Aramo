@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/test'
+
+test('tool metadata and educational content follow the requested language without overflow', async ({ page }) => {
+  await page.route('**/api/site/', route => route.fulfill({ json: null }))
+  await page.route('**/api/offers/**', route => route.fulfill({ status: 503, json: {} }))
+  await page.goto('/herramientas/spf/?lang=en')
+  await expect(page).toHaveTitle(/SPF/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('.tool-explainer')).toBeVisible()
+  const description = await page.locator('meta[name="description"]').getAttribute('content')
+  expect(description).toBeTruthy()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.goto('/herramientas/dkim/?lang=fr')
+  await expect(page).toHaveTitle(/DKIM/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+  await expect(page.locator('.tool-explainer')).toBeVisible()
+  expect(await page.locator('meta[name="description"]').getAttribute('content')).not.toBe(description)
+  expect(await page.locator('.related-tools a').count()).toBe(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow')
+})

@@ -1,0 +1,62 @@
+{
+  "language": "en",
+  "title": "Provisional prices",
+  "notice": "The scan and PDF are free. Indicative prices for one domain, subject to review and a written quote; booking and contact delivery are not available yet. Proposed totals include applicable taxes.",
+  "terms": "Authorised access is required. Work beyond this scope is quoted before intervention. Includes one review of the change within seven days, not ongoing maintenance. Charges are not per report warning.",
+  "draft": true,
+  "offers": [
+    {
+      "id": "single",
+      "title": "Single configuration fix",
+      "price": "59 €",
+      "scope": "One SPF, DMARC, DNS or HTTP header correction. Includes initial review, an authorised change and verification. Excludes migrations."
+    },
+    {
+      "id": "email",
+      "title": "Authenticated email",
+      "price": "119 €",
+      "scope": "Review of declared senders and SPF, DKIM and DMARC configuration for one domain and one email provider. Inbox placement is not guaranteed."
+    },
+    {
+      "id": "web",
+      "title": "Basic website security",
+      "price": "149 €",
+      "scope": "HTTPS, redirects and compatible headers for one website and hosting provider. Excludes application changes, licences and complex CSP policies."
+    },
+    {
+      "id": "combined",
+      "title": "Combined configuration package",
+      "price": "229 €",
+      "scope": "The email and website packages above for the same domain. Excludes migrations, malware removal and intrusive auditing."
+    }
+  ],
+  "report_labels": {
+    "report": "Security report",
+    "date": "Date",
+    "score": "Score",
+    "coverage": "Coverage",
+    "category": "Category",
+    "severity": "Severity",
+    "evidence": "Evidence",
+    "explanation": "Explanation",
+    "consequences": "Consequences",
+    "recommendation": "Recommendation",
+    "docs": "Documentation",
+    "disclaimer": "Indicative results, not a security guarantee. Only the checks performed are covered; no intrusive testing or comprehensive audit is included.",
+    "cover_eyebrow": "PUBLIC DOMAIN CONFIGURATION",
+    "cover_subtitle": "Understand your configuration. Focus on what matters.",
+    "contents": "Contents",
+    "contents_hint": "Find each section and jump directly to its page.",
+    "results": "Analysis results",
+    "dns_section": "DNS and resolution",
+    "email_section": "Email security",
+    "tls_section": "Certificate and TLS",
+    "http_section": "Website and headers",
+    "no_findings": "There are no findings available in this report.",
+    "professional": "Optional professional assistance",
+    "free": "The scan and this PDF are free. You do not need to purchase any service to use Aramo.",
+    "contact": "Contact",
+    "source": "Source code",
+    "commercial_original": "Commercial terms supplied by the owner are reproduced in their original language."
+  }
+}

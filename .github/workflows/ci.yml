@@ -35,6 +35,7 @@ jobs:
       - run: npm ci --prefix frontend
       - run: npm audit --prefix frontend
       - run: npm run build --prefix frontend
+      - run: npm run test:seo --prefix frontend
       - run: cd frontend && npx playwright install --with-deps chromium && npm test
       - name: Prepare container-only environment
         run: python3 infrastructure/init_env.py
@@ -44,6 +45,9 @@ jobs:
           docker compose up -d --build --wait --wait-timeout 180
           curl --fail http://127.0.0.1:8090/api/health/
           curl --fail http://127.0.0.1:8090/
+          curl --fail 'http://127.0.0.1:8090/herramientas/spf/?lang=en' | grep -q '<html lang="en"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/nonexistent-seo-route)" = "404"
+          curl -sI 'http://127.0.0.1:8090/auditoria/?id=ci-seo-check' | grep -qi 'X-Robots-Tag: noindex'
       - name: Prove isolation
         run: |
           unset DJANGO_SECRET_KEY POSTGRES_PASSWORD POSTGRES_HOST TEST_POSTGRES

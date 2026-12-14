@@ -29,3 +29,12 @@ for (const file of (await readdir(new URL('../src/', import.meta.url))).filter(n
   visit(source)
 }
 console.log(`${names.length} locales × ${Object.keys(base).length} messages: complete; UI keys verified.`)
+
+const serviceCopy = JSON.parse(await readFile(new URL('../src/service-copy.json', import.meta.url), 'utf8'))
+for (const value of Object.values(serviceCopy).flat()) {
+  assert(value in base, `Uncatalogued service message: ${value}`)
+  for (const name of names) {
+    const data = JSON.parse(await readFile(new URL(name, directory), 'utf8'))
+    assert(data[value]?.trim(), `${name}: missing service text ${value}`)
+  }
+}

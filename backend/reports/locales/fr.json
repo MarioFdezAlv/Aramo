@@ -1,0 +1,62 @@
+{
+  "language": "fr",
+  "title": "Tarifs provisoires",
+  "notice": "L’analyse et le PDF sont gratuits. Prix indicatifs pour un domaine, sous réserve de révision et de devis écrit ; la commande et l’envoi de demandes ne sont pas encore disponibles. Totaux proposés, taxes applicables comprises.",
+  "terms": "Un accès autorisé est nécessaire. Tout dépassement du périmètre fait l’objet d’un devis avant intervention. Une vérification de la modification est incluse dans les sept jours suivants, sans maintenance continue. La facturation ne se fait pas par alerte du rapport.",
+  "draft": true,
+  "offers": [
+    {
+      "id": "single",
+      "title": "Correction ponctuelle",
+      "price": "59 €",
+      "scope": "Une correction SPF, DMARC, DNS ou d’un en-tête HTTP. Comprend l’examen préalable, la modification autorisée et sa vérification. Hors migrations."
+    },
+    {
+      "id": "email",
+      "title": "Messagerie authentifiée",
+      "price": "119 €",
+      "scope": "Examen des expéditeurs déclarés et configuration SPF, DKIM et DMARC pour un domaine et un fournisseur de messagerie. La réception en boîte principale n’est pas garantie."
+    },
+    {
+      "id": "web",
+      "title": "Sécurité web de base",
+      "price": "149 €",
+      "scope": "Configuration HTTPS, redirection et en-têtes compatibles pour un site et un hébergement. Hors modifications applicatives, licences et CSP complexe."
+    },
+    {
+      "id": "combined",
+      "title": "Configuration combinée",
+      "price": "229 €",
+      "scope": "Les offres de messagerie et de site web ci-dessus pour le même domaine. Hors migrations, suppression de logiciels malveillants et audit intrusif."
+    }
+  ],
+  "report_labels": {
+    "report": "Rapport de sécurité",
+    "date": "Date",
+    "score": "Score",
+    "coverage": "Couverture",
+    "category": "Catégorie",
+    "severity": "Gravité",
+    "evidence": "Éléments observés",
+    "explanation": "Explication",
+    "consequences": "Conséquences",
+    "recommendation": "Recommandation",
+    "docs": "Documentation",
+    "disclaimer": "Résultat indicatif, sans garantie de sécurité. Seuls les contrôles réalisés sont couverts ; aucun test intrusif ni audit complet n’est inclus.",
+    "cover_eyebrow": "CONFIGURATION PUBLIQUE DU DOMAINE",
+    "cover_subtitle": "Comprenez votre configuration. Priorisez l’essentiel.",
+    "contents": "Sommaire",
+    "contents_hint": "Consultez chaque rubrique et accédez directement à sa page.",
+    "results": "Résultats de l’analyse",
+    "dns_section": "DNS et résolution",
+    "email_section": "Sécurité de la messagerie",
+    "tls_section": "Certificat et TLS",
+    "http_section": "Site web et en-têtes",
+    "no_findings": "Aucun résultat disponible dans ce rapport.",
+    "professional": "Assistance professionnelle facultative",
+    "free": "L’analyse et ce PDF sont gratuits. Aucun achat de service n’est nécessaire pour utiliser Aramo.",
+    "contact": "Contact",
+    "source": "Code source",
+    "commercial_original": "Les conditions commerciales fournies par le titulaire sont reproduites dans leur langue d’origine."
+  }
+}

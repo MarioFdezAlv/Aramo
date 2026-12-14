@@ -79,16 +79,17 @@ Consulta el alcance exacto en [comprobaciones y limitaciones](docs/CHECKS.md).
 **React + TypeScript + Vite** · **Django + Django REST Framework** · **PostgreSQL** · **Docker Compose**
 
 ```text
-frontend/          Interfaz, idiomas, páginas estáticas y pruebas de navegador
-backend/
-  audits/          Solicitudes, cola, progreso y límites de uso
-  scanners/        Comprobaciones de DNS, correo, TLS y HTTP
-  reports/         Informes PDF y traducciones técnicas
-  leads/           Contacto y gestión de solicitudes
-  monitoring/      Métricas operativas agregadas
-infrastructure/    Imágenes, proxy, aislamiento y despliegue
-tests/            Pruebas del backend y de integración
-docs/             Arquitectura, alcance y guías operativas
+Aramo/
+├── frontend/          Interfaz, idiomas, páginas estáticas y pruebas de navegador
+├── backend/
+│   ├── audits/        Solicitudes, cola, progreso y límites de uso
+│   ├── scanners/      Comprobaciones de DNS, correo, TLS y HTTP
+│   ├── reports/       Informes PDF y traducciones técnicas
+│   ├── leads/         Contacto y gestión de solicitudes
+│   └── monitoring/    Métricas operativas agregadas
+├── infrastructure/    Imágenes, proxy, aislamiento y despliegue
+├── tests/             Pruebas del backend y de integración
+└── docs/              Arquitectura, alcance y guías operativas
 ```
 
 El escáner se ejecuta separado de la base de datos. Se limitan destinos de red, tiempos,

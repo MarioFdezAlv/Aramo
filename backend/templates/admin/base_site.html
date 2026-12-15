@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} · Aramo{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="{% static 'aramo/admin.css' %}">{% endblock %}
+{% block branding %}<div class="aramo-branding"><a class="aramo-logo" href="{% url 'admin:index' %}">Aramo</a><span>Panel privado</span></div>{% endblock %}
+{% block nav-global %}{% endblock %}

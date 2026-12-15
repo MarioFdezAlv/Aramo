@@ -1,2 +1,2 @@
 {% extends "admin/index.html" %}
-{% block content %}{% if perms.monitoring.view_dailymetric %}<div class="module"><h2><a href="{% url 'aramo-statistics' %}">Estadísticas de Aramo</a></h2><p>Recuentos agregados, sin seguimiento de personas.</p></div>{% endif %}{{ block.super }}{% endblock %}
+{% block content %}<section class="aramo-welcome"><h2>Cómo va Aramo</h2><p>Análisis gratuitos e interés en posibles servicios. Sin seguimiento individual de visitantes.</p><div class="aramo-actions">{% if perms.monitoring.view_dailymetric %}<a href="{% url 'aramo-statistics' %}">Ver estadísticas</a>{% endif %}{% if perms.leads.view_lead %}<a href="{% url 'admin:leads_lead_changelist' %}">Consultar solicitudes</a>{% endif %}</div></section>{{ block.super }}{% endblock %}

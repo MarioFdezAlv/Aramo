@@ -17,3 +17,6 @@ body #header{height:auto;flex-direction:row;flex-wrap:wrap}
 
 /* Compact overview: period controls lead directly into the figures. */
 .aramo-overview #content{padding-top:12px!important}.aramo-overview .overview-heading{justify-content:flex-end}.aramo-overview .period-caption{margin-top:8px;margin-bottom:18px}
+
+.aramo-overview #content{max-width:1480px}.dashboard-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}.dashboard-main{min-width:0}.daily-sidebar{padding:20px 16px}.daily-sidebar h2{font-size:17px}.daily-sidebar .table-scroll{max-height:520px;overflow:auto;margin-top:16px}.daily-sidebar table{font-size:12px}.daily-sidebar th,.daily-sidebar td{padding:10px 6px;white-space:nowrap}.daily-sidebar th{position:sticky;top:0;background:var(--darkened-bg)}.daily-sidebar td:not(:first-child),.daily-sidebar th:not(:first-child){text-align:right}
+@media(max-width:1100px){.dashboard-layout{grid-template-columns:1fr}.daily-sidebar .table-scroll{max-height:300px}}

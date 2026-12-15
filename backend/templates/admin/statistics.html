@@ -5,6 +5,7 @@
 {% block content %}
 <div class="overview-heading"><nav class="periods" aria-label="Periodo"><a href="?days=7" {% if days == 7 %}aria-current="page"{% endif %}>7 días</a><a href="?days=30" {% if days == 30 %}aria-current="page"{% endif %}>30 días</a><a href="?days=90" {% if days == 90 %}aria-current="page"{% endif %}>90 días</a></nav></div>
 <p class="period-caption">{{ since|date:"d M Y" }} — {{ today|date:"d M Y" }} · Fechas en UTC</p>
+<div class="dashboard-layout"><div class="dashboard-main">
 <div class="aramo-metrics">
 <article class="aramo-metric"><span>Análisis solicitados</span><strong>{{ totals.requested }}</strong><small>Solicitudes, incluidas las repetidas</small></article>
 <article class="aramo-metric"><span>Intereses registrados</span><strong>{{ totals.interest }}</strong><small>Formularios enviados en este periodo</small></article>
@@ -17,7 +18,7 @@
 {% for lead in latest %}<a class="lead-preview" href="{% url 'admin:leads_lead_change' lead.pk %}"><div><strong>{{ lead.email }}</strong><time>{{ lead.created_at|date:"d M · H:i" }}</time></div><p>{{ lead.description|default:"Sin descripción"|truncatechars:130 }}</p>{% if lead.willing_to_pay %}<span class="interest-tag">Le interesaría pagar</span>{% else %}<span class="muted">Sin interés en pagar indicado</span>{% endif %}</a>{% empty %}<p class="empty-state">Todavía no hay solicitudes conservadas en este periodo. Aquí verás qué necesitan y si les interesaría pagar.</p>{% endfor %}</section>
 <section class="chart-panel"><h2>Qué ayuda buscan</h2><p>Solicitudes conservadas del periodo</p><ul class="service-counts">{% for service in services %}<li><span>{{ service.label }}</span><strong>{{ service.count }}</strong></li>{% empty %}<li class="muted">Sin solicitudes todavía.</li>{% endfor %}</ul></section>{% endif %}
 </div>
-<p class="operational-note">Operación del periodo: <strong>{{ totals.completed }}</strong> análisis completados · <strong>{{ totals.failed }}</strong> fallidos. Se cuentan al finalizar, por lo que pueden proceder de solicitudes anteriores.</p>
-<details class="data-detail"><summary>Ver cifras diarias</summary><div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Análisis solicitados</th><th>Intereses registrados</th></tr></thead><tbody>{% for day in daily %}<tr><td>{{ day.date|date:"d/m/Y" }}</td><td>{{ day.analyses }}</td><td>{{ day.interest }}</td></tr>{% endfor %}</tbody></table></div></details>
+</div><aside class="chart-panel daily-sidebar" aria-labelledby="daily-heading"><h2 id="daily-heading">Cifras diarias</h2><div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Análisis</th><th>Intereses</th></tr></thead><tbody>{% for day in daily %}<tr><td>{{ day.date|date:"d/m/Y" }}</td><td>{{ day.analyses }}</td><td>{{ day.interest }}</td></tr>{% endfor %}</tbody></table></div></aside>
+</div>
 <p class="privacy-note">Sin seguimiento individual ni cookies analíticas. Estos recuentos no son personas únicas: alguien puede enviar varias solicitudes. Los agregados de interés permanecen aunque se elimine una solicitud; el interés en pagar y el listado solo incluyen solicitudes conservadas. No se relacionan visitas, análisis y correos.</p>
 {% endblock %}

@@ -38,8 +38,8 @@ def load_site(path, required=False):
                 raise ValueError('Cada página necesita párrafos revisados')
             for paragraph in paragraphs:
                 content(paragraph)
-        if not isinstance(data['offers'], list) or not 1 <= len(data['offers']) <= 20:
-            raise ValueError('Se requieren de 1 a 20 tarifas')
+        if not isinstance(data['offers'], list) or not 0 <= len(data['offers']) <= 20:
+            raise ValueError('Se admite una lista vacía de servicios en fase de interés')
         for offer in data['offers']:
             if set(offer) != {'title', 'price', 'scope'}:
                 raise ValueError('Cada tarifa necesita title, price y scope')

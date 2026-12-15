@@ -1,3 +1,5 @@
+> Estado histórico: para la fase actual sin precios ni correo, consulta [INTEREST-PHASE.md](INTEREST-PHASE.md). GitHub y Docker ya están disponibles; los bloqueos antiguos de estos documentos no describen el estado actual.
+
 # Preparación del lanzamiento — 2026-11-26
 
 **Estado: candidato preparado, NO desplegado ni certificado listo para producción.**

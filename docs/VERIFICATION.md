@@ -1,3 +1,5 @@
+> Estado histórico: para la fase actual sin precios ni correo, consulta [INTEREST-PHASE.md](INTEREST-PHASE.md). GitHub y Docker ya están disponibles; los bloqueos antiguos de estos documentos no describen el estado actual.
+
 # Estado verificado — 2026-11-24
 
 Actualización de nombres (2026-11-25): el proyecto se llama Aramo, reside en

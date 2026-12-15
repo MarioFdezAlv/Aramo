@@ -42,8 +42,8 @@ def test_toc_and_cover_are_resolved(client, monkeypatch, requested):
     assert response.content.startswith(b'%PDF-')
     passes, entries, previous, pages = captured[0]
     assert passes >= 2 and entries == previous
-    assert pages >= 4  # Cover, contents, findings, prices.
+    assert pages >= 3  # Cover, contents, findings.
     assert entries[0][2] == 3
-    assert any(entry[1] == catalogue(expected)['title'] for entry in entries)
+    assert not any(entry[1] == catalogue(expected)['title'] for entry in entries)
     assert all(3 <= entry[2] <= pages for entry in entries)
     assert len({entry[3] for entry in entries}) == len(entries)

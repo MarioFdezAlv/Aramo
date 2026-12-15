@@ -30,7 +30,7 @@ def test_site_rejects_missing_extra_and_unsafe_configuration(tmp_path, site):
     with pytest.raises(ImproperlyConfigured):
         load_site(None, required=True)
     for key, value in [('email', 'not-email'), ('origin', 'http://example.org'),
-                       ('repository', 'javascript:alert(1)'), ('offers', []), ('pages', {}),
+                       ('repository', 'javascript:alert(1)'), ('offers', 'invalid'), ('pages', {}),
                        ('secret', 'must-not-be-exposed')]:
         path.write_text(json.dumps({**site, key: value}))
         with pytest.raises(ImproperlyConfigured):
@@ -58,9 +58,9 @@ def test_public_content_pdf_and_disabled_lead_collection(settings, site, monkeyp
     settings.PUBLIC_SITE = site
     client = Client()
     response = client.get('/api/site/')
-    assert response.json() == {'site': site}
+    assert response.json() == {'site': {**site, 'offers': []}}
     assert response['Cache-Control'] == 'no-store'
-    assert client.post('/api/leads/', '{}', content_type='application/json').status_code == 410
+    assert client.post('/api/leads/', '{}', content_type='application/json').status_code == 400
     assert not Lead.objects.exists()
     audit = Audit.objects.create(domain='example.org', state='completed', score={'value': 100, 'coverage': 100})
     from reports import views
@@ -74,9 +74,9 @@ def test_public_content_pdf_and_disabled_lead_collection(settings, site, monkeyp
     monkeypatch.setattr(views, 'Paragraph', capture)
     report = client.get(f'/api/audits/{audit.id}/pdf/')
     assert report.status_code == 200 and report.content.startswith(b'%PDF-')
-    assert any('100 EUR' in p for p in paragraphs)
-    assert any('SPF &lt;seguro&gt;' in p for p in paragraphs)
-    assert any('contact@example.org' in p for p in paragraphs)
+    assert not any('100 EUR' in p for p in paragraphs)
+    assert not any('SPF &lt;seguro&gt;' in p for p in paragraphs)
+    assert not any('contact@example.org' in p for p in paragraphs)
 
 
 @pytest.mark.django_db

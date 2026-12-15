@@ -17,4 +17,4 @@ def catalogue(language):
 
 @require_GET
 def offers(request):
-    return JsonResponse(catalogue(request.GET.get('lang', 'es')))
+    return JsonResponse({'offers': [], 'phase': 'interest'})

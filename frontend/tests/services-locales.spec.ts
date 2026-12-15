@@ -15,10 +15,10 @@ for (const lang of languages) {
     for (const source of [...copy.titles, ...copy.descriptions, ...copy.scopes, copy.limits]) {
       await expect(page.locator('.service-paths')).toContainText(messages[source])
     }
-    await expect(page.locator('#contact-reason option')).toHaveText(copy.options.map((key: string) => messages[key]))
-    await expect(page.locator('label[for=contact-domain]')).toHaveText(messages[copy.domain])
-    await expect(page.locator('label[for=contact-message]')).toHaveText(messages[copy.message])
-    await expect(page.locator('.contact-form')).toHaveAttribute('lang', lang)
+    await page.locator('#contacto summary').click()
+    await expect(page.locator('label[for=interest-description]')).toHaveText(messages[copy.message])
+    await expect(page.locator('.interest')).toHaveAttribute('lang', lang)
+    await expect(page.locator('.interest')).toContainText(messages['Me interesaría pagar por resolverlo, sin compromiso.'])
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     if (lang === 'ar') await page.screenshot({path: `../output/playwright/services-ar-${test.info().project.name}.png`, fullPage: true})
     const id = '32f2bf1c-26f0-4ec7-8714-d5dc649a209c'

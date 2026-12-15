@@ -1,0 +1,2 @@
+{% extends "admin/index.html" %}
+{% block content %}{% if perms.monitoring.view_dailymetric %}<div class="module"><h2><a href="{% url 'aramo-statistics' %}">Estadísticas de Aramo</a></h2><p>Recuentos agregados, sin seguimiento de personas.</p></div>{% endif %}{{ block.super }}{% endblock %}

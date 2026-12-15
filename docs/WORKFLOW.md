@@ -1,3 +1,5 @@
+> Estado histórico: para la fase actual sin precios ni correo, consulta [INTEREST-PHASE.md](INTEREST-PHASE.md). GitHub y Docker ya están disponibles; los bloqueos antiguos de estos documentos no describen el estado actual.
+
 # Flujo de cambios acordado
 
 El mantenedor solicita que, tras cada cambio funcional terminado, se ejecuten las

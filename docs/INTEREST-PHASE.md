@@ -1,0 +1,31 @@
+# Fase de validación de interés
+
+Solo análisis gratuito y formulario opcional. No hay tarifas públicas, contratación,
+pagos ni envío de correos. Los posibles servicios se presentan como una hipótesis.
+El PDF contiene resultados, no tarifas. El endpoint de correo antiguo devuelve 410.
+
+El formulario conserva correo, categoría, descripción (máximo 2000 caracteres),
+interés opcional en pagar, fecha y versión de consentimiento. Devuelve un código
+para eliminar la solicitud; no guarda ese código en claro. No pedir contraseñas.
+Las solicitudes solo son accesibles por usuarios autorizados del administrador.
+
+## Panel privado
+
+El administrador está en `http://localhost:8091/admin/`, exclusivamente en loopback.
+Para acceder desde otro ordenador, usar un túnel SSH al servidor:
+`ssh -N -L 8091:127.0.0.1:8091 USUARIO@SERVIDOR`.
+No publicar ese puerto en Internet. Crear una cuenta con
+`docker compose exec api python manage.py createsuperuser` si no existe.
+
+La portada enlaza a Estadísticas: últimos 30 días de cargas, análisis y solicitudes.
+Son eventos agregados por día, NO usuarios únicos. Recargas y bots pueden sumar.
+No hay cookies analíticas, fingerprinting ni identificadores persistentes de visitantes.
+Las métricas no guardan correo, dominio o IP. Los límites antiabuso usan HMAC
+rotatorio de IP, separado de las métricas. La lista de solicitudes permite filtrar
+por interés en pagar y abrir el correo y la descripción.
+
+Retención: solicitudes 90 días, informes 7 y métricas 400. La limpieza se realiza
+con `python manage.py purge_expired --apply`; el perfil público tiene servicio
+retention. En el perfil local no se promete limpieza automática.
+Antes de publicar: completar identidad y textos legales, probar el perfil público,
+HTTPS, backups y limpieza; no confundir esta fase con un servicio ya contratable.

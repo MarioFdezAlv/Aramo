@@ -3,7 +3,6 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from django.http import HttpResponse
-from django.conf import settings
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from reportlab.lib import colors
@@ -162,26 +161,6 @@ def pdf(request, id):
                 paragraph(f"{labels[key]}: {finding[key]}")
             paragraph(labels['docs'] + ': ' + ', '.join(finding['docs']))
             story[start:] = [KeepTogether(story[start:])]
-    story.append(PageBreak())
-    if not settings.PUBLIC_SITE:
-        offers = offer_catalogue
-        heading(offers['title'])
-        paragraph(offers['notice'])
-        for offer in offers['offers']:
-            heading(f"{offer['title']} · {offer['price']}", 1)
-            paragraph(offer['scope'])
-        paragraph(offers['terms'])
-    if settings.PUBLIC_SITE:
-        site = settings.PUBLIC_SITE
-        heading(labels['professional'])
-        paragraph(labels['free'])
-        if language != 'es':
-            paragraph(labels['commercial_original'])
-        for offer in site['offers']:
-            heading(f"{offer['title']} · {offer['price']}", 1)
-            paragraph(offer['scope'])
-        paragraph(f"{labels['contact']}: {site['owner']} · {site['email']} · {site['origin']}")
-        paragraph(f"{labels['source']}: {site['repository']}")
     document = ReportDocument(output, page_chrome, pagesize=A4,
                               title=labels['report'] + ' · Aramo', author='Aramo',
                               leftMargin=40, rightMargin=40, topMargin=110, bottomMargin=52)

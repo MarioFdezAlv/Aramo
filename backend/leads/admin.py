@@ -4,10 +4,10 @@ from .models import Lead
 
 @admin.register(Lead)
 class LeadAdmin(admin.ModelAdmin):
-    list_display = ('id', 'service', 'created_at')
-    list_filter = ('service',)
+    list_display = ('email', 'service', 'willing_to_pay', 'created_at')
+    list_filter = ('service', 'willing_to_pay', 'created_at')
     exclude = ('delete_hash',)
-    readonly_fields = ('email', 'service', 'consent_version', 'created_at')
+    readonly_fields = ('email', 'service', 'description', 'willing_to_pay', 'consent_version', 'created_at')
 
     def has_add_permission(self, request):
         return False

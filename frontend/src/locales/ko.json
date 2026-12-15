@@ -20,7 +20,7 @@
   "Borrador para desarrollo local. Antes de un lanzamiento público deberán identificarse el responsable, el contacto de privacidad y las bases legales aplicables.": "로컬 개발용 초안입니다. 공개 출시 전에 개인정보 처리 책임자, 개인정보 문의처 및 적용 법적 근거를 명시해야 합니다.",
   "Los informes contienen el dominio, su configuración pública y los resultados. Sus enlaces aleatorios caducan a los siete días y no se incluyen en buscadores. Quien tenga el enlace puede acceder al informe: no es un documento autenticado.": "보고서에는 도메인, 공개 설정 및 결과가 포함됩니다. 무작위 링크는 7일 후 만료되며 검색 엔진에서 제외됩니다. 링크를 가진 사람은 누구나 보고서에 접근할 수 있으며, 접근 시 인증은 없습니다.",
   "Para limitar el abuso se usan identificadores temporales derivados de la IP mediante HMAC, no la IP en claro. Las consultas DNS se realizan mediante Cloudflare y los servidores analizados ven la IP del escáner.": "남용을 제한하기 위해 평문 IP 주소 대신 HMAC으로 IP에서 파생한 임시 식별자를 사용합니다. DNS 조회는 Cloudflare를 통해 이루어지며 대상 서버에는 스캐너의 IP가 표시됩니다.",
-  "El formulario opcional guarda correo, servicio de interés, fecha y versión de consentimiento. Conserva el código de eliminación que recibirás. Retención prevista: 90 días, mediante la herramienta de limpieza manual; la limpieza automática no está activada en esta fase.": "선택 양식은 이메일, 관심 서비스, 날짜 및 동의 버전을 저장합니다. 받은 삭제 코드를 보관하세요. 예정 보관 기간은 90일이며 수동 정리 도구로 처리합니다. 이 단계에서는 자동 정리가 활성화되지 않았습니다.",
+  "El formulario opcional guarda correo, servicio de interés, fecha y versión de consentimiento. Conserva el código de eliminación que recibirás. Retención prevista: 90 días, mediante la herramienta de limpieza manual; la limpieza automática no está activada en esta fase.": "선택 양식은 이메일, 관심 서비스, 날짜 및 동의 버전을 저장합니다. 받은 삭제 코드를 보관하세요. 예정 보관 기간은 90일이며 수동 정리 도구로 처리합니다. 이 단계에서는 자동 정리가 활성화되지 않았습니다. 수요 파악만을 위해 설명과 지불 의향도 저장합니다. 이메일은 전송되지 않으며 서비스 계약도 이루어지지 않습니다. 권한이 있는 관리자만 신청을 볼 수 있습니다.",
   "Alcance y límites del servicio.": "서비스 범위와 한계.",
   "Borrador para una instalación local. Titular y datos de contacto pendientes antes de cualquier publicación. Este texto no sustituye la revisión legal necesaria para un servicio público.": "로컬 설치용 초안입니다. 공개 전에 소유자 및 연락처를 기재해야 합니다. 이 문서는 공개 서비스에 필요한 법률 검토를 대체하지 않습니다.",
   "Las comprobaciones son orientativas, de bajo impacto y sobre información pública. Úsalas únicamente sobre dominios propios o para los que tengas autorización.": "검사는 참고용이며 영향이 적고 공개 정보를 기반으로 합니다. 소유한 도메인 또는 검사 권한이 있는 도메인에만 사용하세요.",
@@ -428,5 +428,7 @@
   "Quién puede enviar correo en nombre de tu dominio. Estas medidas ayudan a dificultar la suplantación; no garantizan que todos los mensajes lleguen.": "누가 도메인 이름으로 이메일을 보낼 수 있는지 확인합니다. 이러한 조치는 사칭을 어렵게 하지만 모든 메시지의 전달을 보장하지는 않습니다.",
   "Cómo se protege la conexión con tu web. El certificado ayuda al navegador a comprobar el dominio y a cifrar la comunicación; no garantiza que la web sea fiable.": "웹사이트 연결이 어떻게 보호되는지 확인합니다. 인증서는 브라우저의 도메인 확인과 통신 암호화를 돕지만 사이트의 신뢰성을 보장하지는 않습니다.",
   "Qué instrucciones da tu web al navegador para proteger a sus visitantes. Una recomendación aquí no significa que hayan atacado tu web.": "방문자를 보호하기 위해 웹사이트가 브라우저에 어떤 지침을 주는지 확인합니다. 권장 사항이 있다고 해서 사이트가 공격받았다는 뜻은 아닙니다.",
-  "Debes aceptar la política de privacidad.": "개인정보 처리방침에 동의해야 합니다."
+  "Debes aceptar la política de privacidad.": "개인정보 처리방침에 동의해야 합니다.",
+  "Me interesaría pagar por resolverlo, sin compromiso.": "해결을 위해 비용을 지불할 의향이 있지만, 신청이나 약정은 아닙니다.",
+  "Datos del formulario: finalidad y acceso.": "수요 파악만을 위해 설명과 지불 의향도 저장합니다. 이메일은 전송되지 않으며 서비스 계약도 이루어지지 않습니다. 권한이 있는 관리자만 신청을 볼 수 있습니다."
 }

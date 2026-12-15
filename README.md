@@ -49,7 +49,7 @@ Consulta el alcance exacto en [comprobaciones y limitaciones](docs/CHECKS.md).
    recomendaciones y evidencias técnicas.
 4. **Descarga el PDF** con portada, índice y resultados para conservarlo o compartirlo.
 5. Si necesitas ayuda, **consulta un problema concreto o acuerda una revisión más amplia**.
-   El envío del formulario requiere que el operador configure el servicio de correo.
+   El formulario guarda el interés en el panel privado; no envía correos ni contrata servicios.
 
 ### Lo que no promete
 
@@ -152,8 +152,8 @@ No expongas directamente el entorno local como si fuese producción.
 
 - Sigue la [guía de lanzamiento](docs/LAUNCH.md): dominio, HTTPS, datos legales,
   configuración comercial, copias y restauración en el destino.
-- Configura el correo antes de anunciar que el formulario puede enviar consultas.
-- Revisa las tarifas provisionales antes de publicar; **no hay cobro integrado**.
+- El formulario registra interés y descripción en el panel privado, sin enviar correos.
+- En esta fase no se muestran precios ni se ofrecen contrataciones.
 - La indexación está desactivada por defecto. Consulta la [guía SEO](docs/SEO.md)
   para activarla únicamente en una instalación pública verificada.
 - Los informes y la API se excluyen de la indexación. Esto **no sustituye la autenticación**.
@@ -171,6 +171,11 @@ Se aplican límites de uso mediante identificadores HMAC, sin almacenar la IP en
 esa finalidad. El resolver DNS y el servidor analizado pueden observar las consultas o conexiones.
 
 Consulta [SECURITY.md](SECURITY.md) antes de desplegar o comunicar una vulnerabilidad.
+
+## Panel privado y validación de interés
+
+Consulta [la fase de interés y acceso al administrador](docs/INTEREST-PHASE.md).
+El panel muestra recuentos agregados y solicitudes; no rastrea usuarios únicos.
 
 ## Desarrollo y pruebas
 

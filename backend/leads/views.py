@@ -1,6 +1,5 @@
 import hashlib
 import secrets
-from django.conf import settings
 
 from django.shortcuts import get_object_or_404
 from rest_framework import serializers
@@ -18,6 +17,8 @@ SERVICES = ['correo', 'spf', 'dkim', 'dmarc', 'tls', 'dns', 'cabeceras', 'integr
 class LeadSerializer(serializers.Serializer):
     email = serializers.EmailField(max_length=254)
     service = serializers.ChoiceField(choices=SERVICES)
+    description = serializers.CharField(max_length=2000, required=False, allow_blank=True)
+    willing_to_pay = serializers.BooleanField(default=False)
     consent = serializers.BooleanField()
 
     def validate_consent(self, value):
@@ -28,14 +29,14 @@ class LeadSerializer(serializers.Serializer):
 
 @api_view(['POST'])
 def create(request):
-    if settings.PUBLIC_SITE:
-        return Response({'detail': 'Contacta directamente mediante el correo publicado en la web.'}, status=410)
     data = LeadSerializer(data=request.data)
     data.is_valid(raise_exception=True)
     if not consume(request, 'lead', 3, 3600):
         raise Throttled(wait=3600)
     token = secrets.token_urlsafe(32)
     Lead.objects.create(email=data.validated_data['email'], service=data.validated_data['service'],
+                        description=data.validated_data.get('description', ''),
+                        willing_to_pay=data.validated_data['willing_to_pay'],
                         delete_hash=hashlib.sha256(token.encode()).hexdigest())
     record('interest.' + data.validated_data['service'])
     return Response({'delete_token': token,

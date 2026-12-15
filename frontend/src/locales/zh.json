@@ -20,7 +20,7 @@
   "Borrador para desarrollo local. Antes de un lanzamiento público deberán identificarse el responsable, el contacto de privacidad y las bases legales aplicables.": "本地开发草案。公开发布前必须明确数据处理负责人、隐私联系方式以及适用的法律依据。",
   "Los informes contienen el dominio, su configuración pública y los resultados. Sus enlaces aleatorios caducan a los siete días y no se incluyen en buscadores. Quien tenga el enlace puede acceder al informe: no es un documento autenticado.": "报告包含域名、公开配置和检查结果。随机报告链接在七天后失效，并排除在搜索引擎之外。任何持有链接的人都能访问报告：访问无需身份验证。",
   "Para limitar el abuso se usan identificadores temporales derivados de la IP mediante HMAC, no la IP en claro. Las consultas DNS se realizan mediante Cloudflare y los servidores analizados ven la IP del escáner.": "为限制滥用，我们使用通过 HMAC 从 IP 地址派生的临时标识符，而非明文 IP 地址。DNS 查询通过 Cloudflare 进行，被检查的服务器会看到扫描器的 IP 地址。",
-  "El formulario opcional guarda correo, servicio de interés, fecha y versión de consentimiento. Conserva el código de eliminación que recibirás. Retención prevista: 90 días, mediante la herramienta de limpieza manual; la limpieza automática no está activada en esta fase.": "可选表单保存邮箱、感兴趣的服务、日期和同意版本。请保留收到的删除代码。计划保留期为 90 天，通过手动清理工具处理；此阶段尚未启用自动清理。",
+  "El formulario opcional guarda correo, servicio de interés, fecha y versión de consentimiento. Conserva el código de eliminación que recibirás. Retención prevista: 90 días, mediante la herramienta de limpieza manual; la limpieza automática no está activada en esta fase.": "可选表单保存邮箱、感兴趣的服务、日期和同意版本。请保留收到的删除代码。计划保留期为 90 天，通过手动清理工具处理；此阶段尚未启用自动清理。 我们还保存问题描述及付费意愿，仅用于评估需求。不发送邮件，也不构成购买服务。仅授权管理员可查看申请。",
   "Alcance y límites del servicio.": "服务范围与限制。",
   "Borrador para una instalación local. Titular y datos de contacto pendientes antes de cualquier publicación. Este texto no sustituye la revisión legal necesaria para un servicio público.": "本地安装草案。发布前需补全所有者和联系方式。本说明不能替代公共服务所需的法律审查。",
   "Las comprobaciones son orientativas, de bajo impacto y sobre información pública. Úsalas únicamente sobre dominios propios o para los que tengas autorización.": "检查仅供参考、影响较低，并基于公开信息。请仅用于您拥有或获准检查的域名。",
@@ -428,5 +428,7 @@
   "Quién puede enviar correo en nombre de tu dominio. Estas medidas ayudan a dificultar la suplantación; no garantizan que todos los mensajes lleguen.": "谁可以使用您的域名发送邮件。这些措施有助于防止身份冒用，但不能保证所有邮件都能送达。",
   "Cómo se protege la conexión con tu web. El certificado ayuda al navegador a comprobar el dominio y a cifrar la comunicación; no garantiza que la web sea fiable.": "如何保护与网站的连接。证书帮助浏览器核对域名并加密通信，但不能保证网站可信。",
   "Qué instrucciones da tu web al navegador para proteger a sus visitantes. Una recomendación aquí no significa que hayan atacado tu web.": "网站向浏览器发送哪些指令来保护访客。此处出现建议并不代表网站遭到了攻击。",
-  "Debes aceptar la política de privacidad.": "您必须同意隐私政策。"
+  "Debes aceptar la política de privacidad.": "您必须同意隐私政策。",
+  "Me interesaría pagar por resolverlo, sin compromiso.": "我有兴趣付费解决此问题，但不作任何承诺。",
+  "Datos del formulario: finalidad y acceso.": "我们还保存问题描述及付费意愿，仅用于评估需求。不发送邮件，也不构成购买服务。仅授权管理员可查看申请。"
 }

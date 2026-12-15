@@ -8,11 +8,10 @@ import { t, useLocale, initializeLocale, localizedHref } from './i18n'
 import './styles.css'
 import './presentation.css'
 import { LanguagePicker } from './LanguagePicker'
-import { DraftOffers } from './DraftOffers'
 import { ToolExplainer } from './ToolExplainer'
 import { updateMetadata } from './seo/metadata'
 import { plainCategory } from './plain-language'
-import { ProfessionalHelp, usePublicSite } from './PublicSite'
+import { usePublicSite } from './PublicSite'
 
 const tools = [
   { id: 'dns', title: 'DNS', text: 'Registros, servidores y DNSSEC.', icon: Globe2 },
@@ -58,17 +57,22 @@ function FindingCard({ item, language }: { item: Finding; language: string }) {
 }
 
 function Interest() {
+  const [locale] = useLocale()
   const [message, setMessage] = useState(''), [token, setToken] = useState(''), [busy, setBusy] = useState(false)
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setMessage('')
     const form = new FormData(e.currentTarget)
-    try { const result = await api<{ detail: string; delete_token: string }>('/api/leads/', { email: form.get('email'), service: form.get('service'), consent: form.get('consent') === 'on' }); setMessage("Interés registrado."); setToken(result.delete_token) }
+    try { const result = await api<{ detail: string; delete_token: string }>('/api/leads/', { email: form.get('email'), service: form.get('service'), description: form.get('description'), willing_to_pay: form.get('willing_to_pay') === 'on', consent: form.get('consent') === 'on' }); setMessage("Interés registrado."); setToken(result.delete_token) }
     catch (err) { setMessage(err instanceof Error ? err.message : t("No se pudo enviar.")) } finally { setBusy(false) }
   }
-  return <section className="interest"><div><span className="eyebrow">{t("Asistencia profesional · Próximamente")}</span><h2>{t("¿Necesitas ayuda con los resultados?")}</h2>
+  return <section className="interest" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}><div><span className="eyebrow">{t("Asistencia profesional · Próximamente")}</span><h2>{t("¿Necesitas ayuda con los resultados?")}</h2>
     <p>{t("Estamos valorando ofrecer ayuda profesional. Todavía no está disponible. Puedes dejar tu interés, sin compromiso ni contratación.")}</p></div>
     <form onSubmit={submit}><label htmlFor="interest-email">{t("Tu correo")}</label><input id="interest-email" name="email" type="email" required autoComplete="email" maxLength={254} placeholder={t("tu@dominio.es")}/>
       <label htmlFor="interest-service">{t("¿Dónde necesitas ayuda?")}</label><select id="interest-service" name="service"><option value="integral">{t("Seguridad del dominio")}</option><option value="correo">{t("Correo electrónico")}</option><option value="spf">{t("SPF")}</option><option value="dkim">{t("DKIM")}</option><option value="dmarc">{t("DMARC")}</option><option value="tls">{t("Certificados TLS")}</option><option value="dns">{t("DNS")}</option><option value="cabeceras">{t("Cabeceras HTTP")}</option></select>
+      <label htmlFor="interest-description">{t("¿Qué te preocupa o qué ha dejado de funcionar?")}</label><textarea id="interest-description" name="description" required minLength={10} maxLength={2000} rows={5}/>
+      <p>{t('Puedes incluir el enlace de tu informe. No envíes contraseñas ni claves de acceso.')}</p>
+      <label className="checkbox"><input type="checkbox" name="willing_to_pay"/><span>{t("Me interesaría pagar por resolverlo, sin compromiso.")}</span></label>
+      <p>{t("Datos del formulario: finalidad y acceso.")}</p>
       <label className="checkbox"><input type="checkbox" name="consent" required/><span>{t("Acepto el tratamiento de mi correo para registrar este interés según la")} <a href={localizedHref("/privacidad/")}>{t("política de privacidad")}</a>.</span></label>
       <button className="button secondary" disabled={busy || !!token}>{busy ? t("Guardando…") : t("Registrar mi interés")}<ArrowRight size={16}/></button>
       {message && <p role="status">{t(message)}</p>}{token && <div className="token"><strong>{t("Tu código de eliminación")}</strong><code>{token}</code><p>{t("Guárdalo: no volverá a mostrarse.")}</p></div>}</form></section>
@@ -163,8 +167,7 @@ function App() {
       <section className="open-banner"><div><span className="eyebrow">{t("Transparencia desde el principio")}</span><h2>{t("Tu seguridad no debería ser una caja negra.")}</h2><p>{t("Software gratuito bajo AGPLv3. Comprobaciones explicadas, límites claros y ninguna puntuación vendida como garantía.")}</p></div><a className="button secondary" href={localizedHref("/codigo-abierto/")}>{t("Conoce el proyecto")}<ArrowUpRight size={16}/></a></section></>}
 
 
-      {!busy && !site && <DraftOffers/>}
-      {!busy && (site ? <ProfessionalHelp site={site}/> : <details className="assistance" id="contacto"><summary>{t("Solicitar ayuda profesional")}<span>{t("No disponible todavía")}</span></summary><Interest/></details>)}</>}
+      {!busy && (<details className="assistance" id="contacto"><summary>{t("Solicitar ayuda profesional")}<span>{t("No disponible todavía")}</span></summary><Interest/></details>)}</>}
     </main><footer><span>{t("Aramo · Código abierto · AGPLv3")}</span><nav aria-label={t("Legal")}><a href={localizedHref("/privacidad/")}>{t("Privacidad")}</a><a href={localizedHref("/aviso-legal/")}>{t("Aviso legal")}</a><a href={localizedHref("/codigo-abierto/")}>{t("Metodología")}</a></nav></footer></>
 }
 

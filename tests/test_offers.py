@@ -7,11 +7,7 @@ def test_draft_offers(language, client):
     response = client.get('/api/offers/', {'lang': language})
     assert response.status_code == 200
     data = response.json()
-    assert data['language'] == language
-    assert data['draft'] is True
-    assert [offer['price'] for offer in data['offers']] == ['59 €', '119 €', '149 €', '229 €']
-    assert all(offer['scope'] for offer in data['offers'])
-    assert data['notice'] and data['terms']
+    assert data == {'offers': [], 'phase': 'interest'}
 
 
 def test_catalogue_path_allowlist():

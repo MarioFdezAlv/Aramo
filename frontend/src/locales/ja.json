@@ -20,7 +20,7 @@
   "Borrador para desarrollo local. Antes de un lanzamiento público deberán identificarse el responsable, el contacto de privacidad y las bases legales aplicables.": "ローカル開発用の草案です。公開前に、データ管理者、プライバシー窓口、適用される法的根拠を明示する必要があります。",
   "Los informes contienen el dominio, su configuración pública y los resultados. Sus enlaces aleatorios caducan a los siete días y no se incluyen en buscadores. Quien tenga el enlace puede acceder al informe: no es un documento autenticado.": "レポートにはドメイン、公開設定、結果が含まれます。ランダムなリンクは7日後に失効し、検索エンジンから除外されます。リンクを知る人は誰でも閲覧できます。アクセス時の認証はありません。",
   "Para limitar el abuso se usan identificadores temporales derivados de la IP mediante HMAC, no la IP en claro. Las consultas DNS se realizan mediante Cloudflare y los servidores analizados ven la IP del escáner.": "不正利用を制限するため、生のIPアドレスではなく、HMACでIPから生成した一時識別子を使います。DNS照会はCloudflareを経由し、対象サーバーにはスキャナーのIPアドレスが見えます。",
-  "El formulario opcional guarda correo, servicio de interés, fecha y versión de consentimiento. Conserva el código de eliminación que recibirás. Retención prevista: 90 días, mediante la herramienta de limpieza manual; la limpieza automática no está activada en esta fase.": "任意のフォームはメール、希望サービス、日付、同意バージョンを保存します。受け取った削除コードを保管してください。保存予定期間は90日で、手動クリーンアップツールを使用します。この段階では自動削除は有効になっていません。",
+  "El formulario opcional guarda correo, servicio de interés, fecha y versión de consentimiento. Conserva el código de eliminación que recibirás. Retención prevista: 90 días, mediante la herramienta de limpieza manual; la limpieza automática no está activada en esta fase.": "任意のフォームはメール、希望サービス、日付、同意バージョンを保存します。受け取った削除コードを保管してください。保存予定期間は90日で、手動クリーンアップツールを使用します。この段階では自動削除は有効になっていません。 需要の把握のため、説明と有料サービスへの関心も保存します。メールは送信されず、契約も成立しません。申請は権限のある管理者のみ閲覧できます。",
   "Alcance y límites del servicio.": "サービスの範囲と限界。",
   "Borrador para una instalación local. Titular y datos de contacto pendientes antes de cualquier publicación. Este texto no sustituye la revisión legal necesaria para un servicio público.": "ローカル環境向けの草案です。公開前に運営者と連絡先を記入する必要があります。この文面は公開サービスに必要な法的確認の代わりにはなりません。",
   "Las comprobaciones son orientativas, de bajo impacto y sobre información pública. Úsalas únicamente sobre dominios propios o para los que tengas autorización.": "チェックは参考情報であり、影響を抑えて公開情報を調べます。所有するドメイン、または検査の許可があるドメインにのみ使用してください。",
@@ -428,5 +428,7 @@
   "Quién puede enviar correo en nombre de tu dominio. Estas medidas ayudan a dificultar la suplantación; no garantizan que todos los mensajes lleguen.": "ドメイン名を使って誰がメールを送信できるかを確認します。これらの対策はなりすましを防ぐ助けになりますが、すべてのメールの到達を保証するものではありません。",
   "Cómo se protege la conexión con tu web. El certificado ayuda al navegador a comprobar el dominio y a cifrar la comunicación; no garantiza que la web sea fiable.": "サイトへの接続がどのように保護されるかを確認します。証明書はブラウザーによるドメイン確認と通信の暗号化を助けますが、サイトの信頼性を保証しません。",
   "Qué instrucciones da tu web al navegador para proteger a sus visitantes. Una recomendación aquí no significa que hayan atacado tu web.": "訪問者を保護するために、サイトがブラウザーへどのような指示を出しているかを確認します。推奨事項があっても、攻撃を受けたという意味ではありません。",
-  "Debes aceptar la política de privacidad.": "プライバシーポリシーへの同意が必要です。"
+  "Debes aceptar la política de privacidad.": "プライバシーポリシーへの同意が必要です。",
+  "Me interesaría pagar por resolverlo, sin compromiso.": "解決のための有料サービスに関心がありますが、申し込みではありません。",
+  "Datos del formulario: finalidad y acceso.": "需要の把握のため、説明と有料サービスへの関心も保存します。メールは送信されず、契約も成立しません。申請は権限のある管理者のみ閲覧できます。"
 }

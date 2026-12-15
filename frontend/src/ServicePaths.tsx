@@ -10,8 +10,8 @@ export function useServiceCopy() {
 export function ServicePaths() {
   const { lang, c } = useServiceCopy()
   return <section id="servicios" className="service-paths" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby="services-heading">
-    <h2 id="services-heading">{c.heading}</h2><div className="service-grid">{c.titles.map((title, i) => <article key={title}>
-      <h3>{title}</h3><p>{c.descriptions[i]}</p><p>{c.scopes[i]}</p><a className="button secondary" href="#contacto" onClick={() => { const target = document.getElementById('contacto'); if (target instanceof HTMLDetailsElement) target.open = true }}>{c.action}</a>
+    <h2 id="services-heading">{c.heading}</h2><p>{t("Estamos valorando ofrecer ayuda profesional. Todavía no está disponible. Puedes dejar tu interés, sin compromiso ni contratación.")}</p><div className="service-grid">{c.titles.map((title, i) => <article key={title}>
+      <h3>{title}</h3><p>{c.descriptions[i]}</p><p>{c.scopes[i]}</p><a className="button secondary" href="#contacto" onClick={() => { const target = document.getElementById('contacto'); if (target instanceof HTMLDetailsElement) target.open = true }}>{t("Registrar mi interés")}</a>
     </article>)}</div><p className="service-limits">{c.limits}</p>
   </section>
 }

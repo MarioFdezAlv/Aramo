@@ -1,0 +1,5 @@
+{% extends "admin/base_site.html" %}
+{% block content %}<p>No se cuentan usuarios únicos: las recargas, bots y visitas repetidas pueden sumar. Sin cookies analíticas, huellas de dispositivo ni historial individual. Los contadores no contienen IP, dominio ni correo.</p>
+<table><thead><tr><th>Indicador</th><th>Total</th></tr></thead><tbody>{% for label,value in rows %}<tr><td>{{ label }}</td><td>{{ value }}</td></tr>{% endfor %}</tbody></table>
+{% if perms.leads.view_lead %}<p><a href="{% url 'admin:leads_lead_changelist' %}">Ver solicitudes de interés</a></p>{% endif %}
+<h2>Detalle diario</h2><table>{% for metric in daily %}<tr><td>{{ metric.date }}</td><td>{{ metric.key }}</td><td>{{ metric.count }}</td></tr>{% endfor %}</table>{% endblock %}

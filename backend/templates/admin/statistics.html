@@ -1,8 +1,9 @@
 {% extends "admin/base_site.html" %}
 {% block bodyclass %}aramo-overview{% endblock %}
 {% block breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
 {% block content %}
-<div class="overview-heading"><p>¿Se utiliza el análisis? ¿Hay interés en que lo arregles?</p><nav class="periods" aria-label="Periodo"><a href="?days=7" {% if days == 7 %}aria-current="page"{% endif %}>7 días</a><a href="?days=30" {% if days == 30 %}aria-current="page"{% endif %}>30 días</a><a href="?days=90" {% if days == 90 %}aria-current="page"{% endif %}>90 días</a></nav></div>
+<div class="overview-heading"><nav class="periods" aria-label="Periodo"><a href="?days=7" {% if days == 7 %}aria-current="page"{% endif %}>7 días</a><a href="?days=30" {% if days == 30 %}aria-current="page"{% endif %}>30 días</a><a href="?days=90" {% if days == 90 %}aria-current="page"{% endif %}>90 días</a></nav></div>
 <p class="period-caption">{{ since|date:"d M Y" }} — {{ today|date:"d M Y" }} · Fechas en UTC</p>
 <div class="aramo-metrics">
 <article class="aramo-metric"><span>Análisis solicitados</span><strong>{{ totals.requested }}</strong><small>Solicitudes, incluidas las repetidas</small></article>

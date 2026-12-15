@@ -11,10 +11,8 @@ Las solicitudes solo son accesibles por usuarios autorizados del administrador.
 
 ## Panel privado
 
-El administrador está en `http://localhost:8091/admin/` y en
-`http://IP_TAILSCALE_DEL_SERVIDOR:8091/admin/`, accesible desde dispositivos
-autorizados de la tailnet. El puerto se enlaza únicamente a loopback y a la IP
-Tailscale, nunca a todas las interfaces ni a la LAN. Sigue exigiendo inicio de
+El administrador está en la misma web, `http://IP_TAILSCALE_DEL_SERVIDOR:8090/admin/`, accesible desde dispositivos
+autorizados de la tailnet. Nginx restringe la ruta administrativa a direcciones Tailscale y loopback; la LAN no tiene acceso. El puerto 8091 se conserva como acceso alternativo en loopback y Tailscale. Sigue exigiendo inicio de
 sesión; Tailscale no sustituye la contraseña del administrador. El transporte
 entre dispositivos de la VPN está cifrado por Tailscale.
 Crear una cuenta con `docker compose exec api python manage.py createsuperuser`

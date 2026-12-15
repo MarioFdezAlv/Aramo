@@ -16,6 +16,7 @@ urlpatterns = [
     path('api/offers/', offers),
     path('api/contact/', contact),
     path('admin/statistics/', admin.site.admin_view(statistics), name='aramo-statistics'),
+    path('admin/', admin.site.admin_view(statistics)),
     path('admin/', admin.site.urls), path('api/health/', views.health), path('api/csrf/', views.csrf),
     path('api/audits/', views.start), path('api/audits/<uuid:id>/', views.detail),
     path('api/audits/<uuid:id>/pdf/', pdf),

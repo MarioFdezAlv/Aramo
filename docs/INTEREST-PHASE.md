@@ -19,7 +19,7 @@ Crear una cuenta con `docker compose exec api python manage.py createsuperuser`
 si no existe. No publicar ese puerto en Internet. El perfil de producción
 mantiene su propia restricción de puertos y no cambia con esta configuración local.
 
-La portada enlaza a Estadísticas: últimos 30 días de cargas, análisis y solicitudes.
+La portada es el resumen: periodos de 7/30/90 días, gráficas diarias de análisis e intereses, interés en pagar y últimas solicitudes. Modo oscuro fijo. El listado permite buscar correo o descripción y filtrar por interés en pagar, servicio y fecha. No muestra tablas técnicas en la portada.
 Son eventos agregados por día, NO usuarios únicos. Recargas y bots pueden sumar.
 No hay cookies analíticas, fingerprinting ni identificadores persistentes de visitantes.
 Las métricas no guardan correo, dominio o IP. Los límites antiabuso usan HMAC

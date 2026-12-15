@@ -113,6 +113,7 @@ services:
       - "${TAILSCALE_IP:-100.114.191.116}:8090:8080"
       - "${LAN_IP:-192.168.1.137}:8090:8080"
       - "127.0.0.1:8091:8081"
+      - "${TAILSCALE_IP:-100.114.191.116}:8091:8081"
     networks: [web]
     read_only: true
     tmpfs: [/tmp]

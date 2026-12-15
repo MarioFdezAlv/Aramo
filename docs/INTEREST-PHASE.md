@@ -11,11 +11,15 @@ Las solicitudes solo son accesibles por usuarios autorizados del administrador.
 
 ## Panel privado
 
-El administrador está en `http://localhost:8091/admin/`, exclusivamente en loopback.
-Para acceder desde otro ordenador, usar un túnel SSH al servidor:
-`ssh -N -L 8091:127.0.0.1:8091 USUARIO@SERVIDOR`.
-No publicar ese puerto en Internet. Crear una cuenta con
-`docker compose exec api python manage.py createsuperuser` si no existe.
+El administrador está en `http://localhost:8091/admin/` y en
+`http://IP_TAILSCALE_DEL_SERVIDOR:8091/admin/`, accesible desde dispositivos
+autorizados de la tailnet. El puerto se enlaza únicamente a loopback y a la IP
+Tailscale, nunca a todas las interfaces ni a la LAN. Sigue exigiendo inicio de
+sesión; Tailscale no sustituye la contraseña del administrador. El transporte
+entre dispositivos de la VPN está cifrado por Tailscale.
+Crear una cuenta con `docker compose exec api python manage.py createsuperuser`
+si no existe. No publicar ese puerto en Internet. El perfil de producción
+mantiene su propia restricción de puertos y no cambia con esta configuración local.
 
 La portada enlaza a Estadísticas: últimos 30 días de cargas, análisis y solicitudes.
 Son eventos agregados por día, NO usuarios únicos. Recargas y bots pueden sumar.

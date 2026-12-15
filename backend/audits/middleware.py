@@ -7,5 +7,5 @@ class PrivateAPIHeaders:
         if request.path.startswith(('/api/', '/admin/')):
             response['X-Robots-Tag'] = 'noindex, nofollow, noarchive'
             response['Cache-Control'] = 'no-store'
-            response['Referrer-Policy'] = 'no-referrer'
+            response['Referrer-Policy'] = 'same-origin' if request.path.startswith('/admin/') else 'no-referrer'
         return response

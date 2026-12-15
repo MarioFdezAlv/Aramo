@@ -53,3 +53,10 @@ def test_aggregate_page_load(client):
     from monitoring.models import DailyMetric
     client.get('/api/site/')
     assert DailyMetric.objects.get(key='page.load').count == 1
+
+
+def test_admin_login_origin_policy(client):
+    response = client.get('/admin/login/')
+    assert response.status_code == 200
+    assert response['Referrer-Policy'] == 'same-origin'
+    assert client.get('/api/site/')['Referrer-Policy'] == 'no-referrer'

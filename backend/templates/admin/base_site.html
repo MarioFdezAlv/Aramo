@@ -2,6 +2,7 @@
 {% load static %}
 {% block title %}{{ title }} · Aramo{% endblock %}
 {% block extrastyle %}{{ block.super }}<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="{% static 'aramo/admin.css' %}">{% endblock %}
-{% block branding %}<div class="aramo-branding"><a class="aramo-logo" href="{% url 'admin:index' %}">Aramo</a><span>Panel privado</span></div>{% endblock %}
+{% block branding %}<a class="aramo-public-brand" href="/" aria-label="Aramo, inicio">Aramo<span lang="ast">fecho n’Asturies</span></a>{% endblock %}
 {% block nav-sidebar %}{% endblock %}
-{% block nav-global %}{% if user.is_authenticated %}<nav class="aramo-nav"><a href="{% url 'admin:index' %}">Resumen</a>{% if perms.leads.view_lead %}<a href="{% url 'admin:leads_lead_changelist' %}">Solicitudes</a>{% endif %}</nav>{% endif %}{% endblock %}
+{% block usertools %}{% if user.is_authenticated %}<div class="aramo-header-actions"><nav aria-label="Panel privado"><a href="{% url 'admin:index' %}">Resumen</a>{% if perms.leads.view_lead %}<a href="{% url 'admin:leads_lead_changelist' %}">Solicitudes</a>{% endif %}<a href="/">Ver la web ↗</a></nav><details class="aramo-account"><summary>Mi cuenta</summary><div><a href="{% url 'admin:password_change' %}">Cambiar contraseña</a><form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">Cerrar sesión</button></form></div></details></div>{% endif %}{% endblock %}
+{% block nav-global %}{% endblock %}

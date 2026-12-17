@@ -1,4 +1,5 @@
-//! Bounded execution foundation. No network transport or production integration yet.
+//! Experimental bounded execution and public HTTP transport; no production integration.
+pub mod transport;
 use std::{future::Future, time::Duration};
 use serde::Serialize;
 use tokio::{task::JoinSet, time::timeout};

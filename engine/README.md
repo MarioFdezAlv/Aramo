@@ -1,7 +1,8 @@
 # Aramo Engine — experimental foundation
 
-Not a scanner yet. Not connected to Django, PostgreSQL, or the active Compose stack.
-The executable runs a **synthetic scheduler benchmark**, never network checks.
+Experimental HTTP/HTTPS transport library; not a complete scanner. Not connected to Django, PostgreSQL, or the active Compose stack.
+The executable still runs a **synthetic scheduler benchmark**, never network checks.
+The library exposes `transport::check` for public HTTP/HTTPS targets.
 No customer agent, monitoring subscriptions, notifications, or migrations are included.
 
 ## Implemented
@@ -71,3 +72,29 @@ was faster in this synthetic run (~1328 ms vs ~1434 ms). These results demonstra
 no Rust advantage for this workload; network, resource and repeated-run measurements
 remain outstanding. Six Rust unit tests passed. Formatting and clippy have not yet
 been run because the slim toolchain does not ship those components.
+
+## Experimental network transport
+
+Reqwest with rustls, explicit validated DNS resolution and IP pinning, original
+hostname for Host/SNI, no environment proxy, no automatic redirects, and a total
+check deadline (including DNS). Maximum three redirects, 64 KiB inspected body,
+32 KiB header-size validation after parsing. There is no decompression feature.
+The header check is not a pre-parser memory bound: container memory limits remain
+necessary, and adversarial parser/resource testing is still outstanding.
+
+Only conservative public IPv4 targets are supported. Any IPv6 address in a DNS
+answer currently rejects the entire check, including normal dual-stack domains.
+This deliberately restrictive prototype is NOT feature-parity with Python and
+must not replace it yet. Domain ownership authorization belongs to a future caller;
+public address validation is not authorization.
+
+Loopback fixtures exercise a private transport primitive only inside unit tests;
+there is no environment/configuration switch to bypass public target validation.
+Tests cover HTTP pinning/Host, oversized bodies, redirects toward metadata IPs,
+unsafe URLs, mixed DNS answers and cancellation of stalled headers. Local TLS
+certificate/SNI fixtures and full DNS-rebinding end-to-end coverage remain pending.
+No claim of complete SSRF parity or performance improvement is made.
+
+Responses expose status, elapsed time, redirect count and bounded body size, not
+raw bodies, cookie values, URLs or headers. Header/cookie assessments, TLS expiry,
+pattern matching, retries and integration with Django remain future work.

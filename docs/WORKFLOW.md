@@ -24,3 +24,13 @@ con pérdida de datos o cambios destructivos.
 
 No se ha instalado un watcher ni una automatización desatendida. Estos pasos forman
 parte de la entrega de cambios solicitados y quedan condicionados a los accesos efectivos.
+
+## Actualización 2026-12-17
+
+- GitHub y Docker están operativos y verificados con publicaciones reales.
+- Si `git push` falla con «could not read Username», usar el credential helper de
+  `gh` solo para ese comando, sin cambiar la configuración global:
+  `git -c credential.helper='!gh auth git-credential' push origin HEAD`.
+- El motor Rust se compila y prueba en Docker (`rust:1.93-slim`); fmt/clippy usan
+  la imagen completa `rust:1.93` con los componentes añadidos. No afectan a los
+  servicios locales desplegados, que no incluyen el motor.

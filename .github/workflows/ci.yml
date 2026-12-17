@@ -62,3 +62,23 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with: {name: browser-traces, path: frontend/test-results, retention-days: 5}
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust format and clippy (strict)
+        run: |
+          docker run --rm -e CARGO_HOME=/work/target-lint/cargo-home \
+            -e CARGO_TARGET_DIR=/work/target-lint \
+            -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+            -v "$PWD/engine:/work" -w /work rust:1.93 \
+            sh -c 'rustup component add rustfmt clippy \
+              && cargo fmt --check \
+              && cargo clippy --locked --all-targets -- -D warnings; \
+              status=$?; chown -R "$HOST_UID:$HOST_GID" /work/target-lint; exit $status'
+      - name: Rust engine tests (isolated from application)
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e CARGO_HOME=/work/target/cargo-home \
+            -v "$PWD/engine:/work" -w /work rust:1.93-slim \
+            cargo test --locked

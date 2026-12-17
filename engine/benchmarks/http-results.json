@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "benchmark": "loopback_http_10ms",
+  "methodology": {
+    "workload": "128 GET requests per concurrency level (1, 4, 16), fresh client per request, 2-byte body, 10 ms server delay, Connection: close",
+    "fixture": "in-process loopback HTTP server in each runtime; no DNS, no TLS, no findings/scoring",
+    "measurement": "engine/benchmarks/measure.py (wait4/rusage) wraps the whole benchmark process; latency percentiles measured per request inside each runtime",
+    "host": "Debian 13 (glibc 2.41), Rust 1.93.1 release build, Python 3.13.5 httpx from project .venv",
+    "caveats": [
+      "Transport-only comparison; NOT the full Python scanner (no DNS/TLS/checks/scoring).",
+      "Single run per runtime on a developer host; not a controlled lab benchmark.",
+      "Python baseline is concurrent asyncio+httpx, so gains are not attributable to concurrency alone.",
+      "Semantic equivalence with the production scanner is NOT established; engine has no findings yet."
+    ]
+  },
+  "rust_reqwest": {
+    "runs": [
+      {
+        "benchmark": "loopback_http_10ms",
+        "concurrency": 1,
+        "elapsed_ms": 1511.3823659999998,
+        "jobs": 128,
+        "p50_ms": 11.83713,
+        "p95_ms": 12.03157,
+        "p99_ms": 12.126108,
+        "runtime": "rust_reqwest"
+      },
+      {
+        "benchmark": "loopback_http_10ms",
+        "concurrency": 4,
+        "elapsed_ms": 387.9147,
+        "jobs": 128,
+        "p50_ms": 12.014439999999999,
+        "p95_ms": 12.388513,
+        "p99_ms": 12.494893,
+        "runtime": "rust_reqwest"
+      },
+      {
+        "benchmark": "loopback_http_10ms",
+        "concurrency": 16,
+        "elapsed_ms": 117.528114,
+        "jobs": 128,
+        "p50_ms": 13.728693,
+        "p95_ms": 14.712254,
+        "p99_ms": 14.970605999999998,
+        "runtime": "rust_reqwest"
+      }
+    ],
+    "resources": {
+      "label": "rust_reqwest",
+      "wall_s": 2.026,
+      "cpu_user_s": 0.052,
+      "cpu_sys_s": 0.099,
+      "max_rss_kib": 11624
+    }
+  },
+  "python_httpx": {
+    "runs": [
+      {
+        "benchmark": "loopback_http_10ms",
+        "runtime": "python_httpx",
+        "jobs": 128,
+        "concurrency": 1,
+        "elapsed_ms": 2547.2270710015437,
+        "p50_ms": 19.443327008048072,
+        "p95_ms": 20.368316996609792,
+        "p99_ms": 37.17165600392036
+      },
+      {
+        "benchmark": "loopback_http_10ms",
+        "runtime": "python_httpx",
+        "jobs": 128,
+        "concurrency": 4,
+        "elapsed_ms": 1033.2679660059512,
+        "p50_ms": 29.849465005099773,
+        "p95_ms": 45.793009994667955,
+        "p99_ms": 46.230434003518894
+      },
+      {
+        "benchmark": "loopback_http_10ms",
+        "runtime": "python_httpx",
+        "jobs": 128,
+        "concurrency": 16,
+        "elapsed_ms": 736.9001140032196,
+        "p50_ms": 87.78212399920449,
+        "p95_ms": 117.01622800319456,
+        "p99_ms": 117.96560400398448
+      }
+    ],
+    "resources": {
+      "label": "python_httpx",
+      "wall_s": 4.471,
+      "cpu_user_s": 2.639,
+      "cpu_sys_s": 0.117,
+      "max_rss_kib": 107724
+    }
+  },
+  "summary": {
+    "elapsed_ms_concurrency_16": {
+      "rust": 117.528114,
+      "python": 736.9001140032196
+    },
+    "cpu_seconds_total": {
+      "rust": 0.151,
+      "python": 2.756
+    },
+    "max_rss_kib": {
+      "rust": 11624,
+      "python": 107724
+    },
+    "decision": "Transport-level resource gate exceeded, but semantic-equivalence gate unmet: keep Python scanner in production; engine remains experimental and unintegrated."
+  }
+}

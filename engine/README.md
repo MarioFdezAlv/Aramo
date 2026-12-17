@@ -33,9 +33,16 @@ python3 engine/benchmarks/python_scheduler.py
 
 The first build needs registry access. Cargo.lock pins resolved dependencies.
 Compilation happens in Docker; no application containers are recreated.
-The slim compiler image does not include rustfmt/clippy. For a full development
-toolchain, install those components and run cargo fmt --check and cargo clippy
---all-targets -- -D warnings as additional checks.
+The slim compiler image does not include rustfmt/clippy. CI runs them in the
+full `rust:1.93` image (`rustup component add rustfmt clippy`, then
+`cargo fmt --check` and `cargo clippy --locked --all-targets -- -D warnings`).
+Locally, a derived image with those components works the same way, e.g.:
+
+```sh
+docker run --name aramo-rust-tools-tmp rust:1.93 rustup component add rustfmt clippy
+docker commit aramo-rust-tools-tmp aramo-rust-tools:1.93
+docker rm aramo-rust-tools-tmp
+```
 
 ## Interpretation
 
@@ -47,19 +54,21 @@ Never justify a migration using this synthetic result alone.
 
 ## Next implementation gates
 
-1. Controlled HTTP/TLS/DNS fixtures, including slow headers, oversized bodies,
-   malformed responses, redirects, rebinding and mixed public/private DNS answers.
-2. Production Python baseline against those fixtures, with a test-only transport
-   that cannot be enabled in the production scanner. No weakening public-IP rules.
-3. Rust validated transport: IP pinning, Host/SNI, certificate validation, no inherited
-   proxies, explicit redirects, deadline and body limits, preserved repeated headers.
-4. Add Reqwest, TLS/DNS libraries and Tracing only as needed. Never log cookie values,
-   response bodies, credentials or sensitive URL query strings.
-5. Compare identical checks at equal concurrency/resources: throughput, queue delay,
-   p50/p95/p99, CPU, peak RSS, errors, cancellation and semantic parity.
-6. Versioned private job/result contract and opt-in Django adapter. Keep Python
+1. [x] Controlled HTTP/TLS/DNS fixtures: slow headers, oversized bodies/headers,
+   malformed responses, redirects, rebinding logic, mixed public/private answers,
+   certificate trust/SNI/expiry. (Real authoritative-zone rebinding still pending.)
+2. [ ] Production Python scanner baseline against the same fixtures and semantic
+   equivalence of findings. The concurrent httpx baseline exists, but the engine
+   has no findings/scoring yet, so parity cannot be claimed.
+3. [x] Rust validated transport: IP pinning, Host/SNI, certificate validation, no
+   inherited proxies, explicit revalidated redirects, deadline and body limits.
+4. [x] Reqwest/rustls added without logging cookie values, bodies, credentials or
+   sensitive URL query strings.
+5. [~] Transport-level comparison done (see measured results above); full-check
+   comparison at equal concurrency/resources remains pending gate 2.
+6. [ ] Versioned private job/result contract and opt-in Django adapter. Keep Python
    fallback and current scoring/localization/PDF. No public engine port or DB credentials.
-7. Recurring monitoring requires a separate authorized-target/client model, quotas,
+7. [ ] Recurring monitoring requires a separate authorized-target/client model, quotas,
    leased jobs, incident confirmation, unknown states, retention and tenant tests.
 
 No mass migration or replacement of the current service until these gates pass.
@@ -69,9 +78,32 @@ No mass migration or replacement of the current service until these gates pass.
 See `benchmarks/initial-results.json` for the first single-run samples. At concurrency
 32, both implementations took approximately 44–45 ms. At concurrency 1, asyncio
 was faster in this synthetic run (~1328 ms vs ~1434 ms). These results demonstrate
-no Rust advantage for this workload; network, resource and repeated-run measurements
-remain outstanding. Six Rust unit tests passed. Formatting and clippy have not yet
-been run because the slim toolchain does not ship those components.
+no Rust advantage for this workload; they only validate scheduling/backpressure.
+
+## Measured HTTP transport comparison (2026-12-17)
+
+See `benchmarks/http-results.json` for runs, resources and methodology. Same
+loopback fixture in both runtimes: 128 requests at concurrency 1/4/16, fresh
+client per request, 10 ms server delay, 2-byte body. Whole-process CPU and peak
+RSS measured with `engine/benchmarks/measure.py` (wait4/rusage).
+
+- Concurrency 16: Rust ~118 ms vs Python httpx ~737 ms (~6.3x).
+- Total CPU: ~0.15 s (Rust) vs ~2.76 s (Python). Peak RSS: ~11 MiB vs ~105 MiB.
+- Caveats: transport only (no DNS/TLS/findings/scoring), single run on a developer
+  host, Python baseline already concurrent. This exceeds the transport-level
+  resource gate but does NOT establish semantic equivalence with the production
+  scanner, so it does not justify integration by itself.
+
+Reproduce (release build first, then run the ignored benchmark and the Python
+baseline under the measurement wrapper):
+
+```sh
+docker run --rm --user "$(id -u):$(id -g)" -e CARGO_HOME=/work/target/cargo-home \
+  -v "$PWD/engine:/work" -w /work rust:1.93-slim cargo test --locked --release
+BIN=$(ls -t engine/target/release/deps/aramo_engine-* | grep -v '\.d$' | head -1)
+python3 engine/benchmarks/measure.py rust_reqwest -- "$BIN" benchmark_real_http --ignored --nocapture --test-threads=1
+python3 engine/benchmarks/measure.py python_httpx -- .venv/bin/python engine/benchmarks/python_http.py
+```
 
 ## Experimental network transport
 
@@ -82,18 +114,33 @@ check deadline (including DNS). Maximum three redirects, 64 KiB inspected body,
 The header check is not a pre-parser memory bound: container memory limits remain
 necessary, and adversarial parser/resource testing is still outstanding.
 
-Only conservative public IPv4 targets are supported. Any IPv6 address in a DNS
-answer currently rejects the entire check, including normal dual-stack domains.
-This deliberately restrictive prototype is NOT feature-parity with Python and
-must not replace it yet. Domain ownership authorization belongs to a future caller;
+Only conservative public IPv4 connections are supported. Public AAAA answers
+are accepted alongside public A answers, but every address is validated and
+unsafe IPv6 answers reject the entire check. IPv6-only targets remain unsupported.
+This prototype is NOT feature-parity with Python and must not replace it yet. Domain ownership authorization belongs to a future caller;
 public address validation is not authorization.
 
 Loopback fixtures exercise a private transport primitive only inside unit tests;
 there is no environment/configuration switch to bypass public target validation.
-Tests cover HTTP pinning/Host, oversized bodies, redirects toward metadata IPs,
-unsafe URLs, mixed DNS answers and cancellation of stalled headers. Local TLS
-certificate/SNI fixtures and full DNS-rebinding end-to-end coverage remain pending.
-No claim of complete SSRF parity or performance improvement is made.
+24 unit tests pass (plus one ignored release-mode HTTP benchmark); `cargo fmt`
+and strict clippy are clean. Coverage includes:
+
+- HTTP pinning/Host, rejection when the actual connection address differs from
+  the pinned one, oversized bodies and headers, chunked bodies without
+  Content-Length, malformed status lines and invalid chunked encoding.
+- Redirects toward metadata IPs, redirect loops, missing Location headers, and
+  DNS-rebinding defenses: every hop re-resolves, re-validates all answers and
+  pins the fresh address before connecting (injectable resolver/fetch in tests).
+- TLS with controlled local certificates: trusted test root + preserved SNI,
+  untrusted certificate rejection, wrong-hostname rejection, expired-certificate
+  rejection. Test roots are scoped to test clients, never installed globally.
+- Mixed public/private DNS answers (IPv4 and IPv6) and cancellation of stalled
+  headers.
+
+Remaining adversarial work: parser memory bounds under container limits (the
+header check is post-parse, not a pre-parser bound), real-network DNS rebinding
+against a controlled authoritative zone, and semantic parity with the Python
+scanner's findings. No claim of complete SSRF parity is made.
 
 Responses expose status, elapsed time, redirect count and bounded body size, not
 raw bodies, cookie values, URLs or headers. Header/cookie assessments, TLS expiry,

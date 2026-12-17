@@ -1,10 +1,11 @@
+import { useMemo } from 'react'
 import { t, useLocale } from './i18n'
 import base from './service-copy.json'
 
 export function useServiceCopy() {
   const [lang] = useLocale()
-  const c = Object.fromEntries(Object.entries(base).map(([key, value]) =>
-    [key, Array.isArray(value) ? value.map(t) : t(value)])) as typeof base
+  const c = useMemo(() => Object.fromEntries(Object.entries(base).map(([key, value]) =>
+    [key, Array.isArray(value) ? value.map(t) : t(value)])) as typeof base, [lang])
   return { lang, c }
 }
 export function ServicePaths() {

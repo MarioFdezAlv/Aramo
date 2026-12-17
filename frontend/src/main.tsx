@@ -107,6 +107,18 @@ function App() {
   const [menu, setMenu] = useState(false), [domain, setDomain] = useState(''), [selector, setSelector] = useState('')
   const [audit, setAudit] = useState<Audit | null>(null), [error, setError] = useState(''), [submitting, setSubmitting] = useState(false)
   const [filter, setFilter] = useState('all')
+  const menuButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenu(false)
+        menuButton.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', dismiss)
+    return () => document.removeEventListener('keydown', dismiss)
+  }, [menu])
   const busy = submitting || !!audit && ['queued', 'running'].includes(audit.state)
   useEffect(() => {
     if (information) {
@@ -141,9 +153,9 @@ function App() {
   const unknownPath = !tool && !information && !['/', '/auditoria/'].includes(path)
   if (import.meta.env.VITE_PUBLIC_RELEASE === 'true' && !site) return <main className="prose" role="status"><h1>Aramo</h1><p>{loaded ? t('No se pudo conectar al servidor. Inténtalo más tarde.') : t('Iniciando…')}</p></main>
   return <><a className="skip" href="#main">{t("Saltar al contenido")}</a><header className="header"><a href={localizedHref("/")} className="brand" aria-label={t("Aramo, inicio")}><span>{t("Aramo")}</span><span className="brand-origin" lang="ast" dir="ltr">fecho n’Asturies</span></a>
-    <nav aria-label={t("Principal")} className={menu ? 'nav open' : 'nav'}><a href={localizedHref("/#servicios")}>{t("¿Qué necesitas resolver?")}</a><a href={localizedHref("/sobre-nosotros/")}>{t("El proyecto")}</a><a href={localizedHref("/codigo-abierto/")}>{t("Código abierto")}<ArrowUpRight size={14}/></a></nav>
-    <div className="header-actions"><LanguagePicker locale={locale} onChange={changeLocale}/><button className="icon-button mobile-menu" aria-label={t("Menú")} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header>
-    <main id="main" itemScope itemType="https://schema.org/WebPage">
+    <nav id="primary-navigation" onClick={event => { if ((event.target as Element).closest("a")) setMenu(false) }} aria-label={t("Principal")} className={menu ? 'nav open' : 'nav'}><a href={localizedHref("/#servicios")}>{t("¿Qué necesitas resolver?")}</a><a href={localizedHref("/sobre-nosotros/")}>{t("El proyecto")}</a><a href={localizedHref("/codigo-abierto/")}>{t("Código abierto")}<ArrowUpRight size={14}/></a></nav>
+    <div className="header-actions"><LanguagePicker locale={locale} onChange={changeLocale}/><button ref={menuButton} type="button" aria-controls="primary-navigation" className="icon-button mobile-menu" aria-label={t("Menú")} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header>
+    <main id="main" tabIndex={-1} itemScope itemType="https://schema.org/WebPage">
       {unknownPath ? <section className="prose"><h1>{t("Página no encontrada.")}</h1><a href={localizedHref("/")}>{t("Volver al inicio")}</a></section> : information ? <section className="prose"><span className="eyebrow">{t("Aramo · El proyecto")}</span><h1>{t(information.title)}</h1>{site ? site.pages[path.replaceAll('/', '')]?.map(p => <p lang="es" dir="ltr" key={p}>{p}</p>) : information.paragraphs.map(p => <p key={p}>{t(p)}</p>)}{site && path === '/codigo-abierto/' && <a href={site.repository} rel="noopener noreferrer">{site.repository}</a>}{path === '/privacidad/' && <DeleteInterest/>}</section> : <>
       {!audit && <section className="hero"><div className="hero-main"><p className="release">{t("Seguridad que puedes entender")}</p><h1 itemProp="name" lang={tool ? undefined : serviceLang}>{tool ? `${t("Comprobar")} ${t(tool.title)}` : serviceCopy.title}</h1><p className="hero-description" itemProp="description" lang={tool ? undefined : serviceLang}>{tool ? t(tool.text) : serviceCopy.intro}</p><p className="hero-caption"><ShieldCheck size={17}/>{t("Análisis gratuito · Sin registro")}</p><a className="hero-link" href="#como-funciona">{t("Qué encontrarás en tu informe")}<ArrowRight size={16}/></a></div><div className="analysis-workspace">
         <div className="workspace-heading"><Globe2 size={20}/><span>{t("Tu dominio, bajo la lupa")}</span><span className="free-tag">{t("Gratis")}</span></div>

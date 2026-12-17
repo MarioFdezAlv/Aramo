@@ -106,3 +106,25 @@ test('public interest stores description and willingness without prices or mail'
   await page.getByRole('button', { name: 'Registrar mi interés' }).click()
   await expect(page.locator('.token')).toContainText('test-delete-code')
 })
+
+test('skip link transfers keyboard focus to main content', async ({ page }) => {
+  await page.goto('/')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#main')).toBeFocused()
+})
+
+test('mobile navigation closes with Escape and after following an anchor', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile')
+  await page.goto('/')
+  const menu = page.getByRole('button', { name: 'Menú', exact: true })
+  await menu.click()
+  await expect(menu).toHaveAttribute('aria-controls', 'primary-navigation')
+  await page.keyboard.press('Escape')
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await expect(menu).toBeFocused()
+  await menu.click()
+  await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: '¿Qué necesitas resolver?' }).click()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+})

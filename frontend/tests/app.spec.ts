@@ -128,3 +128,45 @@ test('mobile navigation closes with Escape and after following an anchor', async
   await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: '¿Qué necesitas resolver?' }).click()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
 })
+
+test('deletion prevents duplicate submissions and clears the token only on success', async ({ page }) => {
+  await page.route('**/api/site/', route => route.fulfill({ json: { site: null } }))
+  await page.route('**/api/csrf/', route => route.fulfill({ json: { csrfToken: 'fixture' } }))
+  let requests = 0
+  let release!: () => void
+  const held = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/api/leads/delete/', async route => {
+    requests++
+    await held
+    await route.fulfill({ status: 204 })
+  })
+  await page.goto('/privacidad/')
+  const input = page.getByLabel('Código de eliminación', { exact: true })
+  await input.fill('test-deletion-code-not-real')
+  await page.getByRole('button', { name: 'Eliminar mis datos', exact: true }).click()
+  await expect(page.locator('.delete-form')).toHaveAttribute('aria-busy', 'true')
+  await expect(input).toBeDisabled()
+  await page.locator('.delete-form').evaluate(form => {
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+  })
+  await expect.poll(() => requests).toBe(1)
+  release()
+  await expect(page.getByRole('status')).toHaveText('Tus datos de interés se han eliminado.')
+  await expect(input).toHaveValue('')
+  await expect(input).toBeEnabled()
+  expect(requests).toBe(1)
+})
+
+test('description validation errors from the server are displayed', async ({ page }) => {
+  await page.route('**/api/site/', route => route.fulfill({ json: { site: null } }))
+  await page.route('**/api/csrf/', route => route.fulfill({ json: { csrfToken: 'fixture' } }))
+  await page.route('**/api/leads/', route => route.fulfill({ status: 400, json: { description: ['Descripción no válida.'] } }))
+  await page.goto('/')
+  await page.locator('.assistance > summary').click()
+  await page.getByLabel('Tu correo').fill('test@example.com')
+  await page.locator('#interest-description').fill('Necesito ayuda con mi correo.')
+  await page.locator('input[name=consent]').check()
+  await page.getByRole('button', { name: 'Registrar mi interés', exact: true }).click()
+  await expect(page.getByRole('status')).toHaveText('Descripción no válida.')
+  await expect(page.locator('#interest-description')).toHaveValue('Necesito ayuda con mi correo.')
+})

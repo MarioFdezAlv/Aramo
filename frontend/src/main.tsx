@@ -59,15 +59,19 @@ function FindingCard({ item, language }: { item: Finding; language: string }) {
 function Interest() {
   const [locale] = useLocale()
   const [message, setMessage] = useState(''), [token, setToken] = useState(''), [busy, setBusy] = useState(false)
+  const pending = useRef(false)
   async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); setBusy(true); setMessage('')
+    e.preventDefault()
+    if (pending.current || token) return
+    pending.current = true
+    setBusy(true); setMessage('')
     const form = new FormData(e.currentTarget)
     try { const result = await api<{ detail: string; delete_token: string }>('/api/leads/', { email: form.get('email'), service: form.get('service'), description: form.get('description'), willing_to_pay: form.get('willing_to_pay') === 'on', consent: form.get('consent') === 'on' }); setMessage("Interés registrado."); setToken(result.delete_token) }
-    catch (err) { setMessage(err instanceof Error ? err.message : t("No se pudo enviar.")) } finally { setBusy(false) }
+    catch (err) { setMessage(err instanceof Error ? err.message : t("No se pudo enviar.")) } finally { pending.current = false; setBusy(false) }
   }
   return <section className="interest" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}><div><span className="eyebrow">{t("Asistencia profesional · Próximamente")}</span><h2>{t("¿Necesitas ayuda con los resultados?")}</h2>
     <p>{t("Estamos valorando ofrecer ayuda profesional. Todavía no está disponible. Puedes dejar tu interés, sin compromiso ni contratación.")}</p></div>
-    <form onSubmit={submit}><label htmlFor="interest-email">{t("Tu correo")}</label><input id="interest-email" name="email" type="email" required autoComplete="email" maxLength={254} placeholder={t("tu@dominio.es")}/>
+    <form onSubmit={submit} aria-busy={busy}><label htmlFor="interest-email">{t("Tu correo")}</label><input id="interest-email" name="email" type="email" required autoComplete="email" maxLength={254} placeholder={t("tu@dominio.es")}/>
       <label htmlFor="interest-service">{t("¿Dónde necesitas ayuda?")}</label><select id="interest-service" name="service"><option value="integral">{t("Seguridad del dominio")}</option><option value="correo">{t("Correo electrónico")}</option><option value="spf">{t("SPF")}</option><option value="dkim">{t("DKIM")}</option><option value="dmarc">{t("DMARC")}</option><option value="tls">{t("Certificados TLS")}</option><option value="dns">{t("DNS")}</option><option value="cabeceras">{t("Cabeceras HTTP")}</option></select>
       <label htmlFor="interest-description">{t("¿Qué te preocupa o qué ha dejado de funcionar?")}</label><textarea id="interest-description" name="description" required minLength={10} maxLength={2000} rows={5}/>
       <p>{t('Puedes incluir el enlace de tu informe. No envíes contraseñas ni claves de acceso.')}</p>
@@ -80,11 +84,28 @@ function Interest() {
 
 function DeleteInterest() {
   const [message, setMessage] = useState('')
-  async function remove(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const data = new FormData(e.currentTarget)
-    try { await api('/api/leads/delete/', { token: data.get('token') }); setMessage(t("Tus datos de interés se han eliminado.")) }
-    catch (err) { setMessage(err instanceof Error ? err.message : t("No se pudo eliminar.")) }
+  const [busy, setBusy] = useState(false)
+  const pending = useRef(false)
+  async function remove(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (pending.current) return
+    const form = e.currentTarget
+    const data = new FormData(form)
+    pending.current = true
+    setBusy(true)
+    setMessage('')
+    try {
+      await api('/api/leads/delete/', { token: data.get('token') })
+      form.reset()
+      setMessage("Tus datos de interés se han eliminado.")
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : "No se pudo eliminar.")
+    } finally {
+      pending.current = false
+      setBusy(false)
+    }
   }
-  return <form className="delete-form" onSubmit={remove}><h2>{t("Eliminar mi solicitud de interés")}</h2><label htmlFor="delete-code">{t("Código de eliminación")}</label><input name="token" id="delete-code" required maxLength={128}/><button className="button secondary">{t("Eliminar mis datos")}</button><p role="status">{t(message)}</p></form>
+  return <form className="delete-form" onSubmit={remove} aria-busy={busy}><h2>{t("Eliminar mi solicitud de interés")}</h2><label htmlFor="delete-code">{t("Código de eliminación")}</label><input name="token" id="delete-code" required minLength={20} maxLength={128} disabled={busy} autoComplete="off" autoCapitalize="none" spellCheck={false}/><button className="button secondary" disabled={busy}>{t("Eliminar mis datos")}</button><p role="status">{t(message)}</p></form>
 }
 
 function App() {

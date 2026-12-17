@@ -17,7 +17,7 @@ export async function api<T>(path: string, body?: unknown, signal?: AbortSignal)
   if (response.status === 204) return undefined as T
   const data = await response.json().catch(() => ({}))
   if (!response.ok) {
-    const message = data.detail || data.domain?.[0] || data.selector?.[0] || data.email?.[0] || data.consent?.[0]
+    const message = data.detail || data.domain?.[0] || data.selector?.[0] || data.email?.[0] || data.description?.[0] || data.service?.[0] || data.token?.[0] || data.consent?.[0]
     throw new Error(typeof message === 'string' ? message : response.status === 404
       ? 'No se encuentra el informe. Puede haber caducado.' : 'No se pudo completar la solicitud.')
   }

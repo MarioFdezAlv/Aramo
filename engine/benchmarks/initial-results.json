@@ -1,0 +1,72 @@
+{
+  "scope": "Single synthetic scheduler run; not a network benchmark or migration justification",
+  "date": "2026-12-17",
+  "rust_image": "rust:1.93-slim",
+  "rust_image_digest": "sha256:c0a38f5662afdb298898da1d70b909af4bda4e0acff2dc52aea6360a9b9c6956",
+  "samples": [
+    {
+      "benchmark": "synthetic_sleep_not_network",
+      "concurrency": 1,
+      "elapsed_ms": 1433.794259,
+      "jobs": 128,
+      "runtime": "rust_tokio",
+      "schema_version": 1
+    },
+    {
+      "benchmark": "synthetic_sleep_not_network",
+      "concurrency": 4,
+      "elapsed_ms": 358.87663,
+      "jobs": 128,
+      "runtime": "rust_tokio",
+      "schema_version": 1
+    },
+    {
+      "benchmark": "synthetic_sleep_not_network",
+      "concurrency": 16,
+      "elapsed_ms": 90.21251,
+      "jobs": 128,
+      "runtime": "rust_tokio",
+      "schema_version": 1
+    },
+    {
+      "benchmark": "synthetic_sleep_not_network",
+      "concurrency": 32,
+      "elapsed_ms": 44.316174,
+      "jobs": 128,
+      "runtime": "rust_tokio",
+      "schema_version": 1
+    },
+    {
+      "schema_version": 1,
+      "benchmark": "synthetic_sleep_not_network",
+      "runtime": "python_asyncio",
+      "jobs": 128,
+      "concurrency": 1,
+      "elapsed_ms": 1328.393657997367
+    },
+    {
+      "schema_version": 1,
+      "benchmark": "synthetic_sleep_not_network",
+      "runtime": "python_asyncio",
+      "jobs": 128,
+      "concurrency": 4,
+      "elapsed_ms": 335.86170998751186
+    },
+    {
+      "schema_version": 1,
+      "benchmark": "synthetic_sleep_not_network",
+      "runtime": "python_asyncio",
+      "jobs": 128,
+      "concurrency": 16,
+      "elapsed_ms": 86.02973700908478
+    },
+    {
+      "schema_version": 1,
+      "benchmark": "synthetic_sleep_not_network",
+      "runtime": "python_asyncio",
+      "jobs": 128,
+      "concurrency": 32,
+      "elapsed_ms": 44.84429699368775
+    }
+  ]
+}

@@ -18,3 +18,5 @@ output/
 .playwright-cli/
 infrastructure/public-site.json
 backups/
+
+engine/target/

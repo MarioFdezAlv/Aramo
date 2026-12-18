@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "scope": "python_http_scanner_offline",
+  "cases": {
+    "html_missing": {
+      "findings": [
+        {
+          "id": "http.https",
+          "name": "Disponibilidad HTTPS",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "HTTP 200; destino: https://example.com",
+          "explanation": "Se valida el certificado en cada conexión HTTPS y cada destino de redirección.",
+          "consequences": "Un error HTTP o una bajada a HTTP puede impedir un acceso seguro.",
+          "recommendation": "Mantén la web disponible por HTTPS y evita redirecciones hacia HTTP.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "http.strict-transport-security",
+          "name": "Strict-Transport-Security",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Indica al navegador que use HTTPS en futuras visitas.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Activa HSTS solo cuando HTTPS sea estable; comienza con un max-age corto antes de ampliarlo.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "http.content-security-policy",
+          "name": "Content-Security-Policy",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "CSP puede reducir el impacto de inyecciones. Esta revisión es orientativa, no demuestra ausencia de XSS.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Define una CSP adaptada a los recursos de tu web y pruébala primero en modo Report-Only.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "http.x-content-type-options",
+          "name": "X-Content-Type-Options",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Evita que el navegador adivine tipos MIME inesperados.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Configura X-Content-Type-Options: nosniff.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.x-frame-options",
+          "name": "Protección frente a enmarcado",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Limita qué páginas pueden mostrar tu sitio dentro de un marco; debe ajustarse a integraciones legítimas.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Usa CSP frame-ancestors 'self'/'none' o X-Frame-Options según tus necesidades.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.referrer-policy",
+          "name": "Referrer-Policy",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Controla qué información de la URL se comparte al navegar a otros sitios.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Considera strict-origin-when-cross-origin o una política más restrictiva.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.permissions-policy",
+          "name": "Permissions-Policy",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Permite limitar capacidades del navegador. Su ausencia no demuestra una vulnerabilidad.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Limita cámara, micrófono y geolocalización si tu aplicación no los necesita.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.disclosure",
+          "name": "Información del servidor",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "Sin cabeceras identificativas observadas.",
+          "explanation": "Publicar versiones puede facilitar el reconocimiento, pero ocultarlas no corrige vulnerabilidades.",
+          "consequences": "Puede revelar tecnologías o versiones utilizadas.",
+          "recommendation": "Reduce cabeceras innecesarias y prioriza mantener el software actualizado.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.redirect",
+          "name": "Redirección HTTP → HTTPS",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "['http://example.com', 'https://example.com']",
+          "explanation": "Se comprueba que la navegación desde HTTP termine en HTTPS.",
+          "consequences": "Sin redirección, algunos visitantes podrían utilizar una conexión sin cifrar.",
+          "recommendation": "Configura una redirección permanente a HTTPS y revisa sus destinos.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Location"
+          ],
+          "weight": 2
+        }
+      ],
+      "score": {
+        "value": 89,
+        "coverage": 100,
+        "assessed": 9,
+        "total": 9,
+        "version": "1.0"
+      }
+    },
+    "html_hardened": {
+      "findings": [
+        {
+          "id": "http.https",
+          "name": "Disponibilidad HTTPS",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "HTTP 200; destino: https://example.com",
+          "explanation": "Se valida el certificado en cada conexión HTTPS y cada destino de redirección.",
+          "consequences": "Un error HTTP o una bajada a HTTP puede impedir un acceso seguro.",
+          "recommendation": "Mantén la web disponible por HTTPS y evita redirecciones hacia HTTP.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "http.strict-transport-security",
+          "name": "Strict-Transport-Security",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "baja",
+          "evidence": "max-age=31536000",
+          "explanation": "Indica al navegador que use HTTPS en futuras visitas.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Activa HSTS solo cuando HTTPS sea estable; comienza con un max-age corto antes de ampliarlo.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "http.content-security-policy",
+          "name": "Content-Security-Policy",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "baja",
+          "evidence": "default-src 'self'; frame-ancestors 'none'",
+          "explanation": "CSP puede reducir el impacto de inyecciones. Esta revisión es orientativa, no demuestra ausencia de XSS.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Define una CSP adaptada a los recursos de tu web y pruébala primero en modo Report-Only.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "http.x-content-type-options",
+          "name": "X-Content-Type-Options",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "baja",
+          "evidence": "nosniff",
+          "explanation": "Evita que el navegador adivine tipos MIME inesperados.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Configura X-Content-Type-Options: nosniff.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.x-frame-options",
+          "name": "Protección frente a enmarcado",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.; CSP frame-ancestors: 'none'",
+          "explanation": "Limita qué páginas pueden mostrar tu sitio dentro de un marco; debe ajustarse a integraciones legítimas.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Usa CSP frame-ancestors 'self'/'none' o X-Frame-Options según tus necesidades.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.referrer-policy",
+          "name": "Referrer-Policy",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "baja",
+          "evidence": "no-referrer",
+          "explanation": "Controla qué información de la URL se comparte al navegar a otros sitios.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Considera strict-origin-when-cross-origin o una política más restrictiva.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.permissions-policy",
+          "name": "Permissions-Policy",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "baja",
+          "evidence": "camera=()",
+          "explanation": "Permite limitar capacidades del navegador. Su ausencia no demuestra una vulnerabilidad.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Limita cámara, micrófono y geolocalización si tu aplicación no los necesita.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.disclosure",
+          "name": "Información del servidor",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "Sin cabeceras identificativas observadas.",
+          "explanation": "Publicar versiones puede facilitar el reconocimiento, pero ocultarlas no corrige vulnerabilidades.",
+          "consequences": "Puede revelar tecnologías o versiones utilizadas.",
+          "recommendation": "Reduce cabeceras innecesarias y prioriza mantener el software actualizado.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.redirect",
+          "name": "Redirección HTTP → HTTPS",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "['http://example.com', 'https://example.com']",
+          "explanation": "Se comprueba que la navegación desde HTTP termine en HTTPS.",
+          "consequences": "Sin redirección, algunos visitantes podrían utilizar una conexión sin cifrar.",
+          "recommendation": "Configura una redirección permanente a HTTPS y revisa sus destinos.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Location"
+          ],
+          "weight": 2
+        }
+      ],
+      "score": {
+        "value": 100,
+        "coverage": 100,
+        "assessed": 9,
+        "total": 9,
+        "version": "1.0"
+      }
+    },
+    "json": {
+      "findings": [
+        {
+          "id": "http.https",
+          "name": "Disponibilidad HTTPS",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "HTTP 200; destino: https://example.com",
+          "explanation": "Se valida el certificado en cada conexión HTTPS y cada destino de redirección.",
+          "consequences": "Un error HTTP o una bajada a HTTP puede impedir un acceso seguro.",
+          "recommendation": "Mantén la web disponible por HTTPS y evita redirecciones hacia HTTP.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "http.strict-transport-security",
+          "name": "Strict-Transport-Security",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Indica al navegador que use HTTPS en futuras visitas.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Activa HSTS solo cuando HTTPS sea estable; comienza con un max-age corto antes de ampliarlo.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "http.content-security-policy",
+          "name": "Content-Security-Policy",
+          "category": "http",
+          "status": "No aplicable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "CSP puede reducir el impacto de inyecciones. Esta revisión es orientativa, no demuestra ausencia de XSS.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Define una CSP adaptada a los recursos de tu web y pruébala primero en modo Report-Only.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "http.x-content-type-options",
+          "name": "X-Content-Type-Options",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Evita que el navegador adivine tipos MIME inesperados.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Configura X-Content-Type-Options: nosniff.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.x-frame-options",
+          "name": "Protección frente a enmarcado",
+          "category": "http",
+          "status": "No aplicable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Limita qué páginas pueden mostrar tu sitio dentro de un marco; debe ajustarse a integraciones legítimas.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Usa CSP frame-ancestors 'self'/'none' o X-Frame-Options según tus necesidades.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.referrer-policy",
+          "name": "Referrer-Policy",
+          "category": "http",
+          "status": "No aplicable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Controla qué información de la URL se comparte al navegar a otros sitios.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Considera strict-origin-when-cross-origin o una política más restrictiva.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.permissions-policy",
+          "name": "Permissions-Policy",
+          "category": "http",
+          "status": "No aplicable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Permite limitar capacidades del navegador. Su ausencia no demuestra una vulnerabilidad.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Limita cámara, micrófono y geolocalización si tu aplicación no los necesita.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.disclosure",
+          "name": "Información del servidor",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "Sin cabeceras identificativas observadas.",
+          "explanation": "Publicar versiones puede facilitar el reconocimiento, pero ocultarlas no corrige vulnerabilidades.",
+          "consequences": "Puede revelar tecnologías o versiones utilizadas.",
+          "recommendation": "Reduce cabeceras innecesarias y prioriza mantener el software actualizado.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.redirect",
+          "name": "Redirección HTTP → HTTPS",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "['http://example.com', 'https://example.com']",
+          "explanation": "Se comprueba que la navegación desde HTTP termine en HTTPS.",
+          "consequences": "Sin redirección, algunos visitantes podrían utilizar una conexión sin cifrar.",
+          "recommendation": "Configura una redirección permanente a HTTPS y revisa sus destinos.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Location"
+          ],
+          "weight": 2
+        }
+      ],
+      "score": {
+        "value": 93,
+        "coverage": 100,
+        "assessed": 5,
+        "total": 9,
+        "version": "1.0"
+      }
+    },
+    "forbidden": {
+      "findings": [
+        {
+          "id": "http.https",
+          "name": "Disponibilidad HTTPS",
+          "category": "http",
+          "status": "Advertencia",
+          "severity": "media",
+          "evidence": "HTTP 403; destino: https://example.com",
+          "explanation": "Se valida el certificado en cada conexión HTTPS y cada destino de redirección.",
+          "consequences": "Un error HTTP o una bajada a HTTP puede impedir un acceso seguro.",
+          "recommendation": "Mantén la web disponible por HTTPS y evita redirecciones hacia HTTP.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "http.strict-transport-security",
+          "name": "Strict-Transport-Security",
+          "category": "http",
+          "status": "No verificable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Indica al navegador que use HTTPS en futuras visitas.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Activa HSTS solo cuando HTTPS sea estable; comienza con un max-age corto antes de ampliarlo.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "http.content-security-policy",
+          "name": "Content-Security-Policy",
+          "category": "http",
+          "status": "No verificable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "CSP puede reducir el impacto de inyecciones. Esta revisión es orientativa, no demuestra ausencia de XSS.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Define una CSP adaptada a los recursos de tu web y pruébala primero en modo Report-Only.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "http.x-content-type-options",
+          "name": "X-Content-Type-Options",
+          "category": "http",
+          "status": "No verificable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Evita que el navegador adivine tipos MIME inesperados.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Configura X-Content-Type-Options: nosniff.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.x-frame-options",
+          "name": "Protección frente a enmarcado",
+          "category": "http",
+          "status": "No verificable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Limita qué páginas pueden mostrar tu sitio dentro de un marco; debe ajustarse a integraciones legítimas.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Usa CSP frame-ancestors 'self'/'none' o X-Frame-Options según tus necesidades.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.referrer-policy",
+          "name": "Referrer-Policy",
+          "category": "http",
+          "status": "No verificable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Controla qué información de la URL se comparte al navegar a otros sitios.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Considera strict-origin-when-cross-origin o una política más restrictiva.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.permissions-policy",
+          "name": "Permissions-Policy",
+          "category": "http",
+          "status": "No verificable",
+          "severity": "baja",
+          "evidence": "Cabecera no observada.",
+          "explanation": "Permite limitar capacidades del navegador. Su ausencia no demuestra una vulnerabilidad.",
+          "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+          "recommendation": "Limita cámara, micrófono y geolocalización si tu aplicación no los necesita.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.disclosure",
+          "name": "Información del servidor",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "server: fixture",
+          "explanation": "Publicar versiones puede facilitar el reconocimiento, pero ocultarlas no corrige vulnerabilidades.",
+          "consequences": "Puede revelar tecnologías o versiones utilizadas.",
+          "recommendation": "Reduce cabeceras innecesarias y prioriza mantener el software actualizado.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "http.redirect",
+          "name": "Redirección HTTP → HTTPS",
+          "category": "http",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "['http://example.com', 'https://example.com']",
+          "explanation": "Se comprueba que la navegación desde HTTP termine en HTTPS.",
+          "consequences": "Sin redirección, algunos visitantes podrían utilizar una conexión sin cifrar.",
+          "recommendation": "Configura una redirección permanente a HTTPS y revisa sus destinos.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Location"
+          ],
+          "weight": 2
+        }
+      ],
+      "score": {
+        "value": 67,
+        "coverage": 43,
+        "assessed": 3,
+        "total": 9,
+        "version": "1.0"
+      }
+    },
+    "downgrade": {
+      "findings": [
+        {
+          "id": "http.https",
+          "name": "Disponibilidad HTTPS",
+          "category": "http",
+          "status": "Advertencia",
+          "severity": "media",
+          "evidence": "HTTP 200; destino: http://example.com",
+          "explanation": "Se valida el certificado en cada conexión HTTPS y cada destino de redirección.",
+          "consequences": "Un error HTTP o una bajada a HTTP puede impedir un acceso seguro.",
+          "recommendation": "Mantén la web disponible por HTTPS y evita redirecciones hacia HTTP.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "http.redirect",
+          "name": "Redirección HTTP → HTTPS",
+          "category": "http",
+          "status": "Recomendación",
+          "severity": "media",
+          "evidence": "['http://example.com']",
+          "explanation": "Se comprueba que la navegación desde HTTP termine en HTTPS.",
+          "consequences": "Sin redirección, algunos visitantes podrían utilizar una conexión sin cifrar.",
+          "recommendation": "Configura una redirección permanente a HTTPS y revisa sus destinos.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Location"
+          ],
+          "weight": 2
+        }
+      ],
+      "score": {
+        "value": 56,
+        "coverage": 100,
+        "assessed": 2,
+        "total": 2,
+        "version": "1.0"
+      }
+    },
+    "network_unknown": {
+      "findings": [
+        {
+          "id": "http.https",
+          "name": "Disponibilidad HTTPS",
+          "category": "http",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "Tiempo máximo de comprobación agotado.",
+          "explanation": "No se pudo inspeccionar la respuesta HTTPS.",
+          "consequences": "Las cabeceras no se pueden evaluar.",
+          "recommendation": "Revisa HTTPS y vuelve a intentarlo.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "http.redirect",
+          "name": "Redirección HTTP → HTTPS",
+          "category": "http",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "Tiempo máximo de comprobación agotado.",
+          "explanation": "No se pudo completar la petición HTTP.",
+          "consequences": "No es posible determinar el comportamiento de la redirección.",
+          "recommendation": "Comprueba la disponibilidad del puerto 80 y sus redirecciones.",
+          "docs": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Location"
+          ],
+          "weight": 2
+        }
+      ],
+      "score": {
+        "value": null,
+        "coverage": 0,
+        "assessed": 0,
+        "total": 2,
+        "version": "1.0"
+      }
+    }
+  }
+}

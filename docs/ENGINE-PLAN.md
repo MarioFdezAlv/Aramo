@@ -44,3 +44,18 @@ controlled conditions before any migration decision.
 
 Docker is the initial development/build path. A systemd deployment must separately
 preserve user/resource/network isolation. Agent work is explicitly excluded.
+
+## Offline semantic baseline
+
+`PYTHONPATH=backend .venv/bin/python engine/benchmarks/python_findings.py`
+executes the production HTTP scanner against six deterministic in-memory transport
+fixtures: missing/hardened HTML headers, JSON, HTTP 403, HTTPS downgrade and network
+failure. `engine/fixtures/python-http-findings-v1.json` freezes all finding fields
+and weighted score/coverage. `tests/test_engine_baseline.py` compares the complete
+output and prohibits socket/DNS access. Changes to this golden file require review
+of semantic differences; do not regenerate it just to silence a failing test.
+
+This is an offline HTTP semantics baseline, not a network benchmark or evidence
+of Rust equivalence. DNS/email/TLS findings, actual scanner resource measurements
+and a Rust implementation producing equivalent findings remain pending. Production
+and its network restrictions are unchanged.

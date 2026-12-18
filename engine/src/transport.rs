@@ -28,6 +28,8 @@ pub struct Observation {
     pub redirects: usize,
     pub body_bytes: usize,
     pub truncated: bool,
+    #[serde(skip)]
+    header_findings: Vec<crate::findings::Finding>,
     // Raw content, URLs, cookie values and headers are deliberately not serialized.
 }
 
@@ -110,6 +112,7 @@ fn validate_addresses(addresses: &[SocketAddr]) -> Result<SocketAddr, Error> {
 
 #[derive(Debug)]
 struct Response {
+    header_findings: Vec<crate::findings::Finding>,
     status: u16,
     location: Option<String>,
     bytes: usize,
@@ -157,6 +160,32 @@ async fn request(url: &Url, address: SocketAddr, client: Client) -> Result<Respo
         return Err(Error::Headers);
     }
     let status = response.status().as_u16();
+    // Only assessment inputs are retained; cookies and arbitrary headers never
+    // enter findings or the serialized transport observation.
+    let mut headers = std::collections::BTreeMap::new();
+    for key in [
+        "content-type",
+        "strict-transport-security",
+        "content-security-policy",
+        "x-content-type-options",
+        "x-frame-options",
+        "referrer-policy",
+        "permissions-policy",
+        "server",
+        "x-powered-by",
+    ] {
+        let values = response
+            .headers()
+            .get_all(key)
+            .iter()
+            .map(|v| v.to_str().map(str::to_owned))
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|_| Error::Headers)?;
+        if !values.is_empty() {
+            headers.insert(key.to_owned(), values.join(", "));
+        }
+    }
+    let header_findings = crate::http_findings::assess_headers(&headers, status);
     let location = response
         .headers()
         .get("location")
@@ -165,6 +194,7 @@ async fn request(url: &Url, address: SocketAddr, client: Client) -> Result<Respo
         .map_err(|_| Error::InvalidTarget)?;
     if matches!(status, 301 | 302 | 303 | 307 | 308) {
         return Ok(Response {
+            header_findings: Vec::new(),
             status,
             location,
             bytes: 0,
@@ -175,6 +205,7 @@ async fn request(url: &Url, address: SocketAddr, client: Client) -> Result<Respo
     while let Some(chunk) = response.chunk().await.map_err(|_| Error::Network)? {
         if chunk.len() > MAX_BODY - bytes {
             return Ok(Response {
+                header_findings,
                 status,
                 location,
                 bytes: MAX_BODY,
@@ -184,6 +215,7 @@ async fn request(url: &Url, address: SocketAddr, client: Client) -> Result<Respo
         bytes += chunk.len();
     }
     Ok(Response {
+        header_findings,
         status,
         location,
         bytes,
@@ -234,6 +266,11 @@ where
             redirects,
             body_bytes: response.bytes,
             truncated: response.truncated,
+            header_findings: if url.scheme() == "https" {
+                response.header_findings
+            } else {
+                Vec::new()
+            },
         });
     }
     Err(Error::Redirects)
@@ -256,6 +293,16 @@ pub async fn check(value: &str, deadline: Duration) -> Result<Observation, Error
     )
     .await
     .map_err(|_| Error::Timeout)?
+}
+
+/// Experimental native header assessment over the same pinned, bounded transport.
+/// Returns no header findings after a downgrade to HTTP, matching Python.
+/// Transport failures remain errors, never fabricated successful findings.
+pub async fn check_headers(
+    value: &str,
+    deadline: Duration,
+) -> Result<Vec<crate::findings::Finding>, Error> {
+    Ok(check(value, deadline).await?.header_findings)
 }
 
 #[cfg(test)]
@@ -341,6 +388,60 @@ mod tests {
         assert!(result.truncated);
         task.await.unwrap();
     }
+    #[tokio::test]
+    async fn network_headers_produce_findings_without_cookie_leaks() {
+        let (address, task) = fixture(
+            b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nStrict-Transport-Security: max-age=100\r\nSet-Cookie: session=fixture-secret\r\nX-Private: fixture-private\r\nContent-Length: 0\r\n\r\n".to_vec()
+        ).await;
+        let url = Url::parse(&format!("http://fixture.example:{}/", address.port())).unwrap();
+        let response = pinned(&url, address).await.unwrap();
+        assert_eq!(response.header_findings.len(), 7);
+        let hsts = response
+            .header_findings
+            .iter()
+            .find(|f| f.id == "http.strict-transport-security")
+            .unwrap();
+        assert_eq!(hsts.status, crate::findings::Status::Ok);
+        let json = serde_json::to_string(&response.header_findings).unwrap();
+        assert!(!json.contains("fixture-secret"));
+        assert!(!json.contains("fixture-private"));
+        task.await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn downgrade_suppresses_headers_and_observation_stays_minimal() {
+        for scheme in ["https", "http"] {
+            let findings =
+                crate::http_findings::assess_headers(&std::collections::BTreeMap::new(), 200);
+            let result = follow(
+                &format!("{scheme}://fixture.example/"),
+                Instant::now(),
+                |_: Url| async { Ok(vec!["1.1.1.1:443".parse().unwrap()]) },
+                move |_: Url, _: SocketAddr| {
+                    let header_findings = findings.clone();
+                    async move {
+                        Ok(Response {
+                            header_findings,
+                            status: 200,
+                            location: None,
+                            bytes: 0,
+                            truncated: false,
+                        })
+                    }
+                },
+            )
+            .await
+            .unwrap();
+            assert_eq!(
+                result.header_findings.len(),
+                if scheme == "https" { 7 } else { 0 }
+            );
+            let json = serde_json::to_value(&result).unwrap();
+            assert_eq!(json.as_object().unwrap().len(), 6);
+            assert!(json.get("header_findings").is_none());
+        }
+    }
+
     #[tokio::test]
     async fn never_follows_redirect_automatically() {
         let (address, task) = fixture(
@@ -451,7 +552,9 @@ mod tests {
             .add_root_certificate(root)
             .build()
             .unwrap();
-        assert_eq!(request(&url, address, client).await.unwrap().status, 200);
+        let response = request(&url, address, client).await.unwrap();
+        assert_eq!(response.status, 200);
+        assert_eq!(response.header_findings.len(), 7);
         assert_eq!(server.await.unwrap().as_deref(), Some("fixture.example"));
     }
     #[tokio::test]
@@ -580,6 +683,7 @@ mod tests {
 
     fn redirect(location: &str) -> Response {
         Response {
+            header_findings: Vec::new(),
             status: 302,
             location: Some(location.to_owned()),
             bytes: 0,
@@ -641,6 +745,7 @@ mod tests {
                         redirect("https://second.example/")
                     } else {
                         Response {
+                            header_findings: Vec::new(),
                             status: 200,
                             location: None,
                             bytes: 2,
@@ -675,6 +780,7 @@ mod tests {
             |_: Url| async { Ok(vec!["93.184.216.34:443".parse().unwrap()]) },
             |_: Url, _: SocketAddr| async {
                 Ok(Response {
+                    header_findings: Vec::new(),
                     status: 302,
                     location: None,
                     bytes: 0,

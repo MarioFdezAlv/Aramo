@@ -84,3 +84,12 @@ This is NOT complete migration. HTTP rules are not yet wired to live transport;
 DNS/email/TLS finding generation remains Python-only. Scanner RPC, deployment,
 end-to-end parity and actual whole-scanner resource gates remain unfinished.
 The offline header_fixture executable is a test adapter, not an exposed service.
+
+Native HTTP header rules are now connected to the bounded pinned transport through
+`check_headers`. Controlled socket tests verify findings and exclusion of cookie /
+arbitrary-header values; trusted local TLS still verifies hostname/SNI and produces
+findings. Final HTTP destinations suppress header findings. The original observation
+JSON stays unchanged (six fields). 31 Rust tests pass, strict clippy is clean.
+This does not complete the HTTP category: availability and redirect findings, safe
+error-to-finding mapping and live cross-runtime equivalence remain pending. Historical
+transport benchmarks predate header evaluation and require fresh measurement.

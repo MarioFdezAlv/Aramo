@@ -2,7 +2,11 @@
 
 Experimental HTTP/HTTPS transport library; not a complete scanner. Not connected to Django, PostgreSQL, or the active Compose stack.
 The executable still runs a **synthetic scheduler benchmark**, never network checks.
-The library exposes `transport::check` for public HTTP/HTTPS targets.
+The library exposes `transport::check` for public HTTP/HTTPS targets and experimental
+`transport::check_headers` for native header findings over that same bounded transport.
+The latter returns no header findings when the final URL uses HTTP. Transport failures
+remain errors, not successful findings. It is not the full HTTP category (HTTPS
+availability and redirect findings still need porting).
 No customer agent, monitoring subscriptions, notifications, or migrations are included.
 
 ## Implemented
@@ -142,6 +146,9 @@ header check is post-parse, not a pre-parser bound), real-network DNS rebinding
 against a controlled authoritative zone, and semantic parity with the Python
 scanner's findings. No claim of complete SSRF parity is made.
 
-Responses expose status, elapsed time, redirect count and bounded body size, not
-raw bodies, cookie values, URLs or headers. Header/cookie assessments, TLS expiry,
-pattern matching, retries and integration with Django remain future work.
+Serialized transport observations still expose only status, elapsed time, redirect
+count and bounded body size. Native header findings retain bounded evidence from an
+explicit assessment-header allowlist; cookies and arbitrary headers are excluded.
+The transport now computes header findings, so the historical transport-only
+benchmark numbers above must not be presented as measurements of this revision.
+TLS expiry, full category findings, retries and Django integration remain future work.

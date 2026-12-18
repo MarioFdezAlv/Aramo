@@ -27,7 +27,8 @@ class FixtureNetwork:
             raise ScanError('Tiempo máximo de comprobación agotado.')
         destination = ('http' if self.downgrade else 'https') + '://example.com'
         return {'url': destination, 'status': self.status, 'headers': self.headers,
-                'chain': [url] if url == destination else [url, destination]}
+                'chain': [{'url': url, 'status': self.status}] if url == destination else
+                    [{'url': url, 'status': 301}, {'url': destination, 'status': self.status}]}
 
 
 def baseline():

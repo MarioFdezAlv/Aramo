@@ -29,7 +29,11 @@ pub struct Observation {
     pub body_bytes: usize,
     pub truncated: bool,
     #[serde(skip)]
-    header_findings: Vec<crate::findings::Finding>,
+    pub(crate) header_findings: Vec<crate::findings::Finding>,
+    #[serde(skip)]
+    pub(crate) final_url: String,
+    #[serde(skip)]
+    pub(crate) chain: Vec<(String, u16)>,
     // Raw content, URLs, cookie values and headers are deliberately not serialized.
 }
 
@@ -248,19 +252,25 @@ where
     Gut: std::future::Future<Output = Result<Response, Error>>,
 {
     let mut url = target(value)?;
+    let mut evidence_url = value.to_owned();
+    let mut chain = Vec::new();
     for redirects in 0..=3 {
         let addresses = resolve(url.clone()).await?;
         let address = validate_addresses(&addresses)?;
         let response = fetch(url.clone(), address).await?;
+        chain.push((evidence_url.clone(), response.status));
         if matches!(response.status, 301 | 302 | 303 | 307 | 308) {
             let next = url
                 .join(response.location.as_deref().ok_or(Error::InvalidTarget)?)
                 .map_err(|_| Error::InvalidTarget)?;
             url = target(next.as_str())?;
+            evidence_url = next.to_string();
             continue;
         }
         return Ok(Observation {
             schema_version: 1,
+            final_url: evidence_url,
+            chain,
             status: response.status,
             elapsed_ms: start.elapsed().as_millis() as u64,
             redirects,

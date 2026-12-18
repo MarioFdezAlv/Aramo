@@ -93,3 +93,16 @@ JSON stays unchanged (six fields). 31 Rust tests pass, strict clippy is clean.
 This does not complete the HTTP category: availability and redirect findings, safe
 error-to-finding mapping and live cross-runtime equivalence remain pending. Historical
 transport benchmarks predate header evaluation and require fresh measurement.
+
+Native `http_category::scan` now emits HTTPS availability, header assessment,
+HTTP-to-HTTPS redirect and unknown-on-error findings under one 35-second budget.
+Category tests match complete Python findings for HTML, JSON, HTTP 403, downgrade
+and timeout. Golden transport fixtures were corrected to model actual `chain`
+entries (`url` + `status` dictionaries), rather than a list of URL strings.
+35 Rust tests pass; 192 Python tests pass (3 PostgreSQL-only tests skipped locally).
+
+Still experimental: ASCII hostname input only, URL normalization across redirects
+and detailed error classification need live differential coverage; Rust timeout
+and DNS behavior are not yet equivalent to the full Python Network budget. No
+claim of whole-category live parity or migration readiness is made. DNS, email,
+TLS category porting, private RPC and deployment remain unfinished.

@@ -1,5 +1,6 @@
 //! Experimental bounded execution and public HTTP transport; no production integration.
 pub mod findings;
+pub mod http_category;
 pub mod http_findings;
 pub mod transport;
 use serde::Serialize;

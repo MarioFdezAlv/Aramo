@@ -5,8 +5,10 @@ The executable still runs a **synthetic scheduler benchmark**, never network che
 The library exposes `transport::check` for public HTTP/HTTPS targets and experimental
 `transport::check_headers` for native header findings over that same bounded transport.
 The latter returns no header findings when the final URL uses HTTP. Transport failures
-remain errors, not successful findings. It is not the full HTTP category (HTTPS
-availability and redirect findings still need porting).
+remain errors, not successful findings. Experimental `http_category::scan` adds
+availability, redirect and unknown findings under one shared 35-second budget.
+It accepts ASCII domain labels only; caller-side IDNA normalization and full live
+cross-runtime parity are still pending. No production RPC or deployment uses it.
 No customer agent, monitoring subscriptions, notifications, or migrations are included.
 
 ## Implemented

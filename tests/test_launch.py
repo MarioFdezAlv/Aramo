@@ -79,8 +79,13 @@ def test_public_content_pdf_and_disabled_lead_collection(settings, site, monkeyp
     assert not any('contact@example.org' in p for p in paragraphs)
 
 
-@pytest.mark.django_db
+@pytest.mark.django_db(transaction=True)
 def test_retention_removes_only_expired_records(tmp_path, monkeypatch):
+    # transaction=True: runretention calls close_old_connections(), which closes the
+    # connection (CONN_MAX_AGE=0). Inside the default django_db atomic wrapper that
+    # breaks the test's own transaction ("the connection is closed"). In production
+    # the command runs in a dedicated container outside any request transaction, so
+    # Django simply reconnects; this marker reproduces that real behaviour.
     now = timezone.now()
     old = Audit.objects.create(domain='old.example.org')
     fresh = Audit.objects.create(domain='fresh.example.org')

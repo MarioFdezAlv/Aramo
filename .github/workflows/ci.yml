@@ -38,6 +38,7 @@ jobs:
       - run: npm run test:seo --prefix frontend
       - run: cd frontend && npx playwright install --with-deps chromium && npm test
       - name: Prepare container-only environment
+        id: container_env
         run: python3 infrastructure/init_env.py
       - name: Build and start isolated local stack
         run: |
@@ -55,9 +56,9 @@ jobs:
           docker compose exec -T --user 10001:10001 scanner python -c "from pathlib import Path; s=Path('/proc/1/status').read_text(); assert 'CapEff:\t0000000000000000' in s; assert 'Uid:\t10001\t10001\t10001\t10001' in s"
           docker compose exec -T --user 10001:10001 scanner python -c "import socket; s=socket.socket(); s.settimeout(2); assert s.connect_ex(('169.254.169.254',80)) != 0"
           docker compose exec -T db psql -U bootstrap_admin -d auditor -tAc "SELECT rolsuper FROM pg_roles WHERE rolname='auditor'" | grep -x f
-      - if: failure()
+      - if: failure() && steps.container_env.outcome == 'success'
         run: docker compose logs --tail=50
-      - if: always()
+      - if: always() && steps.container_env.outcome == 'success'
         run: docker compose down
       - uses: actions/upload-artifact@v4
         if: failure()

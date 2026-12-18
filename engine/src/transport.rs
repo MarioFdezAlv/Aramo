@@ -73,7 +73,7 @@ fn target(value: &str) -> Result<Url, Error> {
     Ok(url)
 }
 
-fn public_v4(ip: Ipv4Addr) -> bool {
+pub(crate) fn public_v4(ip: Ipv4Addr) -> bool {
     let [a, b, c, _] = ip.octets();
     // Conservative special-use deny set. IPv6 is unsupported, not silently trusted.
     !(a == 0
@@ -87,7 +87,7 @@ fn public_v4(ip: Ipv4Addr) -> bool {
         || (a == 198 && (b == 18 || b == 19 || (b == 51 && c == 100)))
         || (a == 203 && b == 0 && c == 113))
 }
-fn public_v6(ip: Ipv6Addr) -> bool {
+pub(crate) fn public_v6(ip: Ipv6Addr) -> bool {
     let segments = ip.segments();
     // Conservative global-unicast allow range, excluding special/documentation/6to4.
     (segments[0] & 0xe000) == 0x2000

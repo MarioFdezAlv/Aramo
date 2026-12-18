@@ -127,3 +127,15 @@ from Python's UDP resolver with TCP fallback: live behavior, outage/fallback pol
 and complete DNS finding parity must be measured before choosing it for migration.
 It returns DNS records only, never permission to connect to the returned addresses;
 all-address public validation/pinning must remain in any connection consumer.
+
+Native `dns_category::scan` now evaluates A/AAAA/MX/NS/TXT, resolution, nonpublic
+addresses, NS redundancy and DNSSEC observations. Complete findings and score match
+all five frozen DNS scenarios (authenticated, unsigned, SERVFAIL, private address,
+network failure). Partial A/AAAA failure does not falsely report missing resolution.
+SERVFAIL remains distinct from other resolver errors. Rust total: 45 passing tests.
+
+This category uses the fixed DoH resolver and does not connect to returned addresses.
+The conservative public-address classifier is shared with the Rust transport;
+exhaustive parity with Python ipaddress classification is not established. DoH vs
+Python UDP/TCP behavior, error wording and live resolver equivalence remain migration
+gates. No application deployment or scanner substitution accompanies this checkpoint.

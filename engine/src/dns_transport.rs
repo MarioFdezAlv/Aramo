@@ -18,6 +18,7 @@ pub enum Error {
     Malformed,
     TooLarge,
     Resolver,
+    ServFail,
 }
 
 #[derive(Debug)]
@@ -72,6 +73,9 @@ fn parse(query: &Message, bytes: &[u8]) -> Result<Answer, Error> {
         return Err(Error::Malformed);
     }
     let negative = answer.response_code() == ResponseCode::NXDomain;
+    if answer.response_code() == ResponseCode::ServFail {
+        return Err(Error::ServFail);
+    }
     if !matches!(
         answer.response_code(),
         ResponseCode::NoError | ResponseCode::NXDomain
@@ -225,7 +229,7 @@ mod tests {
         a.set_response_code(ResponseCode::ServFail);
         assert_eq!(
             parse(&q, &a.to_vec().unwrap()).unwrap_err(),
-            Error::Resolver
+            Error::ServFail
         );
     }
     #[test]

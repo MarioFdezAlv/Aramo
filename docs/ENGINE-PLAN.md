@@ -106,3 +106,24 @@ and detailed error classification need live differential coverage; Rust timeout
 and DNS behavior are not yet equivalent to the full Python Network budget. No
 claim of whole-category live parity or migration readiness is made. DNS, email,
 TLS category porting, private RPC and deployment remain unfinished.
+
+## Native DNS transport checkpoint
+
+`dns_transport::Resolver` is an experimental DNS-over-HTTPS client to the fixed
+TLS-verified Cloudflare 1.1.1.1 endpoint. It disables proxies and redirects and
+bounds each query to 3 seconds, each resolver lifetime to 35 seconds, query count
+to 60, wire response to 65535 bytes, matching records to 32 and TXT evidence to
+4096 characters. The hickory-proto parser is locked with default features disabled.
+Response question/ID/opcode/type/truncation are checked, CNAME traversal is bounded
+and loops rejected. NXDOMAIN/empty answers are distinct from resolver failures;
+AD is meaningful only on this authenticated transport, not independent DNSSEC validation.
+
+Eight offline tests cover parsing, identity mismatch, truncation, CNAME loops,
+TXT chunk joining, size/count limits and exhaustion without network access.
+43 Rust tests pass, strict clippy is clean. No external domains were queried.
+
+This resolver is NOT yet used by HTTP or the application. It deliberately differs
+from Python's UDP resolver with TCP fallback: live behavior, outage/fallback policy
+and complete DNS finding parity must be measured before choosing it for migration.
+It returns DNS records only, never permission to connect to the returned addresses;
+all-address public validation/pinning must remain in any connection consumer.

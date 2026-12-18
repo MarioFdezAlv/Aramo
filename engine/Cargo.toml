@@ -11,6 +11,7 @@ serde_json = "1"
 tokio = { version = "1", features = ["rt", "macros", "time", "sync", "net", "io-util"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
 url = "2"
+hickory-proto = { version = "0.25", default-features = false }
 
 [dev-dependencies]
 rcgen = "0.13"

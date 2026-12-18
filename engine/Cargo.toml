@@ -12,6 +12,7 @@ tokio = { version = "1", features = ["rt", "macros", "time", "sync", "net", "io-
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
 url = "2"
 hickory-proto = { version = "0.25", default-features = false }
+regex = "1"
 
 [dev-dependencies]
 rcgen = "0.13"

@@ -1,0 +1,67 @@
+{
+  "absent": {
+    "id": "email.dmarc",
+    "name": "DMARC",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Podría heredarse una política del dominio organizativo; esta versión no resuelve esa herencia.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Consulta la política del dominio organizativo o publica una política explícita.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7489"
+    ],
+    "weight": 3
+  },
+  "valid": {
+    "id": "email.dmarc",
+    "name": "DMARC",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Política de protección publicada; no se verifica la alineación de mensajes reales.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Analiza los informes y pasa gradualmente a quarantine/reject sin bloquear correo legítimo.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7489"
+    ],
+    "weight": 3
+  },
+  "limited": {
+    "id": "email.dmarc",
+    "name": "DMARC",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Política de observación o aplicación parcial.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Analiza los informes y pasa gradualmente a quarantine/reject sin bloquear correo legítimo.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7489"
+    ],
+    "weight": 3
+  },
+  "invalid": {
+    "id": "email.dmarc",
+    "name": "DMARC",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Registro DMARC inválido.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Publica un único registro con v=DMARC1; p=none/quarantine/reject.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7489"
+    ],
+    "weight": 3
+  },
+  "unknown": {
+    "id": "email.dmarc",
+    "name": "DMARC",
+    "category": "email",
+    "severity": "informativa",
+    "explanation": "Comprobación inconclusa.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  }
+}

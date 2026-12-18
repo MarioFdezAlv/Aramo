@@ -139,3 +139,16 @@ The conservative public-address classifier is shared with the Rust transport;
 exhaustive parity with Python ipaddress classification is not established. DoH vs
 Python UDP/TCP behavior, error wording and live resolver equivalence remain migration
 gates. No application deployment or scanner substitution accompanies this checkpoint.
+
+Native `dmarc::assess` now handles exact-owner TXT selection, absent/duplicate
+records, tag order/duplicates, policy, alignment, subdomain policy, percentage and
+report URI syntax. `dmarc::scan` uses the shared bounded resolver; no report email
+is sent and no report URL is visited. Organizational-domain inheritance and actual
+message alignment remain unknown, exactly as in the Python product scope.
+
+261 ASCII-record differential cases match every finding field, including long
+leading-zero percentages and malformed records; this check is now part of CI.
+Rust total: 46 tests pass, strict clippy clean. Remaining parity caveat: this port
+requires ASCII percentage digits while Python accepts some Unicode decimal digits;
+these inputs are not covered by the equivalence claim. Live DNS error classification
+also remains pending. SPF, DKIM, MX, MTA-STS/TLS-RPT and TLS category still need porting.

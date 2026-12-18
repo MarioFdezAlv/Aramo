@@ -1,0 +1,1304 @@
+{
+  "schema_version": 1,
+  "scope": "python_categories_offline_mocked_transport",
+  "cases": {
+    "dns_authenticated": {
+      "findings": [
+        {
+          "id": "dns.a",
+          "name": "Registros A",
+          "category": "dns",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "1.1.1.1",
+          "explanation": "Consulta pública de registros A. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.aaaa",
+          "name": "Registros AAAA",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros AAAA. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.mx",
+          "name": "Registros MX",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros MX. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.ns",
+          "name": "Registros NS",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros NS. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.txt",
+          "name": "Registros TXT",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros TXT. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.resolution",
+          "name": "Resolución del dominio",
+          "category": "dns",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "1.1.1.1",
+          "explanation": "El dominio debe resolver para ofrecer una web; un dominio solo de correo puede no necesitarlo.",
+          "consequences": "Sin dirección no se puede conectar a la web del dominio.",
+          "recommendation": "Configura A/AAAA si este dominio debe alojar una web.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "dns.dnssec",
+          "name": "DNSSEC",
+          "category": "dns",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "AD=1: validación del resolver confirmada.",
+          "explanation": "Se consulta un resolver validador (Cloudflare) por HTTPS; no es una validación local de la cadena.",
+          "consequences": "DNSSEC ayuda a detectar alteraciones de respuestas DNS; no cifra las consultas.",
+          "recommendation": "Activa DNSSEC con tu proveedor y registra el DS correcto en el registrador.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc4033"
+          ],
+          "weight": 3
+        }
+      ],
+      "score": {
+        "value": 93,
+        "coverage": 100,
+        "assessed": 7,
+        "total": 7,
+        "version": "1.0"
+      }
+    },
+    "dns_unsigned": {
+      "findings": [
+        {
+          "id": "dns.a",
+          "name": "Registros A",
+          "category": "dns",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "1.1.1.1",
+          "explanation": "Consulta pública de registros A. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.aaaa",
+          "name": "Registros AAAA",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros AAAA. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.mx",
+          "name": "Registros MX",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros MX. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.ns",
+          "name": "Registros NS",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros NS. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.txt",
+          "name": "Registros TXT",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros TXT. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.resolution",
+          "name": "Resolución del dominio",
+          "category": "dns",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "1.1.1.1",
+          "explanation": "El dominio debe resolver para ofrecer una web; un dominio solo de correo puede no necesitarlo.",
+          "consequences": "Sin dirección no se puede conectar a la web del dominio.",
+          "recommendation": "Configura A/AAAA si este dominio debe alojar una web.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "dns.dnssec",
+          "name": "DNSSEC",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "AD=0: respuesta no autenticada por DNSSEC.",
+          "explanation": "Se consulta un resolver validador (Cloudflare) por HTTPS; no es una validación local de la cadena.",
+          "consequences": "DNSSEC ayuda a detectar alteraciones de respuestas DNS; no cifra las consultas.",
+          "recommendation": "Activa DNSSEC con tu proveedor y registra el DS correcto en el registrador.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc4033"
+          ],
+          "weight": 3
+        }
+      ],
+      "score": {
+        "value": 87,
+        "coverage": 100,
+        "assessed": 7,
+        "total": 7,
+        "version": "1.0"
+      }
+    },
+    "dns_servfail": {
+      "findings": [
+        {
+          "id": "dns.a",
+          "name": "Registros A",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros A. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.aaaa",
+          "name": "Registros AAAA",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros AAAA. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.mx",
+          "name": "Registros MX",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros MX. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.ns",
+          "name": "Registros NS",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros NS. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.txt",
+          "name": "Registros TXT",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros TXT. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.resolution",
+          "name": "Resolución del dominio",
+          "category": "dns",
+          "status": "Error",
+          "severity": "alta",
+          "evidence": "Sin A ni AAAA.",
+          "explanation": "El dominio debe resolver para ofrecer una web; un dominio solo de correo puede no necesitarlo.",
+          "consequences": "Sin dirección no se puede conectar a la web del dominio.",
+          "recommendation": "Configura A/AAAA si este dominio debe alojar una web.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "dns.dnssec",
+          "name": "DNSSEC",
+          "category": "dns",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "SERVFAIL: podría ser DNSSEC inválido o un fallo del resolver.",
+          "explanation": "Se consulta un resolver validador (Cloudflare) por HTTPS; no es una validación local de la cadena.",
+          "consequences": "DNSSEC ayuda a detectar alteraciones de respuestas DNS; no cifra las consultas.",
+          "recommendation": "Activa DNSSEC con tu proveedor y registra el DS correcto en el registrador.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc4033"
+          ],
+          "weight": 3
+        }
+      ],
+      "score": {
+        "value": 50,
+        "coverage": 73,
+        "assessed": 6,
+        "total": 7,
+        "version": "1.0"
+      }
+    },
+    "dns_private": {
+      "findings": [
+        {
+          "id": "dns.a",
+          "name": "Registros A",
+          "category": "dns",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "127.0.0.1",
+          "explanation": "Consulta pública de registros A. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.aaaa",
+          "name": "Registros AAAA",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros AAAA. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.mx",
+          "name": "Registros MX",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros MX. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.ns",
+          "name": "Registros NS",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros NS. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.txt",
+          "name": "Registros TXT",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "Sin registros en la respuesta.",
+          "explanation": "Consulta pública de registros TXT. Su ausencia puede ser intencionada.",
+          "consequences": "La configuración afecta a la disponibilidad del servicio correspondiente.",
+          "recommendation": "Revisa estos registros con tu proveedor DNS según los servicios que utilices.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.resolution",
+          "name": "Resolución del dominio",
+          "category": "dns",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "127.0.0.1",
+          "explanation": "El dominio debe resolver para ofrecer una web; un dominio solo de correo puede no necesitarlo.",
+          "consequences": "Sin dirección no se puede conectar a la web del dominio.",
+          "recommendation": "Configura A/AAAA si este dominio debe alojar una web.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "dns.private",
+          "name": "Direcciones no públicas",
+          "category": "dns",
+          "status": "Advertencia",
+          "severity": "media",
+          "evidence": "127.0.0.1",
+          "explanation": "La respuesta contiene una dirección no pública. No se conectará a ella.",
+          "consequences": "La web podría ser inaccesible desde Internet; puede tratarse de DNS dividido intencionado.",
+          "recommendation": "Revisa el DNS público y separa los registros internos.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "dns.dnssec",
+          "name": "DNSSEC",
+          "category": "dns",
+          "status": "Recomendación",
+          "severity": "informativa",
+          "evidence": "AD=0: respuesta no autenticada por DNSSEC.",
+          "explanation": "Se consulta un resolver validador (Cloudflare) por HTTPS; no es una validación local de la cadena.",
+          "consequences": "DNSSEC ayuda a detectar alteraciones de respuestas DNS; no cifra las consultas.",
+          "recommendation": "Activa DNSSEC con tu proveedor y registra el DS correcto en el registrador.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc4033"
+          ],
+          "weight": 3
+        }
+      ],
+      "score": {
+        "value": 77,
+        "coverage": 100,
+        "assessed": 8,
+        "total": 8,
+        "version": "1.0"
+      }
+    },
+    "dns_network_unknown": {
+      "findings": [
+        {
+          "id": "dns.a",
+          "name": "Registros A",
+          "category": "dns",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Consulta inconclusa.",
+          "consequences": "No se puede evaluar este registro.",
+          "recommendation": "Vuelve a intentarlo o consulta al proveedor DNS.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.aaaa",
+          "name": "Registros AAAA",
+          "category": "dns",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Consulta inconclusa.",
+          "consequences": "No se puede evaluar este registro.",
+          "recommendation": "Vuelve a intentarlo o consulta al proveedor DNS.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.mx",
+          "name": "Registros MX",
+          "category": "dns",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Consulta inconclusa.",
+          "consequences": "No se puede evaluar este registro.",
+          "recommendation": "Vuelve a intentarlo o consulta al proveedor DNS.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.ns",
+          "name": "Registros NS",
+          "category": "dns",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Consulta inconclusa.",
+          "consequences": "No se puede evaluar este registro.",
+          "recommendation": "Vuelve a intentarlo o consulta al proveedor DNS.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.txt",
+          "name": "Registros TXT",
+          "category": "dns",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Consulta inconclusa.",
+          "consequences": "No se puede evaluar este registro.",
+          "recommendation": "Vuelve a intentarlo o consulta al proveedor DNS.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc1035"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "dns.dnssec",
+          "name": "DNSSEC",
+          "category": "dns",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No fue posible consultar el resolver validador por DoH.",
+          "explanation": "Estado no determinado.",
+          "consequences": "No se puede afirmar si DNSSEC está activo o es válido.",
+          "recommendation": "Repite la comprobación y revisa DNSSEC con tu proveedor.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc4033"
+          ],
+          "weight": 3
+        }
+      ],
+      "score": {
+        "value": null,
+        "coverage": 0,
+        "assessed": 0,
+        "total": 6,
+        "version": "1.0"
+      }
+    },
+    "email_absent": {
+      "findings": [
+        {
+          "id": "email.spf",
+          "name": "SPF",
+          "category": "email",
+          "status": "Advertencia",
+          "severity": "media",
+          "evidence": "Sin registro SPF.",
+          "explanation": "No se publica una política SPF.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Publica un único SPF que incluya solo a tus emisores autorizados.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.dmarc",
+          "name": "DMARC",
+          "category": "email",
+          "status": "No verificable",
+          "severity": "media",
+          "evidence": "No hay DMARC en el nombre exacto consultado.",
+          "explanation": "Podría heredarse una política del dominio organizativo; esta versión no resuelve esa herencia.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Consulta la política del dominio organizativo o publica una política explícita.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7489"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.dkim",
+          "name": "DKIM",
+          "category": "email",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se ha proporcionado un selector.",
+          "explanation": "No es posible deducir todos los selectores DKIM de un dominio.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Indica el selector de tu proveedor o el campo s= de una firma DKIM.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc6376"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.mx",
+          "name": "Recepción de correo (MX)",
+          "category": "email",
+          "status": "Recomendación",
+          "severity": "media",
+          "evidence": "Sin MX explícito.",
+          "explanation": "Puede ser intencionado; algunos emisores usarán A/AAAA como destino implícito.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Publica MX si recibes correo o Null MX si no lo recibes.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.mta-sts",
+          "name": "MTA-STS",
+          "category": "email",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Sin registro.",
+          "explanation": "Protección adicional no publicada.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Consulta si tu proveedor permite activar esta protección.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc8461"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "email.tls-rpt",
+          "name": "TLS-RPT",
+          "category": "email",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Sin registro.",
+          "explanation": "Protección adicional no publicada.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Consulta si tu proveedor permite activar esta protección.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc8460"
+          ],
+          "weight": 1
+        }
+      ],
+      "score": {
+        "value": 65,
+        "coverage": 57,
+        "assessed": 4,
+        "total": 6,
+        "version": "1.0"
+      }
+    },
+    "email_strict": {
+      "findings": [
+        {
+          "id": "email.spf",
+          "name": "Política SPF",
+          "category": "email",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "v=spf1 -all",
+          "explanation": "La política supera el análisis estático básico.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Verifica tus emisores antes de endurecer all; prueba envíos reales.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.spf.lookups",
+          "name": "Límite de consultas SPF",
+          "category": "email",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "0 términos con consultas en el recorrido estático. ",
+          "explanation": "El límite es de 10 términos evaluados. El recorrido estático no sustituye una evaluación por mensaje.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Reduce includes innecesarios y valida con IP, MAIL FROM y HELO de tus emisores.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.dmarc",
+          "name": "DMARC",
+          "category": "email",
+          "status": "Correcto",
+          "severity": "media",
+          "evidence": "v=DMARC1; p=reject",
+          "explanation": "Política de protección publicada; no se verifica la alineación de mensajes reales.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Analiza los informes y pasa gradualmente a quarantine/reject sin bloquear correo legítimo.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7489"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.dkim",
+          "name": "DKIM",
+          "category": "email",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se ha proporcionado un selector.",
+          "explanation": "No es posible deducir todos los selectores DKIM de un dominio.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Indica el selector de tu proveedor o el campo s= de una firma DKIM.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc6376"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.mx",
+          "name": "Recepción de correo (MX)",
+          "category": "email",
+          "status": "No aplicable",
+          "severity": "informativa",
+          "evidence": "0 .",
+          "explanation": "Null MX declara que no se recibe correo.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Mantén Null MX solo si no recibes correo.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7505"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.mta-sts",
+          "name": "MTA-STS",
+          "category": "email",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Sin registro.",
+          "explanation": "Protección adicional no publicada.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Consulta si tu proveedor permite activar esta protección.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc8461"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "email.tls-rpt",
+          "name": "TLS-RPT",
+          "category": "email",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Sin registro.",
+          "explanation": "Protección adicional no publicada.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Consulta si tu proveedor permite activar esta protección.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc8460"
+          ],
+          "weight": 1
+        }
+      ],
+      "score": {
+        "value": 96,
+        "coverage": 79,
+        "assessed": 5,
+        "total": 7,
+        "version": "1.0"
+      }
+    },
+    "email_invalid": {
+      "findings": [
+        {
+          "id": "email.spf",
+          "name": "SPF",
+          "category": "email",
+          "status": "Error",
+          "severity": "media",
+          "evidence": "v=spf1 +all\nv=spf1 -all",
+          "explanation": "Múltiples registros SPF producen permerror.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Combina los emisores en un único registro SPF.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.dmarc",
+          "name": "DMARC",
+          "category": "email",
+          "status": "Error",
+          "severity": "media",
+          "evidence": "Porcentaje DMARC inválido.",
+          "explanation": "Registro DMARC inválido.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Publica un único registro con v=DMARC1; p=none/quarantine/reject.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7489"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.dkim",
+          "name": "DKIM",
+          "category": "email",
+          "status": "Error",
+          "severity": "media",
+          "evidence": "Clave o etiquetas DKIM inválidas.",
+          "explanation": "No se pudo interpretar la clave del selector.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Revisa el TXT completo y la clave pública.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc6376"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.mx",
+          "name": "Recepción de correo (MX)",
+          "category": "email",
+          "status": "Recomendación",
+          "severity": "media",
+          "evidence": "Sin MX explícito.",
+          "explanation": "Puede ser intencionado; algunos emisores usarán A/AAAA como destino implícito.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Publica MX si recibes correo o Null MX si no lo recibes.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.mta-sts",
+          "name": "MTA-STS",
+          "category": "email",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Sin registro.",
+          "explanation": "Protección adicional no publicada.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Consulta si tu proveedor permite activar esta protección.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc8461"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "email.tls-rpt",
+          "name": "TLS-RPT",
+          "category": "email",
+          "status": "Recomendación",
+          "severity": "baja",
+          "evidence": "Sin registro.",
+          "explanation": "Protección adicional no publicada.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Consulta si tu proveedor permite activar esta protección.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc8460"
+          ],
+          "weight": 1
+        }
+      ],
+      "score": {
+        "value": 29,
+        "coverage": 100,
+        "assessed": 6,
+        "total": 6,
+        "version": "1.0"
+      }
+    },
+    "email_network_unknown": {
+      "findings": [
+        {
+          "id": "email.spf",
+          "name": "SPF",
+          "category": "email",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Comprobación inconclusa.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.dmarc",
+          "name": "DMARC",
+          "category": "email",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Comprobación inconclusa.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.dkim",
+          "name": "DKIM",
+          "category": "email",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Comprobación inconclusa.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.mx",
+          "name": "MX",
+          "category": "email",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Comprobación inconclusa.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "email.transport",
+          "name": "TRANSPORT",
+          "category": "email",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "La consulta DNS no pudo completarse",
+          "explanation": "Comprobación inconclusa.",
+          "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+          "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+          "docs": [
+            "https://www.rfc-editor.org/rfc/rfc7208"
+          ],
+          "weight": 3
+        }
+      ],
+      "score": {
+        "value": null,
+        "coverage": 0,
+        "assessed": 0,
+        "total": 5,
+        "version": "1.0"
+      }
+    },
+    "tls_valid": {
+      "findings": [
+        {
+          "id": "tls.certificate",
+          "name": "Certificado, confianza y dominio",
+          "category": "tls",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "Emisor: CN=fixture; negociado: TLSv1.3.",
+          "explanation": "La biblioteca TLS verificó la cadena contra el almacén de confianza y la coincidencia del nombre. No se comprueba revocación OCSP/CRL.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén la renovación automática y la cadena completa.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "tls.expiry",
+          "name": "Caducidad del certificado",
+          "category": "tls",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "Caduca: 2026-04-01T00:00:00+00:00; días restantes: 90.",
+          "explanation": "El certificado está dentro de su periodo de validez.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Renueva antes de la fecha indicada y revisa la automatización.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "tls.version.1.2",
+          "name": "TLS 1.2",
+          "category": "tls",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "TLS 1.2 negociado con validación del certificado.",
+          "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "tls.version.1.3",
+          "name": "TLS 1.3",
+          "category": "tls",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "TLS 1.3 negociado con validación del certificado.",
+          "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "tls.legacy",
+          "name": "TLS 1.0 y 1.1",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se habilitan protocolos obsoletos en la biblioteca local para sondearlos.",
+          "explanation": "No se puede afirmar que el servidor los tenga deshabilitados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Confirma en tu servidor que TLS 1.0/1.1 están desactivados.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        }
+      ],
+      "score": {
+        "value": 100,
+        "coverage": 88,
+        "assessed": 4,
+        "total": 5,
+        "version": "1.0"
+      }
+    },
+    "tls_expiring": {
+      "findings": [
+        {
+          "id": "tls.certificate",
+          "name": "Certificado, confianza y dominio",
+          "category": "tls",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "Emisor: CN=fixture; negociado: TLSv1.3.",
+          "explanation": "La biblioteca TLS verificó la cadena contra el almacén de confianza y la coincidencia del nombre. No se comprueba revocación OCSP/CRL.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén la renovación automática y la cadena completa.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "tls.expiry",
+          "name": "Caducidad del certificado",
+          "category": "tls",
+          "status": "Advertencia",
+          "severity": "informativa",
+          "evidence": "Caduca: 2026-01-21T00:00:00+00:00; días restantes: 20.",
+          "explanation": "El certificado está dentro de su periodo de validez.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Renueva antes de la fecha indicada y revisa la automatización.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "tls.version.1.2",
+          "name": "TLS 1.2",
+          "category": "tls",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "TLS 1.2 negociado con validación del certificado.",
+          "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "tls.version.1.3",
+          "name": "TLS 1.3",
+          "category": "tls",
+          "status": "Correcto",
+          "severity": "informativa",
+          "evidence": "TLS 1.3 negociado con validación del certificado.",
+          "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "tls.legacy",
+          "name": "TLS 1.0 y 1.1",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se habilitan protocolos obsoletos en la biblioteca local para sondearlos.",
+          "explanation": "No se puede afirmar que el servidor los tenga deshabilitados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Confirma en tu servidor que TLS 1.0/1.1 están desactivados.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        }
+      ],
+      "score": {
+        "value": 83,
+        "coverage": 88,
+        "assessed": 4,
+        "total": 5,
+        "version": "1.0"
+      }
+    },
+    "tls_untrusted": {
+      "findings": [
+        {
+          "id": "tls.certificate",
+          "name": "Certificado, confianza y dominio",
+          "category": "tls",
+          "status": "Error",
+          "severity": "alta",
+          "evidence": "La validación TLS del certificado ha fallado.",
+          "explanation": "Puede deberse a caducidad, nombre incorrecto o cadena no confiable. No se desactiva la validación para obtener más datos.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Revisa el certificado, el nombre del dominio y la cadena intermedia.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "tls.version.1.2",
+          "name": "TLS 1.2",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se pudo negociar TLS 1.2; no demuestra por sí solo que esté deshabilitado.",
+          "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "tls.version.1.3",
+          "name": "TLS 1.3",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se pudo negociar TLS 1.3; no demuestra por sí solo que esté deshabilitado.",
+          "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "tls.legacy",
+          "name": "TLS 1.0 y 1.1",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se habilitan protocolos obsoletos en la biblioteca local para sondearlos.",
+          "explanation": "No se puede afirmar que el servidor los tenga deshabilitados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Confirma en tu servidor que TLS 1.0/1.1 están desactivados.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        }
+      ],
+      "score": {
+        "value": 0,
+        "coverage": 50,
+        "assessed": 1,
+        "total": 4,
+        "version": "1.0"
+      }
+    },
+    "tls_network_unknown": {
+      "findings": [
+        {
+          "id": "tls.certificate",
+          "name": "Certificado TLS",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se pudo completar la conexión.",
+          "explanation": "Un fallo de red no demuestra que el sitio carezca de certificado.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Comprueba la disponibilidad de HTTPS y vuelve a intentarlo.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 3
+        },
+        {
+          "id": "tls.version.1.2",
+          "name": "TLS 1.2",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se pudo negociar TLS 1.2; no demuestra por sí solo que esté deshabilitado.",
+          "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "tls.version.1.3",
+          "name": "TLS 1.3",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se pudo negociar TLS 1.3; no demuestra por sí solo que esté deshabilitado.",
+          "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        },
+        {
+          "id": "tls.legacy",
+          "name": "TLS 1.0 y 1.1",
+          "category": "tls",
+          "status": "No verificable",
+          "severity": "informativa",
+          "evidence": "No se habilitan protocolos obsoletos en la biblioteca local para sondearlos.",
+          "explanation": "No se puede afirmar que el servidor los tenga deshabilitados.",
+          "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+          "recommendation": "Confirma en tu servidor que TLS 1.0/1.1 están desactivados.",
+          "docs": [
+            "https://docs.python.org/3/library/ssl.html"
+          ],
+          "weight": 1
+        }
+      ],
+      "score": {
+        "value": null,
+        "coverage": 0,
+        "assessed": 0,
+        "total": 4,
+        "version": "1.0"
+      }
+    }
+  }
+}

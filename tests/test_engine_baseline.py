@@ -26,3 +26,24 @@ def test_unknown_is_not_success():
     assert result['score']['value'] is None
     assert result['score']['coverage'] == 0
     assert len(result['findings']) == 2
+
+
+def test_category_baseline_without_network(monkeypatch):
+    import socket
+    category_spec = importlib.util.spec_from_file_location(
+        'python_categories', ROOT / 'engine/benchmarks/python_categories.py')
+    categories = importlib.util.module_from_spec(category_spec)
+    category_spec.loader.exec_module(categories)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Offline corpus must not access the network')
+
+    monkeypatch.setattr(socket, 'socket', forbidden)
+    monkeypatch.setattr(socket, 'getaddrinfo', forbidden)
+    expected = json.loads((ROOT / 'engine/fixtures/python-categories-v1.json').read_text())
+    actual = categories.baseline()
+    assert actual == expected
+    assert len(actual['cases']) == 13
+    for name in ('email_network_unknown', 'tls_network_unknown', 'dns_network_unknown'):
+        assert actual['cases'][name]['score']['value'] is None
+        assert actual['cases'][name]['score']['coverage'] == 0

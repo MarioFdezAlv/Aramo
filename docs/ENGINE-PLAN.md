@@ -59,3 +59,12 @@ This is an offline HTTP semantics baseline, not a network benchmark or evidence
 of Rust equivalence. DNS/email/TLS findings, actual scanner resource measurements
 and a Rust implementation producing equivalent findings remain pending. Production
 and its network restrictions are unchanged.
+
+The companion `python_categories.py` corpus freezes 13 additional DNS/email/TLS
+scenarios in `python-categories-v1.json`. DNS uses an in-memory DoH transport;
+TLS uses scoped mocked certificate parsing, sockets and a fixed clock. These
+fixtures lock finding semantics only, NOT cryptographic trust or real DNS behavior.
+The Rust transport's independent certificate/network tests remain necessary.
+Validation: Python 192 passed / 3 skipped; Rust 24 passed / 1 benchmark ignored.
+These corpora are representative, not exhaustive; MTA-STS success and the full SPF
+state space are not covered by the golden files. Existing scanner tests complement them.

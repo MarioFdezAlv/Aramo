@@ -68,3 +68,19 @@ The Rust transport's independent certificate/network tests remain necessary.
 Validation: Python 192 passed / 3 skipped; Rust 24 passed / 1 benchmark ignored.
 These corpora are representative, not exhaustive; MTA-STS success and the full SPF
 state space are not covered by the golden files. Existing scanner tests complement them.
+
+## Native findings port checkpoint
+
+Rust now owns a typed Finding/Status wire contract, weighted scoring and pure
+HTTP header assessment rules. Presentation metadata is bundled as static JSON;
+statuses and evidence are computed by Rust, not loaded from expected findings
+and not delegated to Python. All 19 golden cases round-trip and reproduce scores.
+HTTP header findings match all fields over 768 deterministic combinations, with
+a discovered duplicate-HSTS precedence difference corrected before acceptance.
+CI runs this differential comparison. Rust: 29 passed, 1 benchmark ignored;
+strict clippy and rustfmt pass.
+
+This is NOT complete migration. HTTP rules are not yet wired to live transport;
+DNS/email/TLS finding generation remains Python-only. Scanner RPC, deployment,
+end-to-end parity and actual whole-scanner resource gates remain unfinished.
+The offline header_fixture executable is a test adapter, not an exposed service.

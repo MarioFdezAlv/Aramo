@@ -1,0 +1,93 @@
+[
+  {
+    "id": "http.strict-transport-security",
+    "name": "Strict-Transport-Security",
+    "category": "http",
+    "severity": "baja",
+    "explanation": "Indica al navegador que use HTTPS en futuras visitas.",
+    "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+    "recommendation": "Activa HSTS solo cuando HTTPS sea estable; comienza con un max-age corto antes de ampliarlo.",
+    "docs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+    ],
+    "weight": 2
+  },
+  {
+    "id": "http.content-security-policy",
+    "name": "Content-Security-Policy",
+    "category": "http",
+    "severity": "baja",
+    "explanation": "CSP puede reducir el impacto de inyecciones. Esta revisión es orientativa, no demuestra ausencia de XSS.",
+    "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+    "recommendation": "Define una CSP adaptada a los recursos de tu web y pruébala primero en modo Report-Only.",
+    "docs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy"
+    ],
+    "weight": 2
+  },
+  {
+    "id": "http.x-content-type-options",
+    "name": "X-Content-Type-Options",
+    "category": "http",
+    "severity": "baja",
+    "explanation": "Evita que el navegador adivine tipos MIME inesperados.",
+    "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+    "recommendation": "Configura X-Content-Type-Options: nosniff.",
+    "docs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options"
+    ],
+    "weight": 1
+  },
+  {
+    "id": "http.x-frame-options",
+    "name": "Protección frente a enmarcado",
+    "category": "http",
+    "severity": "baja",
+    "explanation": "Limita qué páginas pueden mostrar tu sitio dentro de un marco; debe ajustarse a integraciones legítimas.",
+    "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+    "recommendation": "Usa CSP frame-ancestors 'self'/'none' o X-Frame-Options según tus necesidades.",
+    "docs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+    ],
+    "weight": 1
+  },
+  {
+    "id": "http.referrer-policy",
+    "name": "Referrer-Policy",
+    "category": "http",
+    "severity": "baja",
+    "explanation": "Controla qué información de la URL se comparte al navegar a otros sitios.",
+    "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+    "recommendation": "Considera strict-origin-when-cross-origin o una política más restrictiva.",
+    "docs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy"
+    ],
+    "weight": 1
+  },
+  {
+    "id": "http.permissions-policy",
+    "name": "Permissions-Policy",
+    "category": "http",
+    "severity": "baja",
+    "explanation": "Permite limitar capacidades del navegador. Su ausencia no demuestra una vulnerabilidad.",
+    "consequences": "El efecto depende del contenido y del navegador; no se ha demostrado una explotación.",
+    "recommendation": "Limita cámara, micrófono y geolocalización si tu aplicación no los necesita.",
+    "docs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"
+    ],
+    "weight": 1
+  },
+  {
+    "id": "http.disclosure",
+    "name": "Información del servidor",
+    "category": "http",
+    "severity": "informativa",
+    "explanation": "Publicar versiones puede facilitar el reconocimiento, pero ocultarlas no corrige vulnerabilidades.",
+    "consequences": "Puede revelar tecnologías o versiones utilizadas.",
+    "recommendation": "Reduce cabeceras innecesarias y prioriza mantener el software actualizado.",
+    "docs": [
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Server"
+    ],
+    "weight": 1
+  }
+]

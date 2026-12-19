@@ -9,6 +9,7 @@ pub mod http_category;
 pub mod http_findings;
 pub mod mail_transport;
 pub mod mx;
+pub mod rpc;
 pub mod spf;
 pub mod tls_category;
 pub mod transport;

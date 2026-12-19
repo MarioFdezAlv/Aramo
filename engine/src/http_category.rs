@@ -20,7 +20,7 @@ fn safe_error(error: Error) -> String {
         Error::BlockedAddress => "Destino bloqueado: solo se permiten direcciones públicas.",
         Error::Headers => "Cabeceras demasiado grandes.",
         Error::Redirects => "Demasiadas redirecciones.",
-        Error::Dns => "La consulta DNS no pudo completarse",
+        Error::Dns => "No se encontraron direcciones A/AAAA para el dominio.",
         Error::InvalidTarget => "URL o redirección no permitida.",
         Error::Network => "Petición HTTP fallida o certificado no verificable.",
     }

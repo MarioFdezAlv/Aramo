@@ -23,7 +23,7 @@ como un validador exhaustivo. No convertir un fallo de red en una acusación de 
   No se conecta al puerto SMTP ni se comprueba todo el comportamiento de los MX.
 - **MX**: Null MX, registros y resolución de hasta cinco destinos. Un fallo de resolución
   es inconcluso; no se prueba entrega real.
-- **TLS**: certificado validado con biblioteca estándar, nombre, confianza y caducidad;
+- **TLS**: certificado validado con Rustls/webpki-roots (PEM/DER local mediante X.509), nombre, confianza y caducidad;
   intentos TLS 1.2/1.3. Fallo de negociación no equivale a protocolo desactivado.
   TLS 1.0/1.1: No verificable por el cliente local, sin habilitarlos artificialmente.
   No se comprueba OCSP/CRL ni toda la matriz de cifrados o todos los endpoints A/AAAA.

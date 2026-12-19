@@ -1,6 +1,6 @@
 # Aramo Engine — experimental foundation
 
-Experimental native scanner library and manual probes; not yet connected to Django, PostgreSQL, or the active Compose stack. HTTP, DNS, email and TLS findings are implemented natively, with incomplete parity/migration gates.
+Native scanner library and RPC (`aramo-scanner`), now used by the Compose scanner service. The worker still uses the same private authenticated `/scan` contract. HTTP, DNS, email and TLS findings are implemented natively; Python scanner code remains in the repository as reference tests and explicit local fallback image only.
 The executable still runs a **synthetic scheduler benchmark**, never network checks.
 The library exposes `transport::check` for public HTTP/HTTPS targets and
 `transport::check_headers` for native header findings over the same bounded
@@ -63,24 +63,14 @@ Timer granularity differs across runtimes. Repeat on the same isolated machine,
 record versions and resource limits, and exclude compilation from measurements.
 Never justify a migration using this synthetic result alone.
 
-## Next implementation gates
+## Migration status and remaining limits
 
-1. [x] Controlled HTTP/TLS/DNS fixtures: slow headers, oversized bodies/headers,
-   malformed responses, redirects, rebinding logic, mixed public/private answers,
-   certificate trust/SNI/expiry. (Real authoritative-zone rebinding still pending.)
-2. [ ] Production Python scanner baseline against the same fixtures and semantic
-   equivalence of findings. The concurrent httpx baseline exists, but the engine
-   has no findings/scoring yet, so parity cannot be claimed.
-3. [x] Rust validated transport: IP pinning, Host/SNI, certificate validation, no
-   inherited proxies, explicit revalidated redirects, deadline and body limits.
-4. [x] Reqwest/rustls added without logging cookie values, bodies, credentials or
-   sensitive URL query strings.
-5. [~] Transport-level comparison done (see measured results above); full-check
-   comparison at equal concurrency/resources remains pending gate 2.
-6. [ ] Versioned private job/result contract and opt-in Django adapter. Keep Python
-   fallback and current scoring/localization/PDF. No public engine port or DB credentials.
-7. [ ] Recurring monitoring requires a separate authorized-target/client model, quotas,
-   leased jobs, incident confirmation, unknown states, retention and tenant tests.
+Delivered: native HTTP/DNS/email/TLS findings, differential corpora, private RPC,
+Docker scanner image and local Compose replacement. Recurring monitoring/tenant
+isolation remains separate scope. Residual parity limits are documented in
+`docs/ENGINE-PLAN.md` (DoH vs UDP resolver answer rotation/outage wording, conservative
+address filtering, Unicode IDNA edge cases, MTA-STS stricter truncation/downgrade).
+No claim of full-scanner benchmark capacity or public production launch is made.
 
 No mass migration or replacement of the current service until these gates pass.
 

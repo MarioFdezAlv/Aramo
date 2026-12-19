@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.9 — 2026-12-19
+
+- Escáner privado migrado a binario Rust (`aramo-scanner`) con las siete categorías: DNS, correo (SPF/DMARC/DKIM/MX/MTA-STS/TLS-RPT), TLS, HTTP y herramientas SPF/DMARC/DKIM.
+- Conservado el contrato `/scan` autenticado, el worker con bloqueo PostgreSQL y la imagen aislada con firewall, UID sin privilegios y límites de recursos.
+- Añadidas pruebas diferenciales de resultados frente a Python e integración opcional worker→RPC→PDF; 66 pruebas Rust y 192 Python correctas.
+- Corrección de seguridad Django 5.2.20 y de la prueba de retención en CI.
+
 ## 0.1.8 — 2026-11-25
 
 - Composición editorial: marca y título serif, rojo granate y fondo cálido.

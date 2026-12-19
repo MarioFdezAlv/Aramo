@@ -15,4 +15,4 @@ done
 iptables -A OUTPUT -p tcp -m multiport --dports 80,443 -j ACCEPT
 # IPv6 is disabled in Compose at namespace level, independently of application validation.
 # No NET_ADMIN/root capabilities remain in the process that parses remote responses.
-exec setpriv --reuid=10001 --regid=10001 --clear-groups --bounding-set=-all --inh-caps=-all --ambient-caps=-all python -m scanners.server
+exec setpriv --reuid=10001 --regid=10001 --clear-groups --bounding-set=-all --inh-caps=-all --ambient-caps=-all /app/aramo-scanner

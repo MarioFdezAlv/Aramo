@@ -76,7 +76,7 @@ Consulta el alcance exacto en [comprobaciones y limitaciones](docs/CHECKS.md).
 
 ## Arquitectura
 
-**React + TypeScript + Vite** · **Django + Django REST Framework** · **PostgreSQL** · **Docker Compose**
+**React + TypeScript + Vite** · **Django + Django REST Framework** · **PostgreSQL** · **Rust scanner (`engine/`)** · **Docker Compose**
 
 ```text
 Aramo/
@@ -87,6 +87,7 @@ Aramo/
 │   ├── reports/       Informes PDF y traducciones técnicas
 │   ├── leads/         Contacto y gestión de solicitudes
 │   └── monitoring/    Métricas operativas agregadas
+├── engine/            Motor y RPC nativo del escáner en Rust
 ├── infrastructure/    Imágenes, proxy, aislamiento y despliegue
 ├── tests/             Pruebas del backend y de integración
 └── docs/              Arquitectura, alcance y guías operativas

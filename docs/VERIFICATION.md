@@ -102,3 +102,13 @@ resolverse con la arquitectura HTTPS antes de una futura publicación autorizada
 - Capturas: `output/playwright/redesign-*.png`; revisadas visualmente inicio escritorio claro y móvil oscuro.
 - Vite sin errores de render. El CLI de Playwright no encontró Chrome; verificación realizada con Chromium instalado y la API de Playwright existente.
 - Aplicación al contenedor pendiente: el daemon Docker rechaza el acceso del usuario actual. Ejecutar `sudo docker compose up -d --build --no-deps frontend`.
+
+## Migración nativa del escáner — 2026-12-19
+
+- El servicio `scanner` de Compose ejecuta `/app/aramo-scanner` (Rust) en lugar del servidor HTTPServer Python; el contrato privado `/scan` se mantiene.
+- Imagen `aramo-scanner` reconstruida con firewall iptables de sólo salida pública HTTPS/HTTP, setpriv a UID 10001 y cero capacidades. Comprobado desde el contenedor: UID 10001, CapEff 0 y sin secretos PostgreSQL/Django.
+- RPC probado desde el contenedor worker real en las siete categorías (dns, email, tls, http, spf, dmarc, dkim) y petición no autorizada 403.
+- Prueba opcional `tests/test_engine_live_optional.py` con ejecución real del worker, RPC nativo, puntuación y PDF: 1 passed (solo se ejecuta con `ARAMO_LIVE_SCANNER_URL` y `ARAMO_LIVE_SCANNER_TOKEN`).
+- `cargo test --locked`: 66 passed, 1 ignored; `cargo clippy --locked --all-targets -- -D warnings` limpio. `pytest -q`: 192 passed, 4 omitidas localmente (3 PostgreSQL-only y 1 prueba en vivo opcional).
+- Rollback local disponible con la etiqueta de imagen `aramo-scanner:python-fallback`, sin cambiar puertos ni volúmenes.
+- Límites restantes: DNS nativo usa DoH y puede variar el orden/conjunto de respuestas; TLS/correo tienen cobertura diferencial y comparaciones en vivo, pero no una prueba de carga integral ni todos los casos de error de red.

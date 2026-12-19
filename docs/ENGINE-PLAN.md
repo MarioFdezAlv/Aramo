@@ -188,3 +188,16 @@ and a final HTTP downgrade yield unknown, whereas the old Python syntax check ca
 accept a valid-looking truncated prefix or downgraded response. Full live adapter
 coverage and equivalent error semantics remain pending. Added body retention changes
 resource usage: prior transport-only benchmark results remain historical, not current.
+
+Native `dkim::assess/scan` now parses selector TXT records and reports absent,
+revoked, malformed, RSA public-key metadata and Ed25519 public-record length states.
+RSA DER parsing uses the established rsa crate; no custom cryptographic algorithm,
+private-key operation, mail signing or verification is implemented. No selector
+means unknown without DNS; invalid selectors are rejected before DNS. The shared
+resolver budget applies. Public-only DER fixtures compare parser interoperability
+with Python cryptography; ephemeral fixture private keys are never written to disk.
+
+78 differential cases match every finding field. CI includes this adapter; 52 Rust
+tests and strict clippy pass. Malformed DER/Base64 edge-case parity and full live DNS
+behavior still require review. SPF and TLS category remain unported; private service
+integration, workload measurements and production migration gates remain open.

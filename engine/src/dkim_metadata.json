@@ -1,0 +1,80 @@
+{
+  "no_selector": {
+    "id": "email.dkim",
+    "name": "DKIM",
+    "category": "email",
+    "severity": "informativa",
+    "explanation": "No es posible deducir todos los selectores DKIM de un dominio.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Indica el selector de tu proveedor o el campo s= de una firma DKIM.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc6376"
+    ],
+    "weight": 3
+  },
+  "absent": {
+    "id": "email.dkim",
+    "name": "DKIM",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Este resultado solo afecta al selector consultado, no a todos los posibles selectores.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Comprueba el selector y publica la clave indicada por tu proveedor.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc6376"
+    ],
+    "weight": 3
+  },
+  "revoked": {
+    "id": "email.dkim",
+    "name": "DKIM",
+    "category": "email",
+    "severity": "media",
+    "explanation": "El selector ya no autoriza firmas.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Usa el selector activo o publica una clave nueva.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc6376"
+    ],
+    "weight": 3
+  },
+  "invalid": {
+    "id": "email.dkim",
+    "name": "DKIM",
+    "category": "email",
+    "severity": "media",
+    "explanation": "No se pudo interpretar la clave del selector.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Revisa el TXT completo y la clave pública.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc6376"
+    ],
+    "weight": 3
+  },
+  "valid": {
+    "id": "email.dkim",
+    "name": "DKIM",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Clave pública válida; no se comprueba ninguna firma de un mensaje real.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Usa claves actuales y comprueba firmas reales en tus envíos.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc6376"
+    ],
+    "weight": 3
+  },
+  "unknown": {
+    "id": "email.dkim",
+    "name": "DKIM",
+    "category": "email",
+    "severity": "informativa",
+    "explanation": "Comprobación inconclusa.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  }
+}

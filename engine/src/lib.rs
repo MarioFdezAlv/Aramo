@@ -1,4 +1,5 @@
 //! Experimental bounded execution and public HTTP transport; no production integration.
+pub mod dkim;
 pub mod dmarc;
 pub mod dns_category;
 pub mod dns_transport;

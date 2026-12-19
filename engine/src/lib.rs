@@ -8,6 +8,7 @@ pub mod http_category;
 pub mod http_findings;
 pub mod mail_transport;
 pub mod mx;
+pub mod spf;
 pub mod transport;
 use serde::Serialize;
 use std::{future::Future, time::Duration};

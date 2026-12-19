@@ -201,3 +201,16 @@ with Python cryptography; ephemeral fixture private keys are never written to di
 tests and strict clippy pass. Malformed DER/Base64 edge-case parity and full live DNS
 behavior still require review. SPF and TLS category remain unported; private service
 integration, workload measurements and production migration gates remain open.
+
+Native SPF static traversal now validates terms even after all, detects include/
+redirect cycles, respects ignored redirects when all exists, bounds DNS terms to
+10, preserves macro/context unknowns and allows DNS underscores without weakening
+HTTP validation. An on-demand shared-budget resolver adapter caches answers and
+never evaluates a real sender/message. 112 ASCII/CIDR differential cases match
+Python analysis tuples or errors; CI runs the comparison. 54 Rust tests pass.
+
+Still pending: conversion of SPF analysis into complete findings and combined
+email category. SPF IDNA, Unicode numeric prefixes, dotted IPv4 netmasks and exact
+query-count behavior differ or lack parity coverage. The cache reduces repeated
+lookups relative to Python; outage/rate-budget behavior must be assessed before
+migration. TLS category, private RPC and all end-to-end gates remain unfinished.

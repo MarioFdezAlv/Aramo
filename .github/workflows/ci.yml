@@ -91,6 +91,7 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" \
             -e CARGO_HOME=/work/target/cargo-home \
             -v "$PWD/engine:/work" -w /work rust:1.93-slim \
-            cargo build --locked --release --bin header_fixture --bin dmarc_fixture
+            cargo build --locked --release --bin header_fixture --bin dmarc_fixture --bin mx_fixture
           PYTHONPATH=backend uv run python engine/benchmarks/header_differential.py engine/target/release/header_fixture
           PYTHONPATH=backend uv run python engine/benchmarks/dmarc_differential.py engine/target/release/dmarc_fixture
+          PYTHONPATH=backend uv run python engine/benchmarks/mx_differential.py engine/target/release/mx_fixture

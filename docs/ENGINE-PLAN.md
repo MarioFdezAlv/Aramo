@@ -152,3 +152,14 @@ Rust total: 46 tests pass, strict clippy clean. Remaining parity caveat: this po
 requires ASCII percentage digits while Python accepts some Unicode decimal digits;
 these inputs are not covered by the equivalence claim. Live DNS error classification
 also remains pending. SPF, DKIM, MX, MTA-STS/TLS-RPT and TLS category still need porting.
+
+Native `mx::scan` now handles Null MX, absent MX and bounded resolution of at most
+five destinations with the shared resolver budget. Mixed private/public or empty
+address sets never produce a successful resolution finding. No SMTP connection is
+made. `mx::assess` matches all finding fields on 28 offline differential cases,
+including contradictory Null MX, missing records, failed resolution and more than
+five destinations. This test is part of CI. Rust: 48 passing tests, clippy clean.
+
+As with DNS, the conservative address policy and DoH behavior still need live
+cross-runtime verification; this checkpoint is not a production migration. SPF,
+DKIM, MTA-STS/TLS-RPT, TLS findings, private RPC and end-to-end gates remain pending.

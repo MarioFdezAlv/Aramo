@@ -1,0 +1,67 @@
+{
+  "null": {
+    "id": "email.mx",
+    "name": "Recepción de correo (MX)",
+    "category": "email",
+    "severity": "informativa",
+    "explanation": "Null MX declara que no se recibe correo.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Mantén Null MX solo si no recibes correo.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7505"
+    ],
+    "weight": 3
+  },
+  "invalid_null": {
+    "id": "email.mx",
+    "name": "Recepción de correo (MX)",
+    "category": "email",
+    "severity": "informativa",
+    "explanation": "Null MX incompatible con otros MX.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Mantén Null MX solo si no recibes correo.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7505"
+    ],
+    "weight": 3
+  },
+  "absent": {
+    "id": "email.mx",
+    "name": "Recepción de correo (MX)",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Puede ser intencionado; algunos emisores usarán A/AAAA como destino implícito.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Publica MX si recibes correo o Null MX si no lo recibes.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "normal": {
+    "id": "email.mx",
+    "name": "Recepción de correo (MX)",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Resolución básica de hasta cinco MX; no se conecta a SMTP.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Verifica los destinos MX y su disponibilidad con tu proveedor.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "unknown": {
+    "id": "email.mx",
+    "name": "MX",
+    "category": "email",
+    "severity": "informativa",
+    "explanation": "Comprobación inconclusa.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  }
+}

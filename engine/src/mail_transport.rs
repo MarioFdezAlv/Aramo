@@ -194,14 +194,24 @@ pub async fn scan(domain: &str, resolver: &mut crate::dns_transport::Resolver) -
             let text = String::from_utf8_lossy(page.body.bytes());
             assess(&sts, &rpt, Ok((page.status, &text)))
         }
-        Err(crate::transport::Error::Timeout) => {
-            assess(&sts, &rpt, Err("Tiempo máximo de comprobación agotado."))
+        Err(error) => {
+            let message = match error {
+                crate::transport::Error::Timeout => "Tiempo máximo de comprobación agotado.",
+                crate::transport::Error::Dns => {
+                    "No se encontraron direcciones A/AAAA para el dominio."
+                }
+                crate::transport::Error::BlockedAddress => {
+                    "Destino bloqueado: solo se permiten direcciones públicas."
+                }
+                crate::transport::Error::Headers => "Cabeceras demasiado grandes.",
+                crate::transport::Error::Redirects => "Demasiadas redirecciones.",
+                crate::transport::Error::InvalidTarget => "URL o redirección no permitida.",
+                crate::transport::Error::Network => {
+                    "Petición HTTP fallida o certificado no verificable."
+                }
+            };
+            assess(&sts, &rpt, Err(message))
         }
-        Err(_) => assess(
-            &sts,
-            &rpt,
-            Err("Petición HTTP fallida o certificado no verificable."),
-        ),
     }
 }
 #[cfg(test)]

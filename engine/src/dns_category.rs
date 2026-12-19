@@ -234,7 +234,10 @@ mod tests {
                 (
                     kind,
                     if failure {
-                        Err("La consulta DNS no pudo completarse".into())
+                        Err(
+                            "La consulta DNS no pudo completarse; no equivale a registro ausente."
+                                .into(),
+                        )
                     } else {
                         Ok(if kind == RecordType::A {
                             addresses.iter().map(|s| s.to_string()).collect()

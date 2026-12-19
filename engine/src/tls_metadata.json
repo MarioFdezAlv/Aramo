@@ -1,0 +1,236 @@
+{
+  "valid_certificate": {
+    "id": "tls.certificate",
+    "name": "Certificado, confianza y dominio",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "La biblioteca TLS verificó la cadena contra el almacén de confianza y la coincidencia del nombre. No se comprueba revocación OCSP/CRL.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén la renovación automática y la cadena completa.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 3
+  },
+  "valid_expiry": {
+    "id": "tls.expiry",
+    "name": "Caducidad del certificado",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "El certificado está dentro de su periodo de validez.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Renueva antes de la fecha indicada y revisa la automatización.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 2
+  },
+  "valid_version_1_2": {
+    "id": "tls.version.1.2",
+    "name": "TLS 1.2",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "valid_version_1_3": {
+    "id": "tls.version.1.3",
+    "name": "TLS 1.3",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "valid_legacy": {
+    "id": "tls.legacy",
+    "name": "TLS 1.0 y 1.1",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "No se puede afirmar que el servidor los tenga deshabilitados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Confirma en tu servidor que TLS 1.0/1.1 están desactivados.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "expiring_certificate": {
+    "id": "tls.certificate",
+    "name": "Certificado, confianza y dominio",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "La biblioteca TLS verificó la cadena contra el almacén de confianza y la coincidencia del nombre. No se comprueba revocación OCSP/CRL.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén la renovación automática y la cadena completa.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 3
+  },
+  "expiring_expiry": {
+    "id": "tls.expiry",
+    "name": "Caducidad del certificado",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "El certificado está dentro de su periodo de validez.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Renueva antes de la fecha indicada y revisa la automatización.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 2
+  },
+  "expiring_version_1_2": {
+    "id": "tls.version.1.2",
+    "name": "TLS 1.2",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "expiring_version_1_3": {
+    "id": "tls.version.1.3",
+    "name": "TLS 1.3",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "expiring_legacy": {
+    "id": "tls.legacy",
+    "name": "TLS 1.0 y 1.1",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "No se puede afirmar que el servidor los tenga deshabilitados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Confirma en tu servidor que TLS 1.0/1.1 están desactivados.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "untrusted_certificate": {
+    "id": "tls.certificate",
+    "name": "Certificado, confianza y dominio",
+    "category": "tls",
+    "severity": "alta",
+    "explanation": "Puede deberse a caducidad, nombre incorrecto o cadena no confiable. No se desactiva la validación para obtener más datos.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Revisa el certificado, el nombre del dominio y la cadena intermedia.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 3
+  },
+  "untrusted_version_1_2": {
+    "id": "tls.version.1.2",
+    "name": "TLS 1.2",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "untrusted_version_1_3": {
+    "id": "tls.version.1.3",
+    "name": "TLS 1.3",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "untrusted_legacy": {
+    "id": "tls.legacy",
+    "name": "TLS 1.0 y 1.1",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "No se puede afirmar que el servidor los tenga deshabilitados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Confirma en tu servidor que TLS 1.0/1.1 están desactivados.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "network_unknown_certificate": {
+    "id": "tls.certificate",
+    "name": "Certificado TLS",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Un fallo de red no demuestra que el sitio carezca de certificado.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Comprueba la disponibilidad de HTTPS y vuelve a intentarlo.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 3
+  },
+  "network_unknown_version_1_2": {
+    "id": "tls.version.1.2",
+    "name": "TLS 1.2",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "network_unknown_version_1_3": {
+    "id": "tls.version.1.3",
+    "name": "TLS 1.3",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "Se realiza una conexión ordinaria por versión, sin enumeración masiva de cifrados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Mantén TLS 1.2/1.3 según la compatibilidad necesaria.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  },
+  "network_unknown_legacy": {
+    "id": "tls.legacy",
+    "name": "TLS 1.0 y 1.1",
+    "category": "tls",
+    "severity": "informativa",
+    "explanation": "No se puede afirmar que el servidor los tenga deshabilitados.",
+    "consequences": "Los errores TLS pueden impedir el acceso seguro o dejar sin autenticar al servidor.",
+    "recommendation": "Confirma en tu servidor que TLS 1.0/1.1 están desactivados.",
+    "docs": [
+      "https://docs.python.org/3/library/ssl.html"
+    ],
+    "weight": 1
+  }
+}

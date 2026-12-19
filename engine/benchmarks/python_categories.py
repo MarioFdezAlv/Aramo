@@ -19,7 +19,7 @@ class Records:
 
     def records(self, host, kind):
         if self.failure:
-            raise ScanError('La consulta DNS no pudo completarse')
+            raise ScanError('La consulta DNS no pudo completarse; no equivale a registro ausente.')
         return self.values.get((host, kind), [])
 
     def addresses(self, host):

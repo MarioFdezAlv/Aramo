@@ -1,0 +1,106 @@
+{
+  "absent_spf": {
+    "id": "email.spf",
+    "name": "SPF",
+    "category": "email",
+    "severity": "media",
+    "explanation": "No se publica una política SPF.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Publica un único SPF que incluya solo a tus emisores autorizados.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "multiple_spf": {
+    "id": "email.spf",
+    "name": "SPF",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Múltiples registros SPF producen permerror.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Combina los emisores en un único registro SPF.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "strict_spf": {
+    "id": "email.spf",
+    "name": "Política SPF",
+    "category": "email",
+    "severity": "media",
+    "explanation": "La política supera el análisis estático básico.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Verifica tus emisores antes de endurecer all; prueba envíos reales.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "strict_lookups": {
+    "id": "email.spf.lookups",
+    "name": "Límite de consultas SPF",
+    "category": "email",
+    "severity": "media",
+    "explanation": "El límite es de 10 términos evaluados. El recorrido estático no sustituye una evaluación por mensaje.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Reduce includes innecesarios y valida con IP, MAIL FROM y HELO de tus emisores.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "warning_spf": {
+    "id": "email.spf",
+    "name": "Política SPF",
+    "category": "email",
+    "severity": "media",
+    "explanation": "Softfail (~all): política transitoria, no rechazo estricto.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Verifica tus emisores antes de endurecer all; prueba envíos reales.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "warning_lookups": {
+    "id": "email.spf.lookups",
+    "name": "Límite de consultas SPF",
+    "category": "email",
+    "severity": "media",
+    "explanation": "El límite es de 10 términos evaluados. El recorrido estático no sustituye una evaluación por mensaje.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Reduce includes innecesarios y valida con IP, MAIL FROM y HELO de tus emisores.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "error_spf": {
+    "id": "email.spf",
+    "name": "SPF",
+    "category": "email",
+    "severity": "media",
+    "explanation": "El análisis estático detectó una configuración problemática.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Corrige la sintaxis, ciclos o límites indicados antes de publicar.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  },
+  "unknown_spf": {
+    "id": "email.spf",
+    "name": "SPF",
+    "category": "email",
+    "severity": "informativa",
+    "explanation": "Comprobación inconclusa.",
+    "consequences": "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.",
+    "recommendation": "Repite la consulta; un fallo de red no demuestra ausencia de configuración.",
+    "docs": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "weight": 3
+  }
+}

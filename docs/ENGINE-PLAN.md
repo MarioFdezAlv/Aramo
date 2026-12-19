@@ -214,3 +214,26 @@ email category. SPF IDNA, Unicode numeric prefixes, dotted IPv4 netmasks and exa
 query-count behavior differ or lack parity coverage. The cache reduces repeated
 lookups relative to Python; outage/rate-budget behavior must be assessed before
 migration. TLS category, private RPC and all end-to-end gates remain unfinished.
+
+## Email and TLS category checkpoint (2026-12-19)
+
+Native `email_category::scan` composes SPF findings, DMARC, DKIM, MX and
+MTA-STS/TLS-RPT in the existing RPC selector scope (`spf`/`dmarc`/`dkim` or full
+email) under one shared DNS resolver budget. Complete findings match all four
+offline email goldens, and live comparisons matched Python on example.com,
+cloudflare.com, github.com and google.com (7/7 findings per domain) after aligning
+MTA-STS missing-address errors.
+
+Native `tls_category::scan` performs verified Rustls handshakes to validated public
+IPv4 addresses, parses issuer/expiry with x509-parser, probes TLS 1.2 and 1.3,
+and emits legacy-unknown findings. Local CA fixtures test chain, SNI, wrong name,
+expiry and untrusted certificates. All four TLS goldens match; live comparisons
+matched Python exactly for cloudflare.com, github.com, google.com and example.com,
+including issuer formatting and connection failures. 62 Rust tests pass; strict
+clippy is clean.
+
+Progress, not completion: still no private RPC binary, service image wiring or
+Django opt-in adapter; HTTP live error/redirect corner cases, DNS budget/outage
+wording and timeout semantics need parity review; production remains untouched.
+Historical benchmarks predate these additions and do not establish full-scanner
+performance. No new measurement claim is made yet.

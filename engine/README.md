@@ -1,14 +1,19 @@
 # Aramo Engine — experimental foundation
 
-Experimental HTTP/HTTPS transport library; not a complete scanner. Not connected to Django, PostgreSQL, or the active Compose stack.
+Experimental native scanner library and manual probes; not yet connected to Django, PostgreSQL, or the active Compose stack. HTTP, DNS, email and TLS findings are implemented natively, with incomplete parity/migration gates.
 The executable still runs a **synthetic scheduler benchmark**, never network checks.
-The library exposes `transport::check` for public HTTP/HTTPS targets and experimental
-`transport::check_headers` for native header findings over that same bounded transport.
-The latter returns no header findings when the final URL uses HTTP. Transport failures
-remain errors, not successful findings. Experimental `http_category::scan` adds
-availability, redirect and unknown findings under one shared 35-second budget.
-It accepts ASCII domain labels only; caller-side IDNA normalization and full live
-cross-runtime parity are still pending. No production RPC or deployment uses it.
+The library exposes `transport::check` for public HTTP/HTTPS targets and
+`transport::check_headers` for native header findings over the same bounded
+transport. `http_category::scan`, `dns_category::scan`, `email_category::scan`
+and `tls_category::scan` compose native findings under bounded DNS/TLS clients.
+`email_probe` and `tls_probe` are manual diagnostics, not services. No production
+RPC or deployment uses them. IDNA, DNS outage/budget behavior and some live HTTP
+corner cases still need parity review.
+
+TLS uses rustls with webpki-roots, pinned validated public IPv4 addresses, SNI and
+hostname verification; x509-parser extracts issuer/expiry for findings. Local
+rcgen CA fixtures test trust, wrong hostname, expiry and untrusted chains. No
+SMTP connection, report delivery or mail signing is performed.
 No customer agent, monitoring subscriptions, notifications, or migrations are included.
 
 ## Implemented

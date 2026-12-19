@@ -253,7 +253,14 @@ pub async fn analyze_live(
     domain: &str,
     resolver: &mut crate::dns_transport::Resolver,
 ) -> Result<Analysis, Error> {
-    let mut cache = Cache::new();
+    analyze_live_with(domain, Cache::new(), resolver).await
+}
+
+pub async fn analyze_live_with(
+    domain: &str,
+    mut cache: Cache,
+    resolver: &mut crate::dns_transport::Resolver,
+) -> Result<Analysis, Error> {
     for _ in 0..60 {
         match analyze(domain, &cache) {
             Err(Error::NeedDns(name)) => {

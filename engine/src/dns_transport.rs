@@ -147,6 +147,10 @@ fn parse(query: &Message, bytes: &[u8]) -> Result<Answer, Error> {
 }
 
 impl Resolver {
+    pub(crate) fn remaining(&self) -> Duration {
+        Duration::from_secs(35).saturating_sub(self.started.elapsed())
+    }
+
     pub fn new() -> Result<Self, Error> {
         Ok(Self {
             client: reqwest::Client::builder()

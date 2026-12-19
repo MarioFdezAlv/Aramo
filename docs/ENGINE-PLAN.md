@@ -175,3 +175,16 @@ The rules are not yet connected to a live MTA-STS body fetch: that requires a
 bounded, nonserialized body path through the existing pinned transport. Unicode
 max_age digits and exotic line separators still need parity review. SPF, DKIM,
 TLS category and private service integration remain pending; production unchanged.
+
+`mail_transport::scan` now connects DNS records to the existing pinned HTTP client
+and bounded policy body. The caller's resolver lifetime supplies the remaining
+35-second deadline; malformed/absent STS records do not trigger a policy fetch.
+Bodies are capped at 64 KiB, omitted from serialized observations and redacted in
+Debug output. The cap test verifies the actual retained buffer, not only its count.
+No report URL or SMTP destination is contacted. 50 Rust tests and strict clippy pass.
+
+Intentional stricter behavior requiring migration review: truncated policy bodies
+and a final HTTP downgrade yield unknown, whereas the old Python syntax check can
+accept a valid-looking truncated prefix or downgraded response. Full live adapter
+coverage and equivalent error semantics remain pending. Added body retention changes
+resource usage: prior transport-only benchmark results remain historical, not current.

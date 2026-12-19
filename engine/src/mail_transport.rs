@@ -138,6 +138,72 @@ pub fn assess(sts: &[String], rpt: &[String], policy: Result<(u16, &str), &str>)
     findings
 }
 
+/// Live lookup/fetch adapter; no connection to SMTP or report destinations.
+/// Body evidence is never returned; incomplete or downgraded policies are unknown.
+pub async fn scan(domain: &str, resolver: &mut crate::dns_transport::Resolver) -> Vec<Finding> {
+    use hickory_proto::rr::RecordType;
+    let lookup = async {
+        let sts = resolver
+            .records(&format!("_mta-sts.{domain}"), RecordType::TXT)
+            .await?;
+        let rpt = resolver
+            .records(&format!("_smtp._tls.{domain}"), RecordType::TXT)
+            .await?;
+        Ok::<_, crate::dns_transport::Error>((sts.records, rpt.records))
+    }
+    .await;
+    let (sts, rpt) = match lookup {
+        Ok(records) => records,
+        Err(_) => return vec![Finding {
+            id: "email.transport".into(), name: "TRANSPORT".into(), category: "email".into(),
+            status: Status::Unknown, severity: "informativa".into(),
+            evidence: "La consulta DNS no pudo completarse; no equivale a registro ausente.".into(),
+            explanation: "Comprobación inconclusa.".into(),
+            consequences: "Una configuración incorrecta puede facilitar suplantaciones o afectar a la entrega del correo.".into(),
+            recommendation: "Repite la consulta; un fallo de red no demuestra ausencia de configuración.".into(),
+            docs: vec!["https://www.rfc-editor.org/rfc/rfc7208".into()], weight: 3,
+        }],
+    };
+    let selected: Vec<_> = sts.iter().filter(|v| v.starts_with("v=STSv1")).collect();
+    let fetch = selected.len() == 1
+        && tags(selected[0]).is_ok_and(|data| {
+            data.get("v") == Some(&"STSv1") && STS_ID.is_match(data.get("id").unwrap_or(&""))
+        });
+    if !fetch {
+        return assess(&sts, &rpt, Err("Política no solicitada."));
+    }
+    let remaining = resolver.remaining();
+    if remaining.is_zero() {
+        return assess(&sts, &rpt, Err("Tiempo máximo de comprobación agotado."));
+    }
+    let page = crate::transport::check(
+        &format!("https://mta-sts.{domain}/.well-known/mta-sts.txt"),
+        remaining,
+    )
+    .await;
+    match page {
+        Ok(page) if page.truncated => assess(
+            &sts,
+            &rpt,
+            Err("Política HTTPS incompleta: respuesta truncada."),
+        ),
+        Ok(page) if !page.final_url.starts_with("https://") => {
+            assess(&sts, &rpt, Err("La política debe recuperarse por HTTPS."))
+        }
+        Ok(page) => {
+            let text = String::from_utf8_lossy(page.body.bytes());
+            assess(&sts, &rpt, Ok((page.status, &text)))
+        }
+        Err(crate::transport::Error::Timeout) => {
+            assess(&sts, &rpt, Err("Tiempo máximo de comprobación agotado."))
+        }
+        Err(_) => assess(
+            &sts,
+            &rpt,
+            Err("Petición HTTP fallida o certificado no verificable."),
+        ),
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;

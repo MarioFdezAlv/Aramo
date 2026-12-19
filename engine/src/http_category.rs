@@ -168,6 +168,7 @@ mod tests {
                 redirects: usize::from(initial != destination),
                 body_bytes: 0,
                 truncated: false,
+                body: crate::transport::Body::default(),
                 header_findings: crate::http_findings::assess_headers(&headers, code),
                 final_url: destination.into(),
                 chain: if initial == destination {

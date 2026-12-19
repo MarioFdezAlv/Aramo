@@ -20,6 +20,18 @@ pub enum Error {
     Headers,
     Redirects,
 }
+#[derive(Default)]
+pub(crate) struct Body(Vec<u8>);
+impl std::fmt::Debug for Body {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("<bounded body redacted>")
+    }
+}
+impl Body {
+    pub(crate) fn bytes(&self) -> &[u8] {
+        &self.0
+    }
+}
 #[derive(Debug, Serialize)]
 pub struct Observation {
     pub schema_version: u8,
@@ -28,6 +40,8 @@ pub struct Observation {
     pub redirects: usize,
     pub body_bytes: usize,
     pub truncated: bool,
+    #[serde(skip)]
+    pub(crate) body: Body,
     #[serde(skip)]
     pub(crate) header_findings: Vec<crate::findings::Finding>,
     #[serde(skip)]
@@ -116,6 +130,7 @@ fn validate_addresses(addresses: &[SocketAddr]) -> Result<SocketAddr, Error> {
 
 #[derive(Debug)]
 struct Response {
+    body: Body,
     header_findings: Vec<crate::findings::Finding>,
     status: u16,
     location: Option<String>,
@@ -198,6 +213,7 @@ async fn request(url: &Url, address: SocketAddr, client: Client) -> Result<Respo
         .map_err(|_| Error::InvalidTarget)?;
     if matches!(status, 301 | 302 | 303 | 307 | 308) {
         return Ok(Response {
+            body: Body::default(),
             header_findings: Vec::new(),
             status,
             location,
@@ -206,9 +222,12 @@ async fn request(url: &Url, address: SocketAddr, client: Client) -> Result<Respo
         });
     }
     let mut bytes = 0;
+    let mut body = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(|_| Error::Network)? {
         if chunk.len() > MAX_BODY - bytes {
+            body.extend_from_slice(&chunk[..MAX_BODY - bytes]);
             return Ok(Response {
+                body: Body(body),
                 header_findings,
                 status,
                 location,
@@ -217,8 +236,10 @@ async fn request(url: &Url, address: SocketAddr, client: Client) -> Result<Respo
             });
         }
         bytes += chunk.len();
+        body.extend_from_slice(&chunk);
     }
     Ok(Response {
+        body: Body(body),
         header_findings,
         status,
         location,
@@ -276,6 +297,7 @@ where
             redirects,
             body_bytes: response.bytes,
             truncated: response.truncated,
+            body: response.body,
             header_findings: if url.scheme() == "https" {
                 response.header_findings
             } else {
@@ -396,6 +418,9 @@ mod tests {
         assert_eq!(result.status, 200);
         assert_eq!(result.bytes, MAX_BODY);
         assert!(result.truncated);
+        assert_eq!(result.body.bytes().len(), MAX_BODY);
+        assert!(result.body.bytes().iter().all(|b| *b == b'x'));
+        assert!(!format!("{:?}", result.body).contains("xxx"));
         task.await.unwrap();
     }
     #[tokio::test]
@@ -431,6 +456,7 @@ mod tests {
                     let header_findings = findings.clone();
                     async move {
                         Ok(Response {
+                            body: Body::default(),
                             header_findings,
                             status: 200,
                             location: None,
@@ -693,6 +719,7 @@ mod tests {
 
     fn redirect(location: &str) -> Response {
         Response {
+            body: Body::default(),
             header_findings: Vec::new(),
             status: 302,
             location: Some(location.to_owned()),
@@ -755,6 +782,7 @@ mod tests {
                         redirect("https://second.example/")
                     } else {
                         Response {
+                            body: Body::default(),
                             header_findings: Vec::new(),
                             status: 200,
                             location: None,
@@ -790,6 +818,7 @@ mod tests {
             |_: Url| async { Ok(vec!["93.184.216.34:443".parse().unwrap()]) },
             |_: Url, _: SocketAddr| async {
                 Ok(Response {
+                    body: Body::default(),
                     header_findings: Vec::new(),
                     status: 302,
                     location: None,

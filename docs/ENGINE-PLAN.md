@@ -163,3 +163,15 @@ five destinations. This test is part of CI. Rust: 48 passing tests, clippy clean
 As with DNS, the conservative address policy and DoH behavior still need live
 cross-runtime verification; this checkpoint is not a production migration. SPF,
 DKIM, MTA-STS/TLS-RPT, TLS findings, private RPC and end-to-end gates remain pending.
+
+Native pure MTA-STS/TLS-RPT assessment now matches complete Python findings across
+203 controlled ASCII-policy cases (missing/duplicate records, tags, modes, HTTPS
+status, missing MX, duplicate mode and fetch failures). This includes the existing
+product's deliberately limited syntax checks, not SMTP enforcement or MX-policy
+matching. Report addresses are never contacted. CI runs the differential corpus.
+Rust total: 50 tests pass, strict clippy clean.
+
+The rules are not yet connected to a live MTA-STS body fetch: that requires a
+bounded, nonserialized body path through the existing pinned transport. Unicode
+max_age digits and exotic line separators still need parity review. SPF, DKIM,
+TLS category and private service integration remain pending; production unchanged.

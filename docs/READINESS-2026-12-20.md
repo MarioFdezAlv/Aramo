@@ -56,3 +56,17 @@ renovar progreso; una cola vacía sigue saludable. Healthcheck no equivale a ale
 externa ni reinicio automático: Docker restart:unless-stopped solo reinicia procesos
 que salen, no contenedores meramente unhealthy. Quedan alertas y recuperación guiada.
 La señal no certifica el estado funcional del scanner ni la antigüedad de cada trabajo.
+
+## R07 — revisión visual/accesibilidad inicial (2026-12-20)
+
+Navegador Chromium real contra la instancia local Tailscale. Portada, informe simulado
+con estados Correcto/Advertencia y selector de idioma sin resultados: sin elementos de
+texto por debajo de los umbrales WCAG AA 4.5:1 (3:1 para texto grande) en la comprobación
+dirigida de contraste calculado; controles del formulario con nombre accesible. No se
+modificaron estilos: no había fallo demostrado que justificara un rediseño.
+
+Alcance limitado: sonda propia sin motor de accesibilidad completo, sin lector de
+pantalla, zoom 200/400%, alto contraste forzado, todas las traducciones ni todos los
+estados. No equivale a certificación WCAG. `check --deploy` local devuelve W004/W008/
+W012/W016 por HTTP local deliberado; producción activa cookies Secure, redirección y
+HSTS. No se aplicaron esas opciones al entorno local.

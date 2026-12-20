@@ -28,7 +28,8 @@ Agent y monitorización recurrente de clientes siguen fuera del alcance.
    benchmarks históricos de transporte a rendimiento actual.
 4. Ampliar paridad y pruebas adversariales del RPC, DNS, IPv6/IDNA y límites del parser;
    conservar diferencias conservadoras documentadas, no relajar SSRF para pasar tests.
-5. Revisar accesibilidad, traducciones y comportamiento visual con navegador real.
+5. Completar accesibilidad con lector de pantalla, zoom/alto contraste, traducciones
+   y estados no cubiertos por la sonda inicial; no tratarla como certificación WCAG.
 
 ## Decisiones/datos del titular antes de Internet
 

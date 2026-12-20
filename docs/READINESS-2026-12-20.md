@@ -70,3 +70,16 @@ pantalla, zoom 200/400%, alto contraste forzado, todas las traducciones ni todos
 estados. No equivale a certificación WCAG. `check --deploy` local devuelve W004/W008/
 W012/W016 por HTTP local deliberado; producción activa cookies Secure, redirección y
 HSTS. No se aplicaron esas opciones al entorno local.
+
+## R08 — límites RPC y salud del scanner
+
+La revisión del parser encontró que la última lectura podía superar MAX_HEADER_BYTES
+antes de comprobar el terminador. Ahora cada lectura está acotada al restante y se
+rechaza cualquier cabecera cuyo terminador exceda el límite; solo se aceptan HTTP/1.0
+y HTTP/1.1 exactos. Regression test con cabecera sobredimensionada y versión inválida.
+
+El healthcheck anterior solo hacía connect(): consumía un permit durante el timeout de
+lectura sin probar HTTP. Ahora envía GET /scan sin credenciales, exige respuesta 403 y
+cierra; prueba repetida >MAX_CONCURRENCY seguida de RPC para demostrar que no retiene
+huecos. Compose usa `/app/aramo-scanner --healthcheck`. No se relaja autenticación de
+POST /scan ni se modifica firewall/UID. Rust: 67 passed, 1 ignored; Clippy estricto.

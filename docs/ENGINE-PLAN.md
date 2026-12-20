@@ -28,12 +28,13 @@ requests. No recurring customer monitoring or tenant data model exists.
 - [x] Local Compose scanner process replaced and verified from the real worker container.
 - [ ] Recurring authorized-target monitoring, incident lifecycle and tenant isolation:
       explicitly out of scope for this single-scan migration.
+- [x] RPC header bounds and HTTP-responsive healthcheck regression tests (2026-12-20).
 - [ ] Independent full-scanner load/resource benchmark. Historical transport-only
       numbers below are not a migration performance promise.
 
 ## Verification (2026-12-19)
 
-- Rust: 66 tests passed, 1 ignored manual benchmark; rustfmt and strict clippy clean.
+- Rust: 67 tests passed, 1 ignored manual benchmark; rustfmt and strict clippy clean.
 - Python: 192 passed, 4 skipped locally (3 PostgreSQL-only + 1 opt-in live); with
   ephemeral PostgreSQL the optional live test still requires explicit configuration. Full CI previously green with native engine jobs.
 - Differential corpora: complete finding equality for 19 frozen scenarios, 768 HTTP

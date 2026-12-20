@@ -95,7 +95,7 @@ services:
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
-    # Bootstrap only: entrypoint removes all capabilities before running Python.
+    # Bootstrap only: entrypoint removes all capabilities before running Rust.
     cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP]
     security_opt: [no-new-privileges:true]
     sysctls:
@@ -105,7 +105,7 @@ services:
     mem_limit: 256m
     cpus: 1.0
     healthcheck:
-      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',9000),2).close()"]
+      test: [CMD, /app/aramo-scanner, --healthcheck]
       interval: 15s
       timeout: 3s
       retries: 5

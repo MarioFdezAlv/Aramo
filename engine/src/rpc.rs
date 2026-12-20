@@ -4,7 +4,7 @@ use crate::{
     tls_category,
 };
 use serde::Deserialize;
-use std::{io, sync::Arc, time::Duration};
+use std::{io, net::SocketAddr, sync::Arc, time::Duration};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
@@ -130,13 +130,18 @@ async fn read_request(stream: &mut TcpStream, token: &str) -> Result<WireRequest
     let mut buffer = Vec::with_capacity(1024);
     let end = loop {
         if let Some(position) = buffer.windows(4).position(|window| window == b"\r\n\r\n") {
+            if position + 4 > MAX_HEADER_BYTES {
+                return Err(400);
+            }
             break position;
         }
         if buffer.len() >= MAX_HEADER_BYTES {
             return Err(400);
         }
         let mut chunk = [0_u8; 1024];
-        let read = timeout_at(deadline, stream.read(&mut chunk))
+        // Do not let the final read carry the header beyond its advertised bound.
+        let read_limit = chunk.len().min(MAX_HEADER_BYTES - buffer.len());
+        let read = timeout_at(deadline, stream.read(&mut chunk[..read_limit]))
             .await
             .map_err(|_| 400_u16)?
             .map_err(|_| 400_u16)?;
@@ -151,7 +156,7 @@ async fn read_request(stream: &mut TcpStream, token: &str) -> Result<WireRequest
     let method = request_line.next().unwrap_or("");
     let path = request_line.next().unwrap_or("");
     let version = request_line.next().unwrap_or("");
-    if !version.starts_with("HTTP/1.") || request_line.next().is_some() {
+    if !matches!(version, "HTTP/1.0" | "HTTP/1.1") || request_line.next().is_some() {
         return Err(400);
     }
     if method != "POST" || path != "/scan" {
@@ -328,20 +333,34 @@ pub async fn serve(listener: TcpListener, token: String) -> io::Result<()> {
     }
 }
 
-pub async fn healthcheck() -> bool {
-    timeout(
-        Duration::from_secs(2),
-        TcpStream::connect(("127.0.0.1", 9000)),
-    )
+async fn healthcheck_at(address: SocketAddr) -> bool {
+    timeout(Duration::from_secs(2), async {
+        let mut stream = TcpStream::connect(address).await.ok()?;
+        // An unauthenticated wrong-method request proves HTTP progress and releases
+        // its concurrency permit immediately; a bare TCP connect would hold one
+        // until the request timeout without exercising the service.
+        stream
+            .write_all(b"GET /scan HTTP/1.0\r\nHost: localhost\r\n\r\n")
+            .await
+            .ok()?;
+        let mut response = [0_u8; 64];
+        let read = stream.read(&mut response).await.ok()?;
+        Some(response[..read].starts_with(b"HTTP/1.1 403"))
+    })
     .await
-    .is_ok_and(|result| result.is_ok())
+    .ok()
+    .flatten()
+    .unwrap_or(false)
+}
+
+pub async fn healthcheck() -> bool {
+    healthcheck_at(SocketAddr::from(([127, 0, 0, 1], 9000))).await
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::findings::Status;
-    use std::net::SocketAddr;
 
     #[test]
     fn domain_validation_matches_python_network_rules() {
@@ -415,6 +434,38 @@ mod tests {
         let body = r#"{"domain":"example.com","category":"unknown"}"#;
         let unknown = exchange(address, &format!("POST /scan HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer fixture-token\r\nContent-Length: {}\r\n\r\n{}", body.len(), body)).await;
         assert!(unknown.starts_with("HTTP/1.1 400"));
+        let oversized = format!(
+            "POST /scan HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer fixture-token\r\nX-Fill: {}\r\nContent-Length: 2\r\n\r\n{{}}",
+            "a".repeat(MAX_HEADER_BYTES)
+        );
+        assert!(
+            exchange(address, &oversized)
+                .await
+                .starts_with("HTTP/1.1 400")
+        );
+        let invalid_version = "POST /scan HTTP/1.invalid\r\nAuthorization: Bearer fixture-token\r\nContent-Length: 2\r\n\r\n{}";
+        assert!(
+            exchange(address, invalid_version)
+                .await
+                .starts_with("HTTP/1.1 400")
+        );
         task.abort();
+    }
+
+    #[tokio::test]
+    async fn healthcheck_proves_http_progress_without_holding_permits() {
+        let (address, task) = start_test_server().await;
+        for _ in 0..(MAX_CONCURRENCY * 2) {
+            assert!(healthcheck_at(address).await);
+        }
+        let unauthorized = exchange(
+            address,
+            "POST /scan HTTP/1.1\r\nAuthorization: Bearer wrong\r\nContent-Length: 2\r\n\r\n{}",
+        )
+        .await;
+        assert!(unauthorized.starts_with("HTTP/1.1 403"));
+        task.abort();
+        let _ = task.await;
+        assert!(!healthcheck_at(address).await);
     }
 }

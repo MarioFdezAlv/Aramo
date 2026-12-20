@@ -83,3 +83,15 @@ lectura sin probar HTTP. Ahora envía GET /scan sin credenciales, exige respuest
 cierra; prueba repetida >MAX_CONCURRENCY seguida de RPC para demostrar que no retiene
 huecos. Compose usa `/app/aramo-scanner --healthcheck`. No se relaja autenticación de
 POST /scan ni se modifica firewall/UID. Rust: 67 passed, 1 ignored; Clippy estricto.
+
+## R09 — contexto de construcción y despliegue RPC
+
+CI run 50605897717 verde para ae37f2a. Scanner local reconstruido y Healthy; las siete
+categorías respondieron 200 desde worker real tras el cambio. El healthcheck HTTP nativo
+funciona en Compose.
+
+Los artefactos Rust locales ocupaban 5,2 GiB en engine/target (ignorados por Git, no
+borrados). .dockerignore no excluía target/, backups/, output/ ni resultados de
+Playwright: se añaden para evitar enviar copias locales o artefactos innecesarios al
+daemon. No se copian al imagen; es higiene de contexto, no una corrección de exposición
+publicada. No se afirma una medición de mejora sin comparar transferencia equivalente.

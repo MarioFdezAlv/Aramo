@@ -1,0 +1,44 @@
+# Revisión inicial de preparación — 2026-12-20
+
+## Alcance y método
+
+Revisión inicial, no auditoría exhaustiva ni certificación de producción. Skills:
+prod-readiness-auth-audit y guías de seguridad Django/React; reglas PostgreSQL para
+restauración aislada. Lectura de configuración/código, búsqueda de bypasses y stubs
+en fuentes versionadas, inspección de estado local y ensayo de backup/restauración.
+No se han leído valores de secretos ni inspeccionado contenido personal de tablas.
+
+## Hallazgos / acciones
+
+- R01 — deuda operativa, corregida: docs/LAUNCH.md describía Docker como inaccesible,
+  scanner anterior y tarifas. Conservado el documento antiguo y publicada checklist
+  actual coherente con INTEREST-PHASE.md. No se han cambiado servicios comerciales.
+- R02 — recuperación local, verificada: infrastructure/backup.py generó archivo 0600
+  y restauró en contenedor PostgreSQL sin red, con comprobación de django_migrations.
+  Esto verifica restaurabilidad del dump, no integridad semántica de cada registro
+  ni recuperación completa del servidor. Archivo privado conservado fuera de Git.
+- R03 — disponibilidad, pendiente: docker-compose.yml / servicio worker carece de
+  healthcheck; `running` no prueba que atienda cola. Próximo trabajo: señal de vida y
+  pruebas de fallo, sin mostrar dominios ni solicitudes en métricas públicas.
+- R04 — privacidad operativa, pendiente: retención automática solo en el perfil público
+  (infrastructure/compose.production.yml). El entorno local no promete purga automática.
+  No se han borrado datos; requiere revisar y confirmar política antes de activarla.
+- R05 — publicación, bloqueada por datos del titular: PUBLIC_SITE_FILE no está definido
+  en API local; dominio/HTTPS/legal y destino offsite no verificados. Credencial de correo
+  ausente es intencional: CONTACT_ENABLED=0 y envío de correo fuera de alcance.
+- R06 — rendimiento/paridad, pendiente: ENGINE-PLAN.md reconoce falta de benchmark
+  completo y límites de IPv6/IDNA/comportamiento entre resolutores. No se afirma mejora
+  de rendimiento ni equivalencia exhaustiva por haber migrado el binario.
+
+## Autenticación/configuración: observaciones limitadas
+
+No coincidencias en la búsqueda dirigida de mock_, test_token, bypass, skip.*verify,
+TODO/FIXME/NotImplementedError sobre fuentes propias versionadas seleccionadas.
+Esto no demuestra ausencia universal de bypasses. RPC exige Bearer; settings activa
+middleware de autenticación/CSRF y DEBUG=False. production_security rechaza settings
+ de test, claves de ejemplo, hosts incoherentes y ausencia de HTTPS/contenido público.
+Se verificó presencia/ausencia de variables, nunca sus valores secretos.
+
+El entorno inspeccionado es local (ARAMO_ENV y HTTPS ausentes), no un despliegue público
+mal configurado. No aplicar cookies Secure/HSTS a su acceso HTTP local ni abrir puertos
+para aparentar preparación. Auditoría frontend completa y pruebas visuales pendientes.

@@ -8,12 +8,13 @@ from django.db import connection
 from django.utils import timezone
 
 from audits.models import Audit
+from audits.worker_health import beat
 from monitoring.service import record
 from scanners.core import score
 from scanners.engine import TOOLS
 
 
-def execute(audit):
+def execute(audit, on_progress=None):
     audit.state, audit.started_at = 'running', timezone.now()
     audit.save(update_fields=['state', 'started_at'])
     try:
@@ -31,6 +32,8 @@ def execute(audit):
                 findings.extend(items)
                 audit.findings, audit.progress = findings, round(100 * (index + 1) / len(groups))
                 audit.save(update_fields=['findings', 'progress'])
+                if on_progress is not None:
+                    on_progress()
         audit.score, audit.state = score(findings), 'completed'
         for finding in findings:
             if finding['status'] in {'Recomendación', 'Advertencia', 'Error'}:
@@ -71,8 +74,10 @@ class Command(BaseCommand):
                     record('failed.' + audit.tool)
                 audit = Audit.objects.filter(state='queued').order_by('created_at').first()
                 if audit:
-                    execute(audit)
+                    beat('scanning')
+                    execute(audit, on_progress=lambda: beat('scanning'))
                 else:
+                    beat('idle')
                     time.sleep(1)
         finally:
             with connection.cursor() as cursor:

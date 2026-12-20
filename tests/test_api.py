@@ -86,7 +86,9 @@ def test_worker_to_pdf_flow_with_simulated_scanner(client, monkeypatch):
     result = post(client, '/api/audits/', {'domain': 'example.com', 'tool': 'dns'}).json()
     audit = Audit.objects.get(id=result['id'])
     assert client.get(f'/api/audits/{audit.id}/pdf/').status_code == 409
-    execute(audit)
+    progressed = []
+    execute(audit, on_progress=lambda: progressed.append(Audit.objects.get(pk=audit.pk).progress))
+    assert progressed == [100]
     detail = client.get(f'/api/audits/{audit.id}/').json()
     assert detail['state'] == 'completed'
     assert detail['progress'] == 100
@@ -103,7 +105,9 @@ def test_worker_failure_is_recorded(client, monkeypatch):
         raise httpx.ConnectError('private internal connection detail')
     monkeypatch.setattr('httpx.Client.post', fail)
     audit = Audit.objects.create(domain='example.com')
-    execute(audit)
+    progressed = Mock()
+    execute(audit, on_progress=progressed)
+    progressed.assert_not_called()
     audit.refresh_from_db()
     assert audit.state == 'failed'
     assert 'private' not in audit.error

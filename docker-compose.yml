@@ -69,6 +69,12 @@ services:
     <<: *backend
     restart: unless-stopped
     command: [python, manage.py, runworker]
+    healthcheck:
+      test: [CMD, python, -m, audits.worker_health]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
     environment:
       <<: *backend-env
       SCANNER_URL: http://scanner:9000/scan

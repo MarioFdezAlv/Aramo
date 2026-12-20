@@ -42,3 +42,17 @@ Se verificó presencia/ausencia de variables, nunca sus valores secretos.
 El entorno inspeccionado es local (ARAMO_ENV y HTTPS ausentes), no un despliegue público
 mal configurado. No aplicar cookies Secure/HSTS a su acceso HTTP local ni abrir puertos
 para aparentar preparación. Auditoría frontend completa y pruebas visuales pendientes.
+
+## R03 — señal de progreso implementada
+
+Worker publica un heartbeat privado (0600, sustitución atómica) tras consultar la
+cola y después de persistir cada categoría. No utiliza hilo/temporizador independiente.
+El healthcheck comprueba PID vivo, fase y edad monotónica inferior a 90 segundos;
+señal ausente, caducada, inválida o reloj incoherente falla cerrado. No incluye IDs,
+dominios ni datos de usuarios. Intervalo Compose 15s, tres fallos antes de unhealthy.
+
+No cambia el advisory lock ni la concurrencia. Una categoría bloqueada deja de
+renovar progreso; una cola vacía sigue saludable. Healthcheck no equivale a alerta
+externa ni reinicio automático: Docker restart:unless-stopped solo reinicia procesos
+que salen, no contenedores meramente unhealthy. Quedan alertas y recuperación guiada.
+La señal no certifica el estado funcional del scanner ni la antigüedad de cada trabajo.

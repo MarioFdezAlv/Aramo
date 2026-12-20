@@ -1,5 +1,12 @@
 # Changelog
 
+## Sin publicar
+
+- Healthcheck privado del worker basado en progreso persistido y detección de señal caducada.
+- RPC Rust: lecturas de cabecera estrictamente acotadas, versiones HTTP exactas y healthcheck HTTP que libera concurrencia.
+- Benchmark inicial reproducible del RPC completo contra la imagen Python, con métricas cgroup y comparación semántica por pares.
+- Exclusión de backups, artefactos y resultados locales del contexto Docker; revisión inicial visual/accesibilidad documentada con sus límites.
+
 ## 0.1.9 — 2026-12-19
 
 - Escáner privado migrado a binario Rust (`aramo-scanner`) con las siete categorías: DNS, correo (SPF/DMARC/DKIM/MX/MTA-STS/TLS-RPT), TLS, HTTP y herramientas SPF/DMARC/DKIM.

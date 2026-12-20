@@ -51,6 +51,37 @@ requests. No recurring customer monitoring or tenant data model exists.
   metadata IP unreachable. Python scanner fallback image was preserved under the local
   Docker tag `aramo-scanner:python-fallback` (environment-specific rollback; not in Git).
 
+## Initial full-RPC sample (2026-12-20)
+
+Reproducible with `engine/benchmarks/run_rpc_live_benchmark.sh`. The previous Python
+fallback image and current Rust image each ran with their real fail-closed entrypoint,
+1 CPU, 256 MiB, UID 10001 and no host mounts/database. Three interleaved rounds covered
+all seven categories against example.com, one request at a time (21 pairs). All pairs
+matched finding ID/status/severity/weight; evidence and resolver ordering were not used
+for equality. Raw local output is ignored under `artifacts/`.
+
+| Category | Rust mean s | Python mean s | Python/Rust ratio of means |
+| --- | ---: | ---: | ---: |
+| DNS | 0.1618 | 0.8449 | 5.222 |
+| Email | 0.1570 | 0.7295 | 4.646 |
+| TLS | 0.2989 | 0.8609 | 2.880 |
+| HTTP | 0.1008 | 0.8354 | 8.288 |
+| SPF | 0.0722 | 0.6433 | 8.910 |
+| DMARC | 0.0884 | 0.6256 | 7.077 |
+| DKIM, no selector | 0.0022 | 0.6102 | 277.364 |
+| **All matched pairs** | **0.1259** | **0.7357** | **5.844** |
+
+Whole-container cgroup CPU delta after warmup was 0.2804 s Rust vs 13.7165 s Python;
+memory.peak since container start (including entrypoint/warmup/children) was 9,872 KiB
+vs 72,488 KiB. Throttled-period deltas were 0 vs 1. These are observations from this
+small sample, not statistically significant or general capacity claims. Public network
+conditions were uncontrolled; Python uses its original resolver/sequential HTTPServer
+and spawns a process per category (including no-selector DKIM), while Rust uses DoH.
+Only concurrency one and example.com were measured. A separate one-round runner smoke
+test also matched 7/7 pairs and gave a 5.731 aggregate ratio; this is a consistency
+check, not statistical proof. Do not use the DKIM ratio as a headline: near-zero Rust work magnifies ratios. Historical transport-only numbers below
+remain separate and are not evidence for this full-RPC result.
+
 ## Known conservative differences and limits
 
 - DNS uses authenticated DoH to 1.1.1.1 rather than Python's UDP/TCP resolver. Answer

@@ -24,8 +24,8 @@ Agent y monitorización recurrente de clientes siguen fuera del alcance.
 1. Añadir comprobación de vida/progreso del worker; verificar detección de bloqueo de cola.
 2. Revisar la retención del entorno local antes de automatizar borrados: actualmente
    no hay servicio retention local. No ejecutar purgas reales sin confirmación.
-3. Medir carga y recursos del scanner completo en entorno aislado. No extrapolar
-   benchmarks históricos de transporte a rendimiento actual.
+3. Ampliar el benchmark inicial del RPC completo a red controlada, concurrencia y
+   más repeticiones. La muestra actual es puntual; no extrapolarla a capacidad pública.
 4. Ampliar paridad y pruebas adversariales del RPC, DNS, IPv6/IDNA y límites del parser;
    conservar diferencias conservadoras documentadas, no relajar SSRF para pasar tests.
 5. Completar accesibilidad con lector de pantalla, zoom/alto contraste, traducciones

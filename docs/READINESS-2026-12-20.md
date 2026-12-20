@@ -95,3 +95,19 @@ borrados). .dockerignore no excluía target/, backups/, output/ ni resultados de
 Playwright: se añaden para evitar enviar copias locales o artefactos innecesarios al
 daemon. No se copian al imagen; es higiene de contexto, no una corrección de exposición
 publicada. No se afirma una medición de mejora sin comparar transferencia equivalente.
+
+## R10 — benchmark inicial del RPC completo
+
+Script reproducible `engine/benchmarks/run_rpc_live_benchmark.sh`; comparador y siete
+pruebas unitarias añadidos. Tres rondas intercaladas, siete categorías, example.com,
+una petición cada vez, imágenes Python fallback/Rust con entrypoint real, 1 CPU y 256
+MiB. 21/21 parejas coincidieron en ID/estado/gravedad/peso.
+
+Media agregada: Rust 0,1259 s, Python 0,7357 s; razón de medias 5,844. CPU delta tras
+warmup: 0,2804/13,7165 s. memory.peak desde arranque (incluye entrypoint/warmup/hijos):
+9872/72488 KiB. Son observaciones puntuales, no significación estadística ni capacidad
+general: red pública no controlada, solo example.com/concurrencia 1, resolvedor y
+arquitectura distintos. DKIM sin selector crea proceso en Python y distorsiona razones
+individuales; se usa razón de medias, no media de razones. Detalle en ENGINE-PLAN.md.
+Una ejecución independiente del ejecutor (1 ronda) repitió 7/7 coincidencias y razón
+5,731. Contenedores/red temporales eliminados; artefactos crudos locales ignorados por Git.

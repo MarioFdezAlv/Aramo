@@ -46,6 +46,9 @@ test('audit polling, evidence escapes HTML, filter, PDF link', async ({ page }) 
   await expect(page.getByRole('link', { name: 'Descargar PDF' })).toHaveAttribute('href', `/api/audits/${id}/pdf/?lang=es`)
   await page.getByLabel('Mostrar').selectOption('attention')
   await expect(page.getByText('No hay resultados para este filtro.')).toBeVisible()
+  expect(new URL(page.url()).searchParams.get('filter')).toBe('attention')
+  await page.getByLabel('Mostrar').selectOption('all')
+  expect(new URL(page.url()).searchParams.has('filter')).toBe(false)
 })
 
 test('server errors are visible and no invented results appear', async ({ page }) => {
@@ -56,6 +59,19 @@ test('server errors are visible and no invented results appear', async ({ page }
   await page.getByRole('button', { name: 'Analizar dominio' }).click()
   await expect(page.getByRole('alert')).toContainText('Límite de cinco')
   await expect(page.locator('.score-panel')).toHaveCount(0)
+  await expect(page.getByLabel('¿Qué dominio quieres comprobar?')).toBeFocused()
+  await expect(page.getByLabel('¿Qué dominio quieres comprobar?')).toHaveAttribute('aria-invalid', 'true')
+  await page.getByLabel('¿Qué dominio quieres comprobar?').fill('example.org')
+  await expect(page.getByLabel('¿Qué dominio quieres comprobar?')).toHaveAttribute('aria-invalid', 'false')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})
+
+test('open source links to the real repository and legal drafts are explicit', async ({ page }) => {
+  await page.route('**/api/site/', route => route.fulfill({ json: { site: null } }))
+  await page.goto('/codigo-abierto/')
+  await expect(page.locator('.repository-link')).toHaveAttribute('href', 'https://github.com/MarioFdezAlv/Aramo')
+  await page.goto('/privacidad/')
+  await expect(page.locator('.legal-notice')).toContainText('No disponible todavía')
 })
 
 test('interest is optional and shows deletion token', async ({ page }) => {
@@ -174,6 +190,6 @@ test('description validation errors from the server are displayed', async ({ pag
   await page.locator('#interest-description').fill('Necesito ayuda con mi correo.')
   await page.locator('input[name=consent]').check()
   await page.getByRole('button', { name: 'Registrar mi interés', exact: true }).click()
-  await expect(page.getByRole('status')).toHaveText('Descripción no válida.')
+  await expect(page.getByRole('alert')).toHaveText('Descripción no válida.')
   await expect(page.locator('#interest-description')).toHaveValue('Necesito ayuda con mi correo.')
 })

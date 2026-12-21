@@ -36,12 +36,12 @@ export function LanguagePicker({ locale, onChange }: { locale: string; onChange:
     if (!event.currentTarget.contains(event.relatedTarget as Node)) close()
   }} onKeyDown={event => { if (event.key === 'Escape' && open) { event.preventDefault(); event.stopPropagation(); close(true) } }}>
     <button ref={trigger} className="language-trigger" type="button" aria-label={t('Idioma')}
-      aria-expanded={open} aria-controls={open ? `${id}-panel` : undefined} onClick={() => open ? close() : show()}>
+      aria-expanded={open} aria-haspopup="listbox" aria-controls={open ? `${id}-panel` : undefined} onClick={() => open ? close() : show()}>
       <Globe2 size={16} aria-hidden/><span lang={selected.code}>{selected.label}</span><ChevronDown size={14} aria-hidden/>
     </button>
     {open && <div className="language-popover" id={`${id}-panel`}>
       <div className="language-search-field"><Search size={16} aria-hidden/>
-        <input ref={input} role="combobox" aria-label={t('Buscar idioma')} placeholder={t('Buscar idioma')}
+        <input ref={input} name="language-search" role="combobox" aria-label={t('Buscar idioma')} placeholder={t('Buscar idioma')}
           aria-expanded="true" aria-autocomplete="list" aria-controls={`${id}-list`}
           aria-activedescendant={matches[active] ? `${id}-${matches[active].code}` : undefined}
           value={query} autoComplete="off" spellCheck={false} onChange={event => { setQuery(event.target.value); setActive(0) }}

@@ -68,6 +68,8 @@ services:
   worker:
     <<: *backend
     restart: unless-stopped
+    deploy:
+      replicas: 3
     command: [python, manage.py, runworker]
     healthcheck:
       test: [CMD, python, -m, audits.worker_health]

@@ -1,3 +1,5 @@
+import hashlib
+import json
 from io import BytesIO
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -13,6 +15,7 @@ from reportlab.platypus import Paragraph, Spacer, PageBreak, KeepTogether
 from reportlab.lib.pagesizes import A4
 
 from audits.views import available_audit
+from .cache import pdf_cache
 from .offers import catalogue, LANGUAGES
 from .document import ReportDocument, contents_table, score_cards
 from .localization import localize_finding
@@ -81,6 +84,25 @@ def pdf(request, id):
     if audit.state != 'completed':
         return Response({'detail': 'El informe todavía no está disponible.'}, status=409)
     language = pdf_language(request.GET.get('lang', 'es'))
+    # Availability and state are checked on EVERY request, including cache hits.
+    # Fingerprint includes all rendered data; changed findings cannot reuse stale bytes.
+    payload = json.dumps({
+        'id': str(id), 'domain': audit.domain,
+        'created_at': audit.created_at.isoformat(),
+        'finished_at': getattr(audit, 'finished_at', None).isoformat()
+        if getattr(audit, 'finished_at', None) else None,
+        'state': audit.state, 'findings': audit.findings, 'score': audit.score,
+        'language': language,
+    }, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+    key = hashlib.sha256(payload.encode()).digest()
+    content = pdf_cache.get_or_build(key, lambda: render_pdf(audit, language))
+    response = HttpResponse(content, content_type='application/pdf')
+    response['Content-Disposition'] = f'attachment; filename="informe-{audit.domain}.pdf"'
+    response['Content-Language'] = language
+    return response
+
+
+def render_pdf(audit, language):
     offer_catalogue = catalogue(language)
     labels = offer_catalogue['report_labels']
     output = BytesIO()
@@ -165,7 +187,4 @@ def pdf(request, id):
                               title=labels['report'] + ' · Aramo', author='Aramo',
                               leftMargin=40, rightMargin=40, topMargin=110, bottomMargin=52)
     document.multiBuild(story)
-    response = HttpResponse(output.getvalue(), content_type='application/pdf')
-    response['Content-Disposition'] = f'attachment; filename="informe-{audit.domain}.pdf"'
-    response['Content-Language'] = language
-    return response
+    return output.getvalue()

@@ -9,6 +9,7 @@ use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
     sync::Semaphore,
+    task::JoinSet,
     time::{Instant, timeout, timeout_at},
 };
 
@@ -311,22 +312,37 @@ async fn handle_connection(mut stream: TcpStream, token: Arc<String>) -> io::Res
 }
 
 pub async fn serve(listener: TcpListener, token: String) -> io::Result<()> {
+    serve_with_permits(listener, token, Arc::new(Semaphore::new(MAX_CONCURRENCY))).await
+}
+
+async fn serve_with_permits(
+    listener: TcpListener,
+    token: String,
+    permits: Arc<Semaphore>,
+) -> io::Result<()> {
     let token = Arc::new(token);
-    let permits = Arc::new(Semaphore::new(MAX_CONCURRENCY));
+    let mut tasks = JoinSet::new();
     loop {
-        let (mut stream, _) = listener.accept().await?;
+        while tasks.try_join_next().is_some() {}
+        let (stream, _) = tokio::select! {
+            result = listener.accept() => result?,
+            Some(_) = tasks.join_next(), if !tasks.is_empty() => continue,
+        };
         let Ok(permit) = permits.clone().try_acquire_owned() else {
-            tokio::spawn(async move {
-                let _ = timeout(
-                    REQUEST_TIMEOUT,
-                    write_response(&mut stream, 503, "text/plain; charset=utf-8", b"busy"),
-                )
-                .await;
-            });
+            // Best-effort overload response: never allocate a task or await a slow
+            // peer here. A partial write closes the connection; callers must treat
+            // either 503 or disconnect as overload/failure, not a successful scan.
+            let mut response = &b"HTTP/1.1 503 Service Unavailable\r\nContent-Length: 4\r\nConnection: close\r\n\r\nbusy"[..];
+            while !response.is_empty() {
+                match stream.try_write(response) {
+                    Ok(0) | Err(_) => break,
+                    Ok(written) => response = &response[written..],
+                }
+            }
             continue;
         };
         let token = token.clone();
-        tokio::spawn(async move {
+        tasks.spawn(async move {
             let _permit = permit;
             let _ = handle_connection(stream, token).await;
         });
@@ -449,6 +465,31 @@ mod tests {
                 .await
                 .starts_with("HTTP/1.1 400")
         );
+        task.abort();
+    }
+
+    #[tokio::test]
+    async fn overload_closes_connections_and_recovers_without_waiting_for_peers() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let permits = Arc::new(Semaphore::new(0));
+        let server_permits = permits.clone();
+        let task = tokio::spawn(serve_with_permits(
+            listener,
+            "fixture-token".into(),
+            server_permits,
+        ));
+        timeout(Duration::from_secs(2), async {
+            for _ in 0..64 {
+                let mut stream = TcpStream::connect(address).await.unwrap();
+                let mut response = Vec::new();
+                stream.read_to_end(&mut response).await.unwrap();
+                let expected = b"HTTP/1.1 503 Service Unavailable\r\nContent-Length: 4\r\nConnection: close\r\n\r\nbusy";
+                assert_eq!(response, expected);
+            }
+        }).await.unwrap();
+        permits.add_permits(MAX_CONCURRENCY);
+        assert!(healthcheck_at(address).await);
         task.abort();
     }
 

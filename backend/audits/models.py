@@ -24,9 +24,25 @@ class Audit(models.Model):
     score = models.JSONField(default=dict)
     error = models.CharField(max_length=160, blank=True)
     cached = models.BooleanField(default=False)
+    claim_token = models.UUIDField(null=True, blank=True, editable=False)
+    lease_expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     started_at = models.DateTimeField(null=True)
     finished_at = models.DateTimeField(null=True)
 
     class Meta:
-        indexes = [models.Index(fields=['domain', 'tool', 'selector', 'created_at'])]
+        indexes = [
+            models.Index(fields=['domain', 'tool', 'selector', 'created_at']),
+            models.Index(fields=['state', 'created_at'], name='audit_queue_idx'),
+        ]
+        constraints = [models.CheckConstraint(
+            condition=models.Q(state__in=['queued', 'running', 'completed', 'failed']),
+            name='audit_state_valid',
+        )]
+
+
+class QueueSlot(models.Model):
+    """Twenty atomically claimable admissions; null means available."""
+    slot = models.PositiveSmallIntegerField(primary_key=True)
+    audit = models.OneToOneField(Audit, null=True, blank=True, on_delete=models.SET_NULL,
+                                 related_name='queue_slot')

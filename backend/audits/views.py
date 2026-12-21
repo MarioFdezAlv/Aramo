@@ -14,6 +14,7 @@ from monitoring.service import record
 from .models import Audit, Gate
 from .serializers import StartSerializer, AuditSerializer
 from .throttle import consume
+from .queue import QueueFull, assign_slot, claim_admission_slot
 
 
 @require_GET
@@ -38,22 +39,25 @@ def start(request):
     if not consume(request, 'audit', 5, 3600):
         raise Throttled(wait=3600, detail='Límite de cinco auditorías por hora alcanzado.')
     now = timezone.now()
-    with transaction.atomic():
-        Gate.objects.select_for_update().get(pk=1)
-        cached = Audit.objects.filter(**data.validated_data, state='completed',
-            cached=False, finished_at__gte=now - timedelta(minutes=15)).order_by('-finished_at').first()
-        if not cached and Audit.objects.filter(state__in=['queued', 'running']).count() >= 20:
-            return Response({'detail': 'La cola está llena. Inténtalo más tarde.'}, status=503)
-        audit = Audit.objects.create(**data.validated_data)
-        if cached:
-            audit.state, audit.progress = 'completed', 100
-            audit.findings, audit.score = cached.findings, cached.score
-            audit.finished_at, audit.cached = now, True
-            audit.save()
-        record('requested.' + audit.tool)
-        if cached:
-            record('cached.' + audit.tool)
-            record('completed.' + audit.tool)
+    try:
+        with transaction.atomic():
+            cached = Audit.objects.filter(**data.validated_data, state='completed',
+                cached=False, finished_at__gte=now - timedelta(minutes=15)).order_by('-finished_at').first()
+            slot = None if cached else claim_admission_slot()
+            audit = Audit.objects.create(**data.validated_data)
+            if slot is not None:
+                assign_slot(slot, audit)
+            if cached:
+                audit.state, audit.progress = 'completed', 100
+                audit.findings, audit.score = cached.findings, cached.score
+                audit.finished_at, audit.cached = now, True
+                audit.save()
+            record('requested.' + audit.tool)
+            if cached:
+                record('cached.' + audit.tool)
+                record('completed.' + audit.tool)
+    except QueueFull:
+        return Response({'detail': 'La cola está llena. Inténtalo más tarde.'}, status=503)
     return Response(AuditSerializer(audit, context={'language': request.GET.get('lang', 'es')}).data, status=201 if cached else 202)
 
 

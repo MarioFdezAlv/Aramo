@@ -28,6 +28,13 @@ test('audit polling, evidence escapes HTML, filter, PDF link', async ({ page }) 
   await page.getByRole('button', { name: 'Analizar dominio' }).click()
   await expect(page.getByRole('status')).toContainText('En cola')
   await expect(page.getByRole('heading', { name: 'Resumen del análisis' })).toBeVisible({ timeout: 10000 })
+  const summarySurface = await page.locator('.friendly-summary').evaluate(el => {
+    const style = getComputedStyle(el)
+    return { background: style.backgroundColor, border: style.borderTopStyle }
+  })
+  expect(summarySurface.background).not.toBe('rgba(0, 0, 0, 0)')
+  expect(summarySurface.border).toBe('solid')
+  await expect(page.locator('.summary-signals')).toBeVisible()
   await expect(page.locator('.category-intro')).toContainText('Cómo encuentran tu web')
   await page.locator('.finding > summary').click()
   await expect(page.locator('.finding pre')).not.toBeVisible()

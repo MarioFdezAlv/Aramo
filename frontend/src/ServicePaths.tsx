@@ -18,8 +18,10 @@ export function ServicePaths() {
 }
 export function FriendlySummary({ findings }: { findings: { status: string }[] }) {
   const { lang, c } = useServiceCopy()
-  return <section className="friendly-summary" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}><h2>{c.summary}</h2>
-    <p><strong>{findings.filter(f => ['Error', 'Advertencia', 'Recomendación'].includes(f.status)).length}</strong> · {c.attention}</p>
-    <p><strong>{findings.filter(f => f.status === 'No verificable').length}</strong> · {c.unknown}</p>
-    <p>{c.note}</p><a className="button secondary" href="#contacto" onClick={() => { const target = document.getElementById('contacto'); if (target instanceof HTMLDetailsElement) target.open = true }}>{c.help}</a></section>
+  const attention = findings.filter(f => ['Error', 'Advertencia', 'Recomendación'].includes(f.status)).length
+  const unknown = findings.filter(f => f.status === 'No verificable').length
+  return <section className="friendly-summary" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby="review-summary"><h2 id="review-summary">{c.summary}</h2>
+    <div className="summary-signals"><p><strong>{attention}</strong><span>{c.attention}</span></p>
+    <p><strong>{unknown}</strong><span>{c.unknown}</span></p></div>
+    <div className="summary-guidance"><p>{c.note}</p><a className="button secondary" href="#contacto" onClick={() => { const target = document.getElementById('contacto'); if (target instanceof HTMLDetailsElement) target.open = true }}>{c.help}</a></div></section>
 }

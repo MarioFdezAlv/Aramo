@@ -403,3 +403,33 @@ body { background: var(--canvas); color: var(--text-primary); }
   .hero-description { margin-block: 16px; font-size: 16px; }
   .analysis-workspace { padding: 20px; }
 }
+
+/* Whitespace instead of decorative dividers. Form controls keep their borders. */
+.header,
+.header-actions,
+.hero,
+.analysis-workspace,
+.workspace-heading,
+.steps article,
+.open-banner,
+.results-heading,
+.score-panel,
+.finding,
+.finding-content,
+.prose,
+.prose article,
+footer,
+.tool-explainer,
+.technical-evidence,
+.service-paths,
+.service-grid article,
+.friendly-summary,
+.summary-guidance,
+.scope,
+.tools-section,
+.assistance,
+.how-section,
+.delete-form,
+.nav.open {
+  border: 0;
+}

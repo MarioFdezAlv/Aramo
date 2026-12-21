@@ -33,7 +33,7 @@ test('audit polling, evidence escapes HTML, filter, PDF link', async ({ page }) 
     return { background: style.backgroundColor, border: style.borderTopStyle }
   })
   expect(summarySurface.background).not.toBe('rgba(0, 0, 0, 0)')
-  expect(summarySurface.border).toBe('solid')
+  expect(summarySurface.border).toBe('none')
   await expect(page.locator('.summary-signals')).toBeVisible()
   await expect(page.locator('.category-intro')).toContainText('Cómo encuentran tu web')
   await page.locator('.finding > summary').click()
